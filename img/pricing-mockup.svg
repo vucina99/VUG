@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none" role="img" aria-label="Ilustracija paketa i cena izrade sajta">
+  <defs>
+    <linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5dd3f5"/>
+      <stop offset=".5" stop-color="#cffbf6"/>
+      <stop offset="1" stop-color="#abbbe5"/>
+    </linearGradient>
+    <linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f4698"/>
+      <stop offset="1" stop-color="#261a45"/>
+    </linearGradient>
+    <filter id="ps" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#5dd3f5" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- glow -->
+  <circle cx="320" cy="230" r="220" fill="#5dd3f5" opacity="0.12"/>
+
+  <!-- leva kartica paketa -->
+  <g filter="url(#ps)">
+    <rect x="46" y="118" width="170" height="270" rx="18" fill="#1a1230" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="76" cy="150" r="12" fill="#abbbe5" opacity="0.85"/>
+    <rect x="96" y="144" width="80" height="12" rx="6" fill="#ffffff" fill-opacity="0.2"/>
+    <rect x="66" y="180" width="96" height="22" rx="11" fill="#ffffff" fill-opacity="0.28"/>
+    <rect x="66" y="226" width="124" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="66" y="248" width="110" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="66" y="270" width="118" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="66" y="336" width="130" height="30" rx="15" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+  </g>
+
+  <!-- desna kartica paketa -->
+  <g filter="url(#ps)">
+    <rect x="424" y="118" width="170" height="270" rx="18" fill="#1a1230" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="454" cy="150" r="12" fill="#5dd3f5" opacity="0.85"/>
+    <rect x="474" y="144" width="80" height="12" rx="6" fill="#ffffff" fill-opacity="0.2"/>
+    <rect x="444" y="180" width="110" height="22" rx="11" fill="#ffffff" fill-opacity="0.28"/>
+    <rect x="444" y="226" width="124" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="444" y="248" width="110" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="444" y="270" width="118" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="444" y="336" width="130" height="30" rx="15" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+  </g>
+
+  <!-- istaknuta srednja kartica -->
+  <g filter="url(#ps)">
+    <rect x="218" y="72" width="204" height="344" rx="22" fill="url(#pg2)" stroke="#cffbf6" stroke-opacity="0.45"/>
+    <rect x="258" y="58" width="124" height="28" rx="14" fill="url(#pg1)"/>
+    <rect x="282" y="68" width="76" height="8" rx="4" fill="#261a45" fill-opacity="0.7"/>
+    <circle cx="252" cy="122" r="14" fill="#cffbf6"/>
+    <rect x="276" y="115" width="96" height="14" rx="7" fill="#ffffff" fill-opacity="0.3"/>
+    <!-- cena -->
+    <rect x="244" y="152" width="40" height="10" rx="5" fill="#ffffff" fill-opacity="0.2"/>
+    <rect x="244" y="170" width="132" height="32" rx="16" fill="url(#pg1)"/>
+    <!-- stavke sa kvačicama -->
+    <g stroke="#5dd3f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M246 236l5 5 9-10"/>
+      <path d="M246 262l5 5 9-10"/>
+      <path d="M246 288l5 5 9-10"/>
+      <path d="M246 314l5 5 9-10"/>
+    </g>
+    <rect x="272" y="232" width="118" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="272" y="258" width="100" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="272" y="284" width="112" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="272" y="310" width="92" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="244" y="356" width="152" height="36" rx="18" fill="url(#pg1)"/>
+  </g>
+
+  <!-- novčić -->
+  <g filter="url(#ps)">
+    <circle cx="566" cy="70" r="34" fill="url(#pg1)"/>
+    <circle cx="566" cy="70" r="24" fill="none" stroke="#261a45" stroke-opacity="0.35" stroke-width="3"/>
+    <path d="M574 58a14 14 0 1 0 0 24M552 66h16M552 74h16" stroke="#261a45" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

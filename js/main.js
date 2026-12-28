@@ -5,6 +5,79 @@
     const isCoarse = window.matchMedia('(hover: none)').matches || window.innerWidth < 992;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // ===== Pristanak za kolačiće (2026-12-28) =====
+    // Izbor je kolačić vug_consent (granted|denied, 6 meseci). GA i Clarity učitava
+    // window.vugLoadAnalytics iz partials/head.php - samo posle „Prihvatam“.
+    // Google mapa NE zavisi od pristanka (odluka korisnika 2026-12-28).
+    (function () {
+        const box = document.getElementById('consent');
+        const setChoice = (v) => {
+            document.cookie = 'vug_consent=' + v + '; max-age=' + (60 * 60 * 24 * 182) + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        };
+        const readChoice = () => (document.cookie.match(/(?:^|; )vug_consent=(granted|denied)(?:;|$)/) || [])[1] || null;
+        // Brisanje analitičkih kolačića pri povlačenju pristanka (domen sajta i nadređeni domen).
+        // Samo tačni nazivi (GA4: _ga, _ga_<ID>, _gid, _gat*; Clarity: _clck, _clsk).
+        const clearAnalytics = () => {
+            const host = location.hostname.replace(/^www\./, '');
+            document.cookie.split('; ').forEach((c) => {
+                const name = c.split('=')[0];
+                if (/^(_ga|_ga_[A-Za-z0-9]+|_gid|_gat[A-Za-z0-9_]*|_clck|_clsk)$/.test(name)) {
+                    ['', '; domain=' + host, '; domain=.' + host].forEach((d) => {
+                        document.cookie = name + '=; max-age=0; path=/' + d;
+                    });
+                }
+            });
+        };
+        // Fokus ide u baner samo kad ga posetilac sam otvori (futer), ne pri učitavanju stranice;
+        // posle izbora se vraća na dugme kojim je otvoren.
+        let opener = null;
+        const show = (from) => {
+            if (!box) return;
+            box.hidden = false;
+            if (from) { opener = from; box.querySelector('.consent-btn')?.focus({ preventScroll: true }); }
+        };
+        const hide = () => {
+            if (box) box.hidden = true;
+            if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+            opener = null;
+        };
+
+        if (!window.vugConsent) show();
+
+        // Izbor napravljen u drugom tabu važi i ovde (povlačenje → čist start bez analitike).
+        const syncChoice = () => {
+            const now = readChoice();
+            if (now === window.vugConsent) return;
+            if (window.vugConsent === 'granted' && now !== 'granted') { location.reload(); return; }
+            window.vugConsent = now;
+            if (now && box) box.hidden = true;
+            if (now === 'granted' && typeof window.vugLoadAnalytics === 'function') window.vugLoadAnalytics();
+        };
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncChoice(); });
+        window.addEventListener('pageshow', (e) => { if (e.persisted) syncChoice(); });
+
+        document.addEventListener('click', (e) => {
+            const openBtn = e.target.closest('.js-consent-open');
+            if (openBtn) { show(openBtn); return; }
+            if (e.target.closest('.js-consent-accept')) {
+                setChoice('granted');
+                const was = window.vugConsent;
+                window.vugConsent = 'granted';
+                hide();
+                if (was !== 'granted' && typeof window.vugLoadAnalytics === 'function') window.vugLoadAnalytics();
+                return;
+            }
+            if (e.target.closest('.js-consent-reject')) {
+                const was = window.vugConsent;
+                setChoice('denied');
+                window.vugConsent = 'denied';
+                hide();
+                // Skripte koje su već učitane ne mogu da se „isključe“ - čist start bez njih.
+                if (was === 'granted') { clearAnalytics(); location.reload(); }
+            }
+        });
+    })();
+
     // ===== NAV scroll state + back to top =====
     const nav = document.getElementById('nav');
     const toTop = document.querySelector('.to-top');
@@ -40,6 +113,13 @@
             if (!isOpen) navMobile.querySelectorAll('details[open]').forEach(d => { d.open = false; });
         });
         navMobile.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+        // Esc zatvara otvoren meni i vraća fokus na dugme (tastatura / čitač ekrana).
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMobile.classList.contains('is-open')) {
+                closeMenu();
+                navToggle.focus();
+            }
+        });
     }
 
     // ===== Padajuća lista „Usluge“ =====
@@ -260,6 +340,18 @@
         let dragMoved = false;
         let lastT = performance.now();
 
+        // Dugme za pauzu (WCAG 2.2.2): korisnikova pauza važi dok je ponovo ne pokrene.
+        const tPause = document.getElementById('tPause');
+        let userPaused = false;
+        if (tPause) {
+            tPause.hidden = false;
+            tPause.addEventListener('click', () => {
+                userPaused = !userPaused;
+                tPause.setAttribute('aria-pressed', String(userPaused));
+                tPause.setAttribute('aria-label', userPaused ? tPause.dataset.labelPlay : tPause.dataset.labelPause);
+            });
+        }
+
         const pauseScroll = () => {
             paused = true;
             clearTimeout(resumeTimer);
@@ -280,7 +372,7 @@
             // Clamp: posle povratka na tab/ekran dt bi bio ogroman i traka bi skočila.
             const dt = Math.min((now - lastT) / 1000, 0.1);
             lastT = now;
-            if (!paused && !isDragging && half > 0) {
+            if (!paused && !userPaused && !isDragging && half > 0) {
                 tMarquee.scrollLeft += SPEED * dt;
             }
             // Seamless loop — 2x renderovane kartice, vracamo se na pola kad predjemo
@@ -384,21 +476,6 @@
         requestAnimationFrame(updateProgress);
     }
 
-    // ===== PROJEKAT: blagi 3D tilt glavnog vizuala (desktop, bez reduced-motion) =====
-    if (!isCoarse && !reduced) {
-        document.querySelectorAll('.js-tilt').forEach(el => {
-            const strength = 5; // stepeni
-            el.addEventListener('mousemove', (e) => {
-                const r = el.getBoundingClientRect();
-                const x = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-                const y = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-                el.style.transform =
-                    'perspective(1400px) rotateY(' + (x * strength) + 'deg) rotateX(' + (-y * strength) + 'deg)';
-            });
-            el.addEventListener('mouseleave', () => { el.style.transform = ''; });
-        });
-    }
-
     // ===== PROJEKAT: lightbox za galeriju =====
     const lb = document.getElementById('lightbox');
     if (lb) {
@@ -414,9 +491,13 @@
             lbImg.src = b.dataset.src;
             lbImg.alt = b.dataset.cap || '';
             lbCap.textContent = b.dataset.cap || '';
+            // Široki snimci (case study): na telefonu u punoj visini, sa vodoravnim pomeranjem
+            lb.classList.toggle('lb--pan', 'pan' in b.dataset);
+            lb.scrollLeft = 0;
         };
         const open = (i) => {
-            lastFocus = document.activeElement;
+            // dugme koje je otvorilo pregled (Safari ga na klik ne fokusira)
+            lastFocus = shots[i];
             show(i);
             lb.hidden = false;
             lb.classList.add('is-open');
@@ -438,11 +519,124 @@
         lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
         document.addEventListener('keydown', (e) => {
             if (!lb.classList.contains('is-open')) return;
+            // aria-modal: Tab / Shift+Tab kruže samo kroz dugmad pregleda
+            if (e.key === 'Tab') {
+                const btns = Array.from(lb.querySelectorAll('button'));
+                const at = btns.indexOf(document.activeElement);
+                e.preventDefault();
+                btns[(at + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+                return;
+            }
             if (e.key === 'Escape') close();
             else if (e.key === 'ArrowLeft') show(idx - 1);
             else if (e.key === 'ArrowRight') show(idx + 1);
         });
     }
+
+    // ===== CASE STUDY: slajder „Još projekata“ (strelice skroluju za jednu karticu) =====
+    const vtSlider = document.getElementById('vtSlider');
+    if (vtSlider) {
+        const prev = document.querySelector('.js-vt-prev');
+        const next = document.querySelector('.js-vt-next');
+        const step = () => {
+            const first = vtSlider.firstElementChild;
+            return first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(vtSlider).columnGap || 0) : vtSlider.clientWidth;
+        };
+        const sync = () => {
+            const max = vtSlider.scrollWidth - vtSlider.clientWidth - 2;
+            prev.disabled = vtSlider.scrollLeft <= 2;
+            next.disabled = vtSlider.scrollLeft >= max;
+        };
+        prev.addEventListener('click', () => vtSlider.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }));
+        next.addEventListener('click', () => vtSlider.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }));
+        vtSlider.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+        window.addEventListener('resize', () => requestAnimationFrame(sync), { passive: true });
+        requestAnimationFrame(sync);
+
+        // Prevlačenje mišem (prst i touchpad već skroluju sami). Dok traje, snap je
+        // isključen; na puštanje slajder staje na najbližu karticu. Klik posle
+        // prevlačenja se poništava, da kartica (link) ne otvori projekat.
+        let drag = null;
+        let dragged = false;
+        vtSlider.addEventListener('dragstart', (e) => e.preventDefault());
+        vtSlider.addEventListener('pointerdown', (e) => {
+            if (e.pointerType !== 'mouse' || e.button !== 0) return;
+            drag = { x: e.clientX, left: vtSlider.scrollLeft, id: e.pointerId, moving: false };
+            dragged = false;
+        });
+        vtSlider.addEventListener('pointermove', (e) => {
+            if (!drag || e.pointerId !== drag.id) return;
+            // taster je pušten van slajdera pre praga (pointerup tada ne stiže)
+            if (!(e.buttons & 1)) { endDrag(e); return; }
+            const dx = e.clientX - drag.x;
+            if (!drag.moving) {
+                if (Math.abs(dx) < 6) return;
+                drag.moving = true;
+                dragged = true;
+                vtSlider.setPointerCapture(drag.id);
+                vtSlider.style.scrollSnapType = 'none';
+                vtSlider.style.scrollBehavior = 'auto';
+                vtSlider.classList.add('is-dragging');
+            }
+            drag.dx = dx;
+            vtSlider.scrollLeft = drag.left - dx;
+        });
+        function endDrag(e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            const moved = drag.moving;
+            const dx = drag.dx || 0;
+            drag = null;
+            if (!moved) return;
+            vtSlider.classList.remove('is-dragging');
+            // klik (ako stigne) dolazi odmah posle pointerup-a; posle toga se zabrana briše,
+            // da ne proguta sledeći pravi klik (npr. sa tastature ili prstom)
+            if (e.type === 'pointercancel') dragged = false;
+            else setTimeout(() => { dragged = false; }, 0);
+            // posle 50px ide na sledeću karticu u smeru prevlačenja, inače na najbližu
+            const s = step();
+            const raw = vtSlider.scrollLeft / s;
+            const idx = Math.abs(dx) > 50 ? (dx < 0 ? Math.ceil(raw) : Math.floor(raw)) : Math.round(raw);
+            const max = vtSlider.scrollWidth - vtSlider.clientWidth;
+            const target = Math.min(max, Math.max(0, idx * s));
+            vtSlider.style.scrollSnapType = '';
+            vtSlider.style.scrollBehavior = '';
+            vtSlider.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' });
+        }
+        vtSlider.addEventListener('pointerup', endDrag);
+        vtSlider.addEventListener('pointercancel', endDrag);
+        vtSlider.addEventListener('lostpointercapture', endDrag);
+        vtSlider.addEventListener('click', (e) => {
+            // e.detail === 0: klik sa tastature (Enter na kartici) se nikad ne poništava
+            if (!dragged || e.detail === 0) return;
+            dragged = false;
+            e.preventDefault();
+            e.stopPropagation();
+        }, true);
+    }
+
+    // ===== Loader na karticama projekata (2026-12-25) =====
+    // Spinner se pojavljuje tek ako slika kasni duže od 180 ms (iz keša ništa ne treperi).
+    // Lenje slike (slajder „Još projekata“) pokreću tajmer tek kad kartica uđe u ekran.
+    // Mora da stoji PRE kontakt forme: stranice projekata nemaju formu (early return).
+    document.querySelectorAll('.pf-media img').forEach((img) => {
+        if (img.complete) return;
+        const media = img.parentElement;
+        let timer = 0;
+        const done = () => { clearTimeout(timer); media.classList.remove('is-loading'); };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        const arm = () => {
+            if (!img.complete) timer = setTimeout(() => { if (!img.complete) media.classList.add('is-loading'); }, 180);
+        };
+        if (img.loading === 'lazy' && 'IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) { io.disconnect(); arm(); }
+            });
+            io.observe(media);
+        } else {
+            arm();
+        }
+    });
 
     // ===== Contact form validation =====
     const form = document.getElementById('contactForm');
@@ -470,6 +664,9 @@
             s.async = true;
             s.onload = () => resolve(true);
             s.onerror = () => resolve(false);
+            // Ako Google skripta ne stigne za 8 s, forma ide dalje bez tokena
+            // (server tada odbija ili prihvata po svojim pravilima) - dugme ne sme da visi.
+            setTimeout(() => resolve(false), 8000);
             document.head.appendChild(s);
         });
         return recaptchaPromise;
@@ -484,6 +681,7 @@
         await loadRecaptcha(); // ako korisnik posalje bez prethodne interakcije
         if (typeof grecaptcha === 'undefined' || !grecaptcha.execute) return '';
         return new Promise((resolve) => {
+            setTimeout(() => resolve(''), 8000); // grecaptcha.ready/execute ponekad ne odgovori
             grecaptcha.ready(() => {
                 grecaptcha.execute(recaptchaKey, { action: recaptchaAction })
                     .then(resolve)
@@ -505,6 +703,12 @@
         const input = fields[name];
         const row = input.closest('.form-row');
         const err = row.querySelector('.form-error');
+        // Čitač ekrana: polje je povezano sa porukom o grešci (aria-describedby) i nosi aria-invalid.
+        if (err) {
+            if (!err.id) err.id = 'err-' + name;
+            input.setAttribute('aria-describedby', err.id);
+        }
+        input.setAttribute('aria-invalid', errKey ? 'true' : 'false');
         if (errKey) {
             row.classList.add('has-error');
             if (err) err.textContent = messages[errKey] || '';
@@ -581,12 +785,22 @@
             const fd = new FormData(form);
             const token = await getRecaptchaToken();
             if (token) fd.append('recaptcha_token', token);
-            const resp = await fetch(form.action, {
-                method: 'POST', body: fd,
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }
-            });
-            let data;
-            try { data = await resp.json(); } catch (_) { data = null; }
+            // Server koji ne odgovori 20 s prekida se (AbortController), dugme se vraća,
+            // a uneti tekst ostaje u formi za ponovni pokušaj.
+            const ctrl = new AbortController();
+            const abortTimer = setTimeout(() => ctrl.abort(), 20000);
+            let resp, data;
+            try {
+                resp = await fetch(form.action, {
+                    method: 'POST', body: fd, signal: ctrl.signal,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                // I telo odgovora se čita pod istim tajmerom (server može da pošalje
+                // zaglavlja pa da stane).
+                try { data = await resp.json(); } catch (_) { data = null; }
+            } finally {
+                clearTimeout(abortTimer);
+            }
 
             if (resp.ok && data && data.ok) {
                 showFeedback('success', data.message || messages.success);
@@ -598,6 +812,8 @@
                     if (fields[name]) setError(name, errKey);
                 });
                 showFeedback('error', data.message || messages.error);
+                const firstErr = form.querySelector('.has-error input, .has-error textarea');
+                if (firstErr) firstErr.focus();
             } else {
                 showFeedback('error', (data && data.message) || messages.error);
             }

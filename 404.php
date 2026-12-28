@@ -7,7 +7,11 @@
 http_response_code(404);
 
 $req = $_SERVER['REQUEST_URI'] ?? '';
-$lang = (preg_match('#/en(/|$|\?)#', $req) || (($_GET['lang'] ?? '') === 'en')) ? 'en' : 'sr';
+// Jezik iz putanje (ne iz query stringa - /kontakt?ref=/en/ nije engleska stranica).
+$base404 = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+$path404 = preg_replace('#/{2,}#', '/', rawurldecode((string) parse_url($req, PHP_URL_PATH)));
+if ($base404 !== '' && str_starts_with($path404, $base404)) $path404 = substr($path404, strlen($base404));
+$lang = preg_match('#^/en(/|$)#', $path404) ? 'en' : 'sr';
 $t = require __DIR__ . '/lang/' . $lang . '.php';
 require __DIR__ . '/php/icons.php';
 

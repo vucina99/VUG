@@ -1,0 +1,105 @@
+/* ==========================================================
+   CASE STUDY - Padel Pančevo (2026-12-19). Dodaje se POSLE css/case.css (projekat.php
+   spaja case.css + case-<case>.css i ubacuje ih INLINE), pa ovde stoje samo boje i
+   tipografija kluba preko istih --vt-* tokena. Raspored i tipovi sekcija su zajednički
+   (partials/project-case.php).
+
+   Brend (C:\wamp64\www\padel - public/assets/css/main.css, style.css i
+   resources/js/components/padel/Reservation.vue): plava #507BB5 (meni, dugmad,
+   zaglavlja tabela), limeta #BACA49 (izabrani teren, kredit, znak kluba), slobodan
+   termin #E9F1FC, izabran termin #E9EEC4, svetla pozadina #EDF2F7, tekst #444444.
+   Fontovi sajta: Raleway (naslovi) i Roboto (tekst) - fonts/raleway-*.woff2 i
+   fonts/roboto-*.woff2 (Google Fonts, OFL, preuzeto 2026-12-19).
+   Kontrast (WCAG AA): akcent na tamnom limeta #C9D660 (5:1 na najsvetlijem delu tamne podloge #2A5288, 7,9:1 na #17345C), na
+   svetlom tamnoplava #2F5A93 (7:1 na beloj).
+   ========================================================== */
+
+@font-face{font-family:'Raleway';font-style:normal;font-weight:400 800;font-display:swap;src:url('../fonts/raleway-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Raleway';font-style:normal;font-weight:400 800;font-display:swap;src:url('../fonts/raleway-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/roboto-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/roboto-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+/* ---------- Tokeni ---------- */
+.vt-case--padel-pancevo{
+    --vt-blue:#2F5A93;        /* brojke, krugovi i naslovi kartica na svetlom */
+    --vt-blue-light:#2F5A93;  /* akcent na svetloj podlozi */
+    --vt-blue-dark:#17345C;
+    --vt-navy:#10233F;
+    --vt-grey:#6B7686;
+    --vt-sky:#C9D660;         /* akcent na tamnoj podlozi (limeta iz znaka kluba) */
+    --vt-ink:#1E2A3A;
+    --vt-ink-soft:#566274;
+    --vt-surface:#EDF2F7;
+    --vt-line-light:#DCE4EE;
+    --vt-ff-head:'Raleway',Arial,sans-serif;
+    --vt-ff:'Roboto',Arial,sans-serif;
+}
+
+/* Raleway je širi i svetliji od Rajdhani-ja: manji naslovi, jača težina */
+.vt-case--padel-pancevo .vt-h1{font-size:76px;font-weight:800;line-height:1.02;letter-spacing:-.025em;}
+.vt-case--padel-pancevo .vt-h2{font-size:50px;font-weight:800;line-height:1.08;letter-spacing:-.02em;}
+.vt-case--padel-pancevo .vt-h3{font-size:23px;font-weight:700;}
+.vt-case--padel-pancevo .vt-item__title,
+.vt-case--padel-pancevo .vt-flow__title,
+.vt-case--padel-pancevo .vt-scale__title{font-size:21px;font-weight:700;line-height:1.3;}
+.vt-case--padel-pancevo .vt-glass__title{font-size:26px;font-weight:800;letter-spacing:-.01em;}
+.vt-case--padel-pancevo .vt-type__name{font-size:48px;font-weight:800;letter-spacing:-.02em;}
+.vt-case--padel-pancevo .vt-type__abc{font-size:18px;font-weight:400;}
+.vt-case--padel-pancevo .vt-logo{height:132px;}
+/* krug u toku: limeta oko plave, kao znak kluba */
+.vt-case--padel-pancevo .vt-flow__n{box-shadow:0 0 0 4px #E2E9AD;}
+.vt-case--padel-pancevo .vt-flow__step:hover .vt-flow__n{box-shadow:0 0 0 6px #fff,0 0 0 8px #BACA49;}
+
+/* ---------- Pozadine: plava kluba sa limeta sjajem ---------- */
+.vt-case--padel-pancevo .vt-bg-dark{
+    background:
+        radial-gradient(900px 620px at 84% 8%,rgba(186,202,73,.20),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(9,26,51,.85),transparent 60%),
+        linear-gradient(155deg,#2A5288 0%,#1F4475 52%,#132B4C 100%);
+}
+.vt-case--padel-pancevo .vt-bg-dark.vt-flip{
+    background:
+        radial-gradient(900px 620px at 84% 92%,rgba(186,202,73,.20),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(9,26,51,.85),transparent 60%),
+        linear-gradient(25deg,#2A5288 0%,#1F4475 52%,#132B4C 100%);
+}
+/* umesto trougla VašTrener-a: obris padel reketa i loptice */
+.vt-case--padel-pancevo .vt-bg-dark::after{
+    width:440px;height:560px;top:-60px;right:-60px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 380' fill='none' stroke='rgba(201,214,96,0.12)' stroke-width='1.5'%3E%3Cpath d='M150 18c62 0 104 44 104 104 0 56-34 98-78 112l-10 22h-32l-10-22c-44-14-78-56-78-112C46 62 88 18 150 18z'/%3E%3Cpath d='M134 256h32v92a16 16 0 0 1-32 0z'/%3E%3Ccircle cx='118' cy='96' r='7'/%3E%3Ccircle cx='150' cy='84' r='7'/%3E%3Ccircle cx='182' cy='96' r='7'/%3E%3Ccircle cx='110' cy='130' r='7'/%3E%3Ccircle cx='150' cy='120' r='7'/%3E%3Ccircle cx='190' cy='130' r='7'/%3E%3Ccircle cx='128' cy='162' r='7'/%3E%3Ccircle cx='172' cy='162' r='7'/%3E%3Ccircle cx='248' cy='318' r='26'/%3E%3Cpath d='M226 304c12 6 22 20 22 40M270 332c-12-6-22-20-22-40'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.vt-case--padel-pancevo .vt-bg-deep{background:linear-gradient(180deg,#132B4C 0%,#1F426F 100%);}
+.vt-case--padel-pancevo .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(186,202,73,.14),transparent 60%),var(--vt-surface);}
+.vt-case--padel-pancevo .vt-bg-white{background:#fff;}
+/* svetla podloga sa nijansom limete (izabran termin u aplikaciji je #E9EEC4) */
+.vt-case--padel-pancevo .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(80,123,181,.04) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(186,202,73,.20),transparent 60%),
+        #F5F8EC;
+}
+.vt-case--padel-pancevo .vt-orbits circle{stroke:rgba(80,123,181,.18);}
+.vt-case--padel-pancevo .vt-orbits .vt-orbit-dot--a{fill:#507BB5;}
+.vt-case--padel-pancevo .vt-orbits .vt-orbit-dot--b{fill:#BACA49;}
+.vt-case--padel-pancevo .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--padel-pancevo .vt-zoom__ic{background:rgba(19,43,76,.72);}
+.vt-case--padel-pancevo .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(19,43,76,.5);}
+/* skala otkazivanja u bojama aplikacije: zelena (cena), limeta-žuta, crvena (Otkaži) */
+.vt-case--padel-pancevo .vt-scale__lv--ok{--lv:#198754;--lv-bg:#DCF1E5;--lv-ink:#0F5132;}
+.vt-case--padel-pancevo .vt-scale__lv--warn{--lv:#BACA49;--lv-bg:#EEF2CF;--lv-ink:#4F5A0E;}
+.vt-case--padel-pancevo .vt-scale__lv--danger{--lv:#DC3545;--lv-bg:#FBE2E5;--lv-ink:#9B1C2A;}
+
+@media (max-width:1199.98px){
+    .vt-case--padel-pancevo .vt-h1{font-size:62px;}
+    .vt-case--padel-pancevo .vt-h2{font-size:42px;}
+}
+@media (max-width:767.98px){
+    .vt-case--padel-pancevo .vt-h1{font-size:44px;}
+    .vt-case--padel-pancevo .vt-h2{font-size:32px;}
+    .vt-case--padel-pancevo .vt-item__title,
+    .vt-case--padel-pancevo .vt-flow__title,
+    .vt-case--padel-pancevo .vt-scale__title{font-size:19px;}
+    .vt-case--padel-pancevo .vt-type__name{font-size:34px;}
+    .vt-case--padel-pancevo .vt-logo{height:104px;}
+    .vt-case--padel-pancevo .vt-bg-dark::after{width:280px;height:356px;top:-40px;right:-80px;}
+}

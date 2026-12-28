@@ -1,5 +1,11 @@
 <?php
-$lang = isset($_GET['lang']) && $_GET['lang'] === 'en' ? 'en' : 'sr';
+require __DIR__ . '/php/routes.php';
+$base_path = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+// Jezik iz PUTANJE (/ ili /en), ne iz query stringa (php/routes.php).
+$route = vug_route_match($base_path);
+// /index.php/bilo-šta (PATH_INFO) ne sme da prikaže početnu - prava 404.
+if (!($route && $route['key'] === 'home') && !in_array(vug_request_path($base_path), ['', 'index.php'], true)) { require __DIR__ . '/404.php'; exit; }
+$lang  = ($route && $route['key'] === 'home') ? $route['lang'] : ((($_GET['lang'] ?? '') === 'en') ? 'en' : 'sr');
 $t = require __DIR__ . '/lang/' . $lang . '.php';
 require __DIR__ . '/php/icons.php'; // inline SVG ikonice: vug_icon() + vug_icon_sprite()
 
@@ -13,7 +19,6 @@ $canonical  = $lang === 'en' ? $url_en : $url_sr;
 // ── Cist URL za jezik (/en) ───────────────────────────────────────
 // Bazne putanje se racunaju iz lokacije skripte, pa rade i kad je sajt u
 // podfolderu (lokal: /VUG digital/) i u rootu (produkcija: /).
-$base_path  = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
 $href_sr    = $base_path === '' ? '/' : $base_path . '/';   // srpska (default) verzija
 $href_en    = $base_path . '/en';                           // engleska verzija
 $href_home  = $lang === 'en' ? $href_en : $href_sr;         // trenutni jezik, pocetna
@@ -22,14 +27,18 @@ $href_other = $t['lang_other'] === 'en' ? $href_en : $href_sr; // drugi jezik (z
 // Kanonikalizacija URL-a (pre bilo kakvog ispisa):
 $req_uri  = $_SERVER['REQUEST_URI'] ?? '';
 $req_path = strtok($req_uri, '?');
-// 1) Stari ?lang=... -> cist URL (301, izbegava duplikate)
-if (strpos($req_uri, 'lang=') !== false) {
-    header('Location: ' . $href_home, true, 301);
+// 1) Stari ?lang=... u ORIGINALNOJ adresi -> cist URL (301, izbegava duplikate).
+//    Ostali parametri (utm_*, gclid) se prenose; interni prepis /en -> ?lang=en ne okida.
+parse_str((string) parse_url($req_uri, PHP_URL_QUERY), $req_qs);
+if (array_key_exists('lang', $req_qs)) {
+    $to = $req_qs['lang'] === 'en' ? $href_en : $href_sr;
+    unset($req_qs['lang']);
+    header('Location: ' . $to . ($req_qs ? '?' . http_build_query($req_qs) : ''), true, 301);
     exit;
 }
 // 2) /en/ (sa kosom crtom) -> /en, da relativni asseti (css/js/img) rade ispravno
 if (preg_match('#/en/$#', (string)$req_path)) {
-    header('Location: ' . $href_en, true, 301);
+    header('Location: ' . $href_en . vug_keep_query([]), true, 301);
     exit;
 }
 $og_image   = $SITE_URL . '/img/og-image.png';
@@ -60,7 +69,7 @@ $org_id  = $SITE_URL . '/#organization';
 $site_id = $SITE_URL . '/#website';
 
 $offers = [];
-foreach ([1, 3, 4, 5, 6] as $k) {
+foreach ([1, 5, 6, 4] as $k) { // bez service_3 (mobilne aplikacije uklonjene 2026-12-25)
     $offers[] = [
         '@type' => 'Offer',
         'itemOffered' => [
@@ -71,15 +80,18 @@ foreach ([1, 3, 4, 5, 6] as $k) {
     ];
 }
 
-// Interni linkovi u odgovorima FAQ-a (tokeni {lp_web_pancevo} / {lp_social_pancevo}
-// u lang/*.php). U JSON-LD idu apsolutni URL-ovi, na stranici base-aware putanje
-// (rade i u podfolderu na lokalu). EN vodi na /en/<slug> - EN posetilac ne sme
-// da padne na srpsku stranicu.
-$faq_lp = function ($prefix) use ($lang) {
-    $p = $prefix . ($lang === 'sr' ? '' : '/en');
+// Interni linkovi u odgovorima FAQ-a (tokeni {lp_web_pancevo} / {lp_social_pancevo} /
+// {lp_cena} u lang/*.php). U JSON-LD idu apsolutni URL-ovi, na stranici base-aware putanje
+// (rade i u podfolderu na lokalu). Adrese su iz php/routes.php - EN posetilac
+// dobija engleski URL i ne sme da padne na srpsku stranicu.
+$faq_lp = function (bool $abs) use ($lang, $base_path, $SITE_URL) {
+    $u = fn($k) => $abs ? vug_abs($k, $lang, $SITE_URL) : vug_url($k, $lang, $base_path);
     return [
-        '{lp_web_pancevo}'    => $p . '/izrada-web-sajta-pancevo',
-        '{lp_social_pancevo}' => $p . '/vodjenje-drustvenih-mreza-pancevo',
+        '{lp_web_pancevo}'    => $u('web-pancevo'),
+        '{lp_social_pancevo}' => $u('social-pancevo'),
+        '{lp_cena}'           => $u('cena'),
+        '{lp_firma}'          => $u('firma'),
+        '{lp_shop}'           => $u('shop'),
     ];
 };
 
@@ -88,7 +100,7 @@ for ($i = 1; $i <= 9; $i++) {
     $faq_entities[] = [
         '@type' => 'Question',
         'name' => $t["faq_{$i}_q"],
-        'acceptedAnswer' => ['@type' => 'Answer', 'text' => strtr($t["faq_{$i}_a"], $faq_lp($SITE_URL))],
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => strtr($t["faq_{$i}_a"], $faq_lp(true))],
     ];
 }
 
@@ -204,15 +216,15 @@ require __DIR__ . '/partials/head.php';
 
         <div class="hero-meta">
             <div class="hero-meta-item">
-                <div class="num"><span class="counter" data-target="54" data-suffix="+">54+</span></div>
+                <div class="num"><span class="counter" data-target="11" data-suffix="+">11+</span></div>
                 <div class="label"><?= $t['hero_stat_1_label'] ?></div>
             </div>
             <div class="hero-meta-item">
-                <div class="num"><span class="counter" data-target="11" data-suffix="+">11+</span></div>
+                <div class="num"><?= $t['hero_stat_2_num'] ?></div>
                 <div class="label"><?= $t['hero_stat_2_label'] ?></div>
             </div>
             <div class="hero-meta-item">
-                <div class="num"><?= $t['hero_stat_3_num'] ?></div>
+                <div class="num"><span class="counter" data-target="24" data-suffix="h">24h</span></div>
                 <div class="label"><?= $t['hero_stat_3_label'] ?></div>
             </div>
         </div>
@@ -235,17 +247,25 @@ require __DIR__ . '/partials/head.php';
 
         <div class="svc-grid stagger">
             <?php
+            // Kartica vodi na stranicu usluge kad ona postoji (interni link sa najjače
+            // stranice, 2026-11-14); brending nema svoju stranicu, pa ide na formu. Društvene
+            // mreže i marketing -> Pančevo (prioritetni upiti). Mobilne aplikacije su uklonjene
+            // kao usluga 2026-12-25 (zahtev korisnika); redosled: sajtovi, mreže, marketing, brending.
+            $svc_href = [
+                0 => vug_url('firma', $lang, $base),
+                1 => vug_url('social-pancevo', $lang, $base),
+                2 => vug_url('marketing-pancevo', $lang, $base),
+            ];
             $services = [
                 ['icon' => 'bi-code-slash', 'title' => $t['service_1_title'], 'desc' => $t['service_1_desc'], 'tags' => [$t['service_1_tag_1'], $t['service_1_tag_2'], $t['service_1_tag_3'], $t['service_1_tag_4']]],
-                ['icon' => 'bi-phone',      'title' => $t['service_3_title'], 'desc' => $t['service_3_desc'], 'tags' => [$t['service_3_tag_1'], $t['service_3_tag_2'], $t['service_3_tag_3']]],
                 ['icon' => 'bi-instagram',  'title' => $t['service_5_title'], 'desc' => $t['service_5_desc'], 'tags' => [$t['service_5_tag_1'], $t['service_5_tag_2'], $t['service_5_tag_3']]],
-                ['icon' => 'bi-palette2',   'title' => $t['service_4_title'], 'desc' => $t['service_4_desc'], 'tags' => [$t['service_4_tag_1'], $t['service_4_tag_2'], $t['service_4_tag_3']]],
                 ['icon' => 'bi-graph-up',   'title' => $t['service_6_title'], 'desc' => $t['service_6_desc'], 'tags' => [$t['service_6_tag_1'], $t['service_6_tag_2'], $t['service_6_tag_3']]],
+                ['icon' => 'bi-palette2',   'title' => $t['service_4_title'], 'desc' => $t['service_4_desc'], 'tags' => [$t['service_4_tag_1'], $t['service_4_tag_2'], $t['service_4_tag_3']]],
             ];
             foreach ($services as $i => $s):
                 $n = str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT);
             ?>
-            <a href="#contact" class="svc js-svc">
+            <a href="<?= $svc_href[$i] ?? '#contact' ?>" class="svc js-svc">
                 <div class="svc-head">
                     <span class="svc-num">/ <?= $n ?></span>
                     <span class="svc-icon"><?= vug_icon($s['icon']) ?></span>
@@ -385,19 +405,38 @@ require __DIR__ . '/partials/head.php';
     </div>
 </section>
 
-<!-- 04 TESTIMONIALS -->
+<!-- 04 IZDVOJENI PROJEKTI (2026-12-25) - 3 kartice + link ka /projekti. Svetla podloga
+     zbog ritma: CTA tamno → projekti svetlo → recenzije tamno → FAQ svetlo. -->
+<?php
+$fp = [
+    'slugs'   => ['fitsport', 'vastrener', 'gotovac'],
+    'notes'   => [
+        'fitsport'  => $t['home_fp_note_fitsport'],
+        'vastrener' => $t['home_fp_note_vastrener'],
+        'gotovac'   => $t['home_fp_note_gotovac'],
+    ],
+];
+$fp_num     = '04';
+$fp_class   = 'section section--light';
+$card_sizes = '(min-width: 1200px) 403px, (min-width: 992px) 31vw, (min-width: 600px) 560px, 92vw';
+require __DIR__ . '/partials/featured-projects.php';
+unset($card_sizes);
+?>
+
+<!-- 05 TESTIMONIALS -->
 <?php
 // Sekcija je u partials/testimonials.php (isti markup koriste i landing stranice).
-$tst_num   = '04';
-$tst_class = 'section section--cream';
+// Tamna podloga od 2026-12-25 (posle svetle sekcije projekata).
+$tst_num   = '05';
+$tst_class = 'section';
 require __DIR__ . '/partials/testimonials.php';
 ?>
 
-<!-- 05 FAQ — card grid -->
+<!-- 06 FAQ — card grid -->
 <section class="section section--light" id="faq" aria-labelledby="faq-title">
     <div class="container">
         <div class="s-head s-head--center reveal">
-            <div class="s-index" style="justify-content: center;"><strong>05</strong><span class="line"></span><span><?= $t['faq_eyebrow'] ?></span></div>
+            <div class="s-index" style="justify-content: center;"><strong>06</strong><span class="line"></span><span><?= $t['faq_eyebrow'] ?></span></div>
             <h2 class="s-title" id="faq-title" style="margin-left:auto; margin-right:auto;"><?= $t['faq_title'] ?></h2>
             <p class="s-lead" style="margin-left:auto; margin-right:auto;"><?= $t['faq_subtitle'] ?></p>
         </div>
@@ -427,7 +466,7 @@ require __DIR__ . '/partials/testimonials.php';
                     <h3 class="faq-card-q"><?= $f['q'] ?></h3>
                     <span class="faq-card-toggle" aria-hidden="true"></span>
                 </summary>
-                <p class="faq-card-a"><?= strtr($f['a'], $faq_lp($base)) ?></p>
+                <p class="faq-card-a"><?= strtr($f['a'], $faq_lp(false)) ?></p>
             </details>
             <?php endforeach; ?>
         </div>
@@ -435,46 +474,11 @@ require __DIR__ . '/partials/testimonials.php';
     </div>
 </section>
 
-<?php /*
-==========================================================================
-TODO (kredibilitet) — PRIPREMLJENA STRUKTURA, NE PRIKAZUJE SE U PRODUKCIJI.
-Odkomentarisati i popuniti ISKLJUČIVO stvarnim, proverljivim podacima.
-Ne izmišljati procente, prihode, broj korisnika ni rezultate.
-
-CASE STUDY (npr. Padel Pančevo — rezervacioni sistem, već pomenut u testimonijalima):
-<section class="section" id="case-study" aria-labelledby="cs-title">
-  <div class="container">
-    <div class="s-head reveal">
-      <div class="s-index"><strong>—</strong><span class="line"></span><span>Case study</span></div>
-      <h2 class="s-title" id="cs-title">[Naziv projekta / klijent]</h2>
-    </div>
-    <div class="reveal">
-      <h3>Problem</h3><p>[početni problem klijenta]</p>
-      <h3>Cilj</h3><p>[cilj projekta]</p>
-      <h3>Usluga i realizacija</h3><p>[šta je VUG uradio i kako]</p>
-      <h3>Isporučena rešenja</h3><p>[funkcionalnosti]</p>
-      <h3>Rezultat</h3><p>[SAMO ako je potvrđen u postojećem sadržaju]</p>
-      <a class="btn btn--primary" href="#contact">Pokrenite sličan projekat</a>
-    </div>
-  </div>
-</section>
-
-TEAM ("Ko stoji iza VUG-a") — samo ako postoje stvarni podaci (ime, uloga, foto):
-<section class="section" id="team" aria-labelledby="team-title">
-  <div class="container">
-    <div class="s-head reveal"><h2 class="s-title" id="team-title">Ko stoji iza VUG-a</h2></div>
-    <div class="stagger">
-      <div class="feat"><h3 class="feat-title">[Ime i prezime]</h3><p class="feat-desc">[uloga]</p></div>
-    </div>
-  </div>
-</section>
-==========================================================================
-*/ ?>
-<!-- 06 REFERENCES -->
+<!-- 07 REFERENCES -->
 <section class="section" id="references" aria-labelledby="references-title">
     <div class="container">
         <div class="s-head reveal">
-            <div class="s-index"><strong>06</strong><span class="line"></span><span><?= $t['references_eyebrow'] ?></span></div>
+            <div class="s-index"><strong>07</strong><span class="line"></span><span><?= $t['references_eyebrow'] ?></span></div>
             <h2 class="s-title" id="references-title"><?= $t['references_title'] ?></h2>
             <p class="s-lead"><?= $t['references_subtitle'] ?></p>
         </div>
@@ -483,17 +487,20 @@ TEAM ("Ko stoji iza VUG-a") — samo ako postoje stvarni podaci (ime, uloga, fot
             <?php
             // w/h = originalne dimenzije (za aspect-ratio hint); WebP verzija se servira preko <picture>.
             $partners = [
-                ['file' => 'janko.PNG',        'name' => 'Janko Maksimović', 'href' => 'https://jankomaksimovic.rs/', 'w' => 360, 'h' => 200],
-                ['file' => 'stetext.png',      'name' => 'ŠteteX' , 'href' => 'https://stetex-naplata-stete.rs/', 'w' => 200, 'h' => 83],
-                ['file' => 'qelectronics.png', 'name' => 'Q Electronics' , 'href' => 'https://qelectronics.rs/', 'w' => 600, 'h' => 100],
+                // Redosled zadao korisnik 2026-12-25. Fit Sport je logo za tamnu podlogu (belo +
+                // narandžasto), pa se na hover vidi narandžasta - original sa tamnosivim tekstom
+                // bi se na tamnoj kartici izgubio.
+                ['file' => 'fitsport-color.png', 'name' => 'Fit Sport' , 'href' => 'https://fitsport.co.rs/', 'w' => 624, 'h' => 226],
+                ['file' => 'thermiq.png',      'name' => 'ThermiQ' , 'href' => 'https://www.thermiq.rs/', 'w' => 468, 'h' => 380, 'class' => 'ref--tall'],
                 ['file' => 'gotovac.png',      'name' => 'Gotovac' , 'href' => 'https://advokatigotovac.com/', 'w' => 640, 'h' => 144],
+                ['file' => 'vastrener.webp',   'name' => 'Vaš Trener' , 'href' => 'https://vastrener.com/', 'w' => 350, 'h' => 309],
+                ['file' => 'stetext.png',      'name' => 'ŠteteX' , 'href' => 'https://stetex-naplata-stete.rs/', 'w' => 200, 'h' => 83],
                 ['file' => 'padel.PNG',        'name' => 'Padel Pančevo' , 'href' => 'https://padelpancevo.com/', 'w' => 500, 'h' => 500],
                 ['file' => 'tara.png',         'name' => 'Tara' , 'href' => 'https://taraorg.com/', 'w' => 550, 'h' => 416],
-                ['file' => 'vastrener.webp',   'name' => 'Vaš Trener' , 'href' => 'http://vastrener.com/', 'w' => 350, 'h' => 309],
-                ['file' => 'thermiq.png',      'name' => 'ThermiQ' , 'href' => 'https://www.thermiq.rs/', 'w' => 468, 'h' => 380, 'class' => 'ref--tall'],
+                ['file' => 'qelectronics.png', 'name' => 'Q Electronics' , 'href' => 'https://qelectronics.rs/', 'w' => 600, 'h' => 100],
                 ['file' => 'kalupizza.PNG',    'name' => 'KaluPizza' , 'href' => 'https://kalupizza.rs/', 'w' => 500, 'h' => 374],
+                ['file' => 'janko.PNG',        'name' => 'Janko Maksimović', 'href' => 'https://jankomaksimovic.rs/', 'w' => 360, 'h' => 200],
                 ['file' => 'moravka.png',      'name' => 'Pro Moravka' , 'href' => 'https://promoravka.rs/', 'w' => 500, 'h' => 500],
-                ['file' => 'kosta.png',        'name' => 'Kosta' , 'href' => 'https://advokati-rs.com/beograd/yuristy/kosta-panovski/', 'w' => 428, 'h' => 573],
                 ['file' => 'rakija.png',       'name' => 'Rakia Connect' , 'href' => 'https://rakia-connect.com/', 'w' => 600, 'h' => 326],
             ];
             foreach ($partners as $p):
@@ -517,7 +524,7 @@ TEAM ("Ko stoji iza VUG-a") — samo ako postoje stvarni podaci (ime, uloga, fot
 <?php
 // Kontakt sekcija je DELJENA sa landing stranicama — markup je u partialu,
 // pa forma ne postoji u dve kopije. Broj sekcije ide kao parametar.
-$contact_num = '07';
+$contact_num = '08';
 require __DIR__ . '/partials/contact.php';
 ?>
 

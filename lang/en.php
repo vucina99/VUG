@@ -18,6 +18,9 @@ return [
     'nav_faq' => 'FAQ',
     'nav_contact' => 'Contact',
     'nav_services_all' => 'Our services',
+    'lp_firma' => 'Business websites',
+    'lp_shop' => 'Online shop development',
+    'lp_cena' => 'Website pricing',
     'lp_web_beograd' => 'Website development Belgrade',
     'lp_web_pancevo' => 'Website development Pančevo',
     'lp_social_beograd' => 'Social media management Belgrade',
@@ -33,12 +36,10 @@ return [
     'hero_subtitle' => 'VUG builds projects that don’t just look attractive - they capture attention, build trust and bring in clients. We combine creativity and strategy to set your brand apart from the competition and deliver real results.',
     'hero_cta_primary' => 'Start a project',
     'hero_cta_secondary' => 'Explore services',
-    'hero_stat_1_num' => '54+',
-    'hero_stat_1_label' => 'Happy clients',
-    'hero_stat_2_num' => '11+',
-    'hero_stat_2_label' => 'Years of experience',
-    'hero_stat_3_num' => '24/7',
-    'hero_stat_3_label' => 'Support & maintenance',
+    'hero_stat_1_label' => 'Years of experience',
+    'hero_stat_2_num' => '24/7',
+    'hero_stat_2_label' => 'Support and maintenance',
+    'hero_stat_3_label' => 'Quote turnaround',
 
     // Services
     'services_eyebrow' => 'Our services',
@@ -51,12 +52,6 @@ return [
     'service_1_tag_2' => 'Online shops',
     'service_1_tag_3' => 'Websites',
     'service_1_tag_4' => 'Custom code',
-
-    'service_3_title' => 'Mobile apps',
-    'service_3_desc' => 'Native and cross‑platform apps for iOS and Android - intuitive, fast and designed to keep your users on screen.',
-    'service_3_tag_1' => 'iOS',
-    'service_3_tag_2' => 'Android',
-    'service_3_tag_3' => 'Cross‑platform',
 
     'service_4_title' => 'Branding & graphic design',
     'service_4_desc' => 'Logo design, visual identity and full print - business cards, flyers, leaflets and trifold brochures that make your brand recognisable.',
@@ -105,42 +100,35 @@ return [
     'process_4_title' => 'Launch & grow',
     'process_4_desc' => 'The site goes live, campaigns roll out, we measure and keep optimising.',
 
-    // Marquee
-    'marquee_words' => ['Web Design', 'Web Development', 'Branding', 'SEO', 'Social Media', 'Marketing', 'UI/UX', 'E‑commerce', 'Strategy', 'Digital'],
-
-    // Tech stack
-    'tech_eyebrow' => 'Technologies',
-    'tech_title' => 'Tools we build with',
-    'tech_subtitle' => 'We use proven technologies and design tools - fast, secure, scalable.',
-
     // References
     'references_eyebrow' => 'References',
     'references_title' => 'Brands that trust us',
     'references_subtitle' => 'Some of the brands that have placed their trust in us and become part of our story.',
 
     // ── Portfolio (home section + /en/projects + /en/projects/<slug>) ──
-    // The project copy itself lives in php/projects.php (bilingual, like legal.php).
+    // The project copy itself lives in php/projects.php (bilingual).
     'nav_projects' => 'Projects',
 
     'projects_eyebrow' => 'Our projects',
-    'projects_title' => 'Delivered projects',
-    'projects_subtitle' => 'Below we highlight some of the projects we have delivered in website and web app development, mobile apps, branding and social media management.',
+    'projects_title' => 'Delivered <em>projects</em>',
+    'projects_subtitle' => 'A selection of projects we have delivered for clients across legal services, fitness and sport, hospitality, online retail and agriculture.',
     'projects_view' => 'Open project',
-    'projects_cta_all' => 'View all projects',
-    'projects_more_text' => 'The complete portfolio, with the details and results of every project, is in <em>one place</em>.',
+    'projects_all' => 'View all projects',
+    // Featured projects on the homepage (partials/featured-projects.php, 2026-12-25)
+    'fp_eyebrow' => 'Projects',
+    'fp_h2' => 'Some of our <em>projects</em>',
+    'fp_lead' => 'Some of the websites and web applications we have designed, developed and tailored to our clients’ needs.',
+    'home_fp_note_fitsport' => 'A website for three gyms in Pančevo - One Pass, prices and the timetable, plus an admin panel for writing bilingual news and handling messages.',
+    'home_fp_note_vastrener' => 'A web application where clients choose a trainer by location, sport, training type and price, with separate panels for trainers and admins.',
+    'home_fp_note_gotovac' => 'A bilingual website for a Belgrade law firm, with a traditional legal style, an expert blog and a form for booking online consultations.',
 
-    'pf_meta_title' => 'Portfolio - VUG agency projects | Websites, web apps and social media',
-    'pf_meta_description' => 'The VUG agency portfolio: websites and web apps, mobile apps, branding and social media management. See how we run a project - from the first conversation to a measurable result.',
-    'pf_meta_keywords' => 'portfolio, projects, website development, web app development, mobile apps, branding, social media management, VUG',
+    'pf_meta_title' => 'Portfolio | Websites and web applications | VUG Digital Agency',
+    'pf_meta_description' => 'VUG case studies: websites and web applications for law firms, gyms, a pizzeria, a padel club, an online shop and a family farm.',
     'pf_badge' => 'The VUG agency portfolio',
     'pf_title_1' => 'Ideas we turned into',
     'pf_title_2' => 'digital solutions',
     'pf_lead' => 'Some of the brands we have worked with recognised the value of a clear strategy, quality design and carefully considered digital solutions. We are proud of the projects we delivered together and of the results we achieved. Will your brand be on this list too?',
-    'pf_stat_1_label' => 'Projects delivered',
-    'pf_stat_2_label' => 'Project categories',
-    'pf_stat_3_label' => 'Technologies in use',
     'pf_cta_scroll' => 'Browse the projects',
-    'pf_ticker' => ['Websites', 'Web apps', 'Mobile apps', 'E‑commerce', 'Branding', 'Logo', 'Social media', 'Advertising', 'SEO'],
 
     // Oblasti rada (sekcija #scope na /projekti). Nazivi i redosled prate usluge
     // sa početne strane (services_*), da sajt govori istim jezikom.
@@ -158,74 +146,45 @@ return [
             ['Websites', 'Online shops', 'Web apps', 'Custom code'],
         ],
         [
-            'Mobile apps',
-            'Native and cross‑platform apps for iOS and Android - clear to use and connected to the same data as your website.',
-            ['iOS', 'Android', 'Cross‑platform', 'Website integration'],
-        ],
-        [
             'Branding & graphic design',
             'A visual identity that carries from screen to paper - from the logotype and typography to business cards, flyers and trifold brochures.',
             ['Logo & brand', 'UI/UX design', 'Business cards', 'Flyers & trifold'],
         ],
         [
-            'Social media & advertising',
-            'Instagram, Facebook, TikTok and LinkedIn, together with carefully managed Google and Meta campaigns. We create the content, plan the posts and manage the budget with a clear focus on results.',
-            ['Content & reels', 'Community', 'Google Ads', 'Meta Ads'],
+            'Social media management',
+            'Instagram, Facebook, TikTok and LinkedIn - we create the content, plan the posts and reply to your followers, so your profile presents the brand regularly and consistently.',
+            ['Content & reels', 'Content plan', 'Community'],
+        ],
+        [
+            'Marketing & advertising',
+            'Google and Meta campaigns and your Google Business Profile - we put the budget where it brings enquiries and report on the results regularly.',
+            ['Google Ads', 'Meta Ads', 'Google Business'],
         ],
     ],
 
-    'pd_back' => 'All projects',
-    'pd_client' => 'Client',
-    'pd_year' => 'Year',
-    'pd_duration' => 'Duration',
-    'pd_sector' => 'Industry',
-    'pd_services_label' => 'Services on this project',
-    'pd_visit' => 'Open the site',
-    'pd_summary_label' => 'Summary',
-    'pd_story_eyebrow' => 'About the project',
-    'pd_challenge' => 'The brief',
-    'pd_approach' => 'Our approach',
-    'pd_result' => 'The result',
-    'pd_highlights_eyebrow' => 'Delivery',
-    'pd_highlights_title' => 'Key functionality',
-    'pd_gallery_eyebrow' => 'Gallery',
     'pd_gallery_title' => 'Views from the project',
-    'pd_stack_title' => 'Technology and tools',
     'pd_prev' => 'Previous project',
     'pd_next' => 'Next project',
-    'pd_nav_eyebrow' => 'Other projects',
     'pd_lb_close' => 'Close preview',
     'pd_lb_prev' => 'Previous image',
     'pd_lb_next' => 'Next image',
-    'pd_story_title' => 'From brief to result',
     // Poziv na kontakt na dnu stranice projekta (svetla sekcija, iznad futera)
     'pd_cta_title_1' => 'Planning',
     'pd_cta_title_2' => 'a similar project?',
-    'pd_cta_note' => 'We reply within a few minutes.',
-
-    // ── Šablon „web“ (sajtovi i web aplikacije) ──
-    'pdw_live' => 'Live',
-    'pdw_preview' => 'Project preview',
-
-    // ── Šablon „social“ (vođenje društvenih mreža) ──
-    'pds_visit' => 'Open the profile',
-    'pds_channels_label' => 'Channels',
-    'pds_grid_label' => 'Post grid',
-    'pds_pillars_eyebrow' => 'Content',
-    'pds_pillars_title' => 'The formats we run',
-    'pds_pillars_lead' => 'Content does not happen by accident - every post belongs to one format, so the profile keeps a rhythm the audience recognises.',
-    'pds_formats_label' => 'Formats',
-    'pds_rhythm_eyebrow' => 'Rhythm',
-    'pds_rhythm_title' => 'The posting calendar',
-    'pds_rhythm_lead' => 'We know what goes out and when, so filming happens in a single session and the posts never stop.',
-    'pds_work_title' => 'What we do on the account',
-    'pds_reports_label' => 'Profile, identity and reports',
-    'pds_tools_label' => 'Tools we work with',
+    // Case study template (partials/project-case.php, 2026-11-18)
+    'pdc_delivered' => 'Delivered',
+    'pdc_tech' => 'Technologies',
+    'pdc_website' => 'Website',
+    'pdc_more_title' => 'More projects',
+    'pdc_zoom' => 'Enlarge screenshot',
+    'pdc_call' => 'Call us',
 
     // Testimonials
     'testimonials_eyebrow' => 'What clients say',
     'testimonials_title' => 'Words that push us to deliver more',
     'testimonials_subtitle' => 'Experiences from people who trusted us with their brand.',
+    'testimonials_pause' => 'Pause the reviews',
+    'testimonials_play' => 'Play the reviews',
     'testimonial_1_quote' => 'Vuk built a website for our law firm as well as a web application for managing cases and hearings. He understood our needs perfectly and created reliable, practical solutions that significantly improved the firm\'s daily work. Professional, responsible and always available. Highly recommended.',
     'testimonial_1_name' => 'Janko Maksimović',
     'testimonial_1_role' => 'Janko Maksimović Law Office',
@@ -256,9 +215,9 @@ return [
     'faq_title' => 'Before we begin',
     'faq_subtitle' => 'The most common questions we get from clients before we kick off.',
     'faq_1_q' => 'What does your agency do?',
-    'faq_1_a' => 'Our agency handles the complete digital development of brands and businesses - from building websites, web apps and mobile apps, to social media management, digital marketing, design and online strategy. Our goal is to give clients functional, modern and long‑lasting digital solutions that help their business grow.',
+    'faq_1_a' => 'Our agency handles the complete digital development of brands and businesses - from building websites and web apps, to social media management, digital marketing, design and online strategy. Our goal is to give clients functional, modern and long‑lasting digital solutions that help their business grow.',
     'faq_2_q' => 'How much does a website or web app cost?',
-    'faq_2_a' => 'The cost of a website or web app depends on the project scope, number of pages, design complexity, functionality and additional integrations. A simple presentation site has a different price than an online store or a custom web platform. After a short consultation and understanding your needs, we prepare a clear quote with a defined scope of work, timeline and price. We explain what shapes the price on our <a href="{lp_web_pancevo}">website development in Pančevo</a> page.',
+    'faq_2_a' => 'The cost of a website or web app depends on the project scope, number of pages, design complexity, functionality and additional integrations. A simple presentation site has a different price than an online store or a custom web platform. After a short consultation and understanding your needs, we prepare a clear quote with a defined scope of work, timeline and price. Starting prices for each package, and what each one includes, are published on our <a href="{lp_cena}">website pricing</a> page, and how we work with companies from Pančevo is described on the <a href="{lp_web_pancevo}">website development in Pančevo</a> page.',
     'faq_3_q' => 'Do you redesign existing websites or apps?',
     'faq_3_a' => 'Yes. If you already have a website or app but it no longer looks modern, isn\'t fast enough, isn\'t mobile‑friendly or doesn\'t deliver results, we can do a complete redesign. A redesign can include visual improvements, a better page structure, content optimisation, technical improvements and adding new functionality.',
     'faq_4_q' => 'Do you offer maintenance once the app is finished?',
@@ -276,10 +235,8 @@ return [
 
     // CTA banner
     'cta_eyebrow' => 'Next step',
-    'cta_title' => 'A great idea deserves real execution',
     'cta_subtitle' => 'Free consultation, clear quote within 24h, no strings attached. Good collaboration starts with a good conversation.',
     'cta_primary' => 'Send an enquiry',
-    'cta_secondary' => 'Call us',
 
     // Contact
     'contact_eyebrow' => 'Contact',
@@ -290,11 +247,9 @@ return [
     'contact_info_location' => 'Vojvođanska 12b, Pančevo, Serbia',
     // Address link to the Google Business Profile (contact section + footer). Same URL in both languages.
     'contact_info_maps_url' => 'https://share.google/wW8vHdh47mp3baN9D',
-    'contact_info_maps_aria' => 'VUG Digital Agency, Vojvođanska 12b, Pančevo on Google Maps',
-    // Full address with postal code - legal texts only (legal.php).
-    'contact_info_location_full' => 'Vojvođanska 12b, 26000 Pančevo, Serbia',
+    'contact_info_maps_aria' => 'VUG Digital Agency, Vojvođanska 12b, Pančevo, Serbia on Google Maps',
     'contact_map_title' => 'Map - VUG Digital Agency, Vojvođanska 12b, Pančevo',
-    'contact_info_hours' => 'Every day · 24/7',
+    'contact_info_hours' => 'Every day · 7:30–20:00',
 
     'form_name' => 'Full name',
     'form_name_ph' => 'e.g. John Smith',
@@ -321,12 +276,15 @@ return [
     'footer_tagline' => 'VUG Digital Agency - a digital agency dedicated to strategy, quality and measurable results.',
     'footer_nav' => 'Navigation',
     'footer_services' => 'Useful links',
-    'footer_company' => 'Agency',
     'footer_contact' => 'Contact',
     'footer_rights' => 'All rights reserved.',
-    'footer_made' => 'Made with passion.',
-    'footer_legal' => 'Legal',
-    'footer_privacy' => 'Privacy Policy',
-    'footer_terms' => 'Terms of Use',
-    'footer_cookies' => 'Cookie Policy',
+    // Privacy policy and cookie consent (2026-12-28)
+    'footer_privacy' => 'Privacy policy',
+    'consent_label' => 'Cookies',
+    'consent_text' => 'Essential cookies keep the website running. With your consent, we also use Google Analytics and Microsoft Clarity to understand how the website is used and to improve it.',
+    'consent_more' => 'More in our privacy policy',
+    'consent_accept' => 'Accept',
+    'consent_reject' => 'Reject',
+    'consent_settings' => 'Cookie settings',
+    'form_privacy_note' => 'We use the information in this form to respond to your enquiry and prepare a quotation.',
 ];

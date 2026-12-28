@@ -4,7 +4,7 @@
  *
  * Rute (root .htaccess):
  *   /projekti      -> projekti.php
- *   /en/projects   -> projekti.php?lang=en
+ *   /en/projects   -> projekti.php (jezik iz putanje, php/routes.php)
  *
  * Sadržaj projekata dolazi iz php/projects.php. Dok je taj fajl u DEMO režimu
  * ($GLOBALS['VUG_PROJECTS_DEMO'] = true), stranica je noindex — da izmišljeni
@@ -24,40 +24,41 @@ if ($pi !== '') {
     exit;
 }
 
-$lang = (($_GET['lang'] ?? '') === 'en' || preg_match('#/en(/|$|\?)#', $_SERVER['REQUEST_URI'] ?? '')) ? 'en' : 'sr';
+require __DIR__ . '/php/routes.php';
+$base  = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+// Jezik iz PUTANJE (/projekti ili /en/projects), ne iz query stringa.
+$route = vug_route_match($base);
+$lang  = $route ? $route['lang'] : ((($_GET['lang'] ?? '') === 'en') ? 'en' : 'sr');
 $t = require __DIR__ . '/lang/' . $lang . '.php';
 require __DIR__ . '/php/icons.php';
 require __DIR__ . '/php/projects.php';
 
 $SITE_URL = 'https://vugagency.com';
-$base     = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
-$home     = $lang === 'en' ? $base . '/en' : ($base === '' ? '/' : $base . '/');
+$home     = vug_url('home', $lang, $base);
 
-$abs_sr    = $SITE_URL . '/projekti';
-$abs_en    = $SITE_URL . '/en/projects';
+$abs_sr    = vug_abs('projects', 'sr', $SITE_URL);
+$abs_en    = vug_abs('projects', 'en', $SITE_URL);
 $canonical = $lang === 'en' ? $abs_en : $abs_sr;
+
+// Direktan pristup /projekti.php -> 301 na čist URL (kao landing.php i usluga.php).
+if (vug_request_path($base) === 'projekti.php') {
+    header('Location: ' . vug_url('projects', $lang, $base) . vug_keep_query(['lang']), true, 301);
+    exit;
+}
 
 $all       = vug_projects($lang);
 $phone_clean = preg_replace('/\s+/', '', $t['contact_info_phone']); // koristi ga partials/footer.php
 
-// Ukupan broj različitih tehnologija/alata kroz sve projekte (hero statistika)
-$tools = [];
-foreach ($all as $p) { foreach ($p['stack'] as $s) { $tools[$s] = true; } }
-
 /* ── SEO ── */
 $meta_title       = $t['pf_meta_title'];
 $meta_description = $t['pf_meta_description'];
-$meta_keywords    = $t['pf_meta_keywords'];
 $og_image         = $SITE_URL . '/img/og-image.png';
-$alt_links = [
-    ['hreflang' => 'sr-RS',     'href' => $abs_sr],
-    ['hreflang' => 'en',        'href' => $abs_en],
-    ['hreflang' => 'x-default', 'href' => $abs_sr],
-];
-// DEMO sadržaj se ne indeksira (vidi php/projects.php).
+$hreflang         = ['sr' => $abs_sr, 'en' => $abs_en];
+// DEMO sadržaj se ne indeksira (vidi php/projects.php). noindex, ali FOLLOW - linkovi
+// ka uslugama se i dalje prate; head.php sam izostavlja hreflang dok je noindex.
 $robots = !empty($GLOBALS['VUG_PROJECTS_DEMO'])
-    ? 'noindex, nofollow'
-    : 'index, follow, max-image-preview:large, max-snippet:-1';
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 $json_ld = [
     '@context' => 'https://schema.org',
@@ -97,18 +98,18 @@ $json_ld = [
 
 /* ── Konfiguracija deljenih partiala ── */
 $nav_prefix       = $home;   // sidra vode na sekcije početne
-$contact_href     = $home . '#contact';
-$cta_href         = $home . '#contact';
+// Portfolio nema formu - upit ide na stranicu Kontakt.
+$contact_href     = vug_url('kontakt', $lang, $base);
+$cta_href         = $contact_href;
 $show_lang_toggle = true;
-$href_other       = $lang === 'en' ? ($base === '' ? '/projekti' : $base . '/projekti') : $base . '/en/projects';
+$href_other       = vug_url('projects', $lang === 'en' ? 'sr' : 'en', $base);
 $nav_active       = 'projects';
 
 /* ── Above-the-fold override: hero podstranice (ostalo je u css/style.css) ── */
 $extra_head = <<<'HTML'
     <style>
-        .hero--sub{min-height:auto;padding:calc(var(--nav-h) + 80px) 0 clamp(28px,4vw,52px);}
+        .hero--sub{min-height:auto;padding:calc(var(--nav-h) + 80px) 0 clamp(72px,9vw,120px);}
         .hero--sub .hero-title{max-width:26ch;}
-        .hero--sub .hero-meta{margin-top:clamp(44px,5vw,72px);}
         .hero--sub .hero-lead{max-width:58ch;margin-bottom:40px;}
         @media (max-width:991.98px){.hero--sub{padding:calc(var(--nav-h) + 48px) 0 56px;}}
     </style>
@@ -145,36 +146,8 @@ require __DIR__ . '/partials/header.php';
                 <?= vug_icon('arrow-right') ?>
             </a>
         </div>
-
-        <div class="hero-meta">
-            <div class="hero-meta-item">
-                <div class="num"><span class="counter" data-target="<?= count($all) ?>" data-suffix="">0</span></div>
-                <div class="label"><?= htmlspecialchars($t['pf_stat_1_label']) ?></div>
-            </div>
-            <div class="hero-meta-item">
-                <div class="num"><span class="counter" data-target="3" data-suffix="">0</span></div>
-                <div class="label"><?= htmlspecialchars($t['pf_stat_2_label']) ?></div>
-            </div>
-            <div class="hero-meta-item">
-                <div class="num"><span class="counter" data-target="<?= count($tools) ?>" data-suffix="+">0</span></div>
-                <div class="label"><?= htmlspecialchars($t['pf_stat_3_label']) ?></div>
-            </div>
-        </div>
     </div>
 </header>
-
-<!-- Traka reči — prelaz od heroja ka mreži -->
-<div class="pf-ticker" aria-hidden="true">
-    <div class="pf-ticker-track">
-        <?php // Gradijent ide po indeksu REČI (ne :nth-child), da oba prolaza
-              // izgledaju identično i kad je broj reči neparan — inače se na
-              // mestu gde se animacija vraća vidi skok u boji.
-        for ($pass = 0; $pass < 2; $pass++):
-            foreach ($t['pf_ticker'] as $wi => $w): ?>
-                <span class="pf-ticker-item<?= $wi % 2 ? ' is-grad' : '' ?>"><?= htmlspecialchars($w) ?><span class="dot"></span></span>
-        <?php endforeach; endfor; ?>
-    </div>
-</div>
 
 <!-- 01 PROJEKTI: mreža (svetla sekcija, bele kartice).
      Filter po kategoriji i brojač „Prikazano X od Y" su uklonjeni
@@ -183,7 +156,7 @@ require __DIR__ . '/partials/header.php';
     <div class="container">
         <div class="s-head reveal" style="margin-bottom: clamp(40px, 5vw, 64px);">
             <div class="s-index"><strong>01</strong><span class="line"></span><span><?= htmlspecialchars($t['projects_eyebrow']) ?></span></div>
-            <h2 class="s-title" id="work-title"><?= htmlspecialchars($t['projects_title']) ?></h2>
+            <h2 class="s-title" id="work-title"><?= $t['projects_title'] /* sme <em> - tekst iz lang/*.php */ ?></h2>
             <p class="s-lead"><?= htmlspecialchars($t['projects_subtitle']) ?></p>
         </div>
 

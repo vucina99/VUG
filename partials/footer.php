@@ -14,7 +14,8 @@
 $nav_prefix   = $nav_prefix   ?? '';
 $contact_href = $contact_href ?? ($nav_prefix . '#contact');
 $is_sr        = (($t['lang_code'] ?? 'sr') === 'sr');
-$legal_q      = (($lang ?? 'sr') === 'en') ? '?lang=en' : '';
+require_once __DIR__ . '/../php/routes.php';
+$foot_lang    = $is_sr ? 'sr' : 'en';
 $root         = dirname(__DIR__);
 ?>
 </main>
@@ -38,20 +39,22 @@ $root         = dirname(__DIR__);
                 <div class="footer-h"><?= $t['footer_nav'] ?></div>
                 <ul class="footer-list">
                     <li><a href="<?= $nav_prefix ?>#services"><?= $t['nav_services'] ?></a></li>
+                    <li><a href="<?= $projects_href ?>"><?= $t['nav_projects'] ?></a></li>
                     <li><a href="<?= $nav_prefix ?>#about"><?= $t['nav_about'] ?></a></li>
                     <li><a href="<?= $nav_prefix ?>#process"><?= $t['nav_process'] ?></a></li>
                     <li><a href="<?= $nav_prefix ?>#faq"><?= $t['nav_faq'] ?></a></li>
                     <li><a href="<?= $nav_prefix ?>#references"><?= $t['nav_references'] ?></a></li>
-                    <li><a href="<?= $contact_href ?>"><?= $t['nav_contact'] ?></a></li>
+                    <li><a href="<?= $contact_page_href ?>"><?= $t['nav_contact'] ?></a></li>
                 </ul>
             </div>
             <div>
                 <div class="footer-h"><?= $t['footer_services'] ?></div>
                 <ul class="footer-list">
-                    <?php /* Isti spisak kao padajuća lista „Usluge“ u meniju ($nav_lp i
-                             $nav_lp_base iz partials/header.php; EN ide na /en/<slug>). */ ?>
-                    <?php foreach ($nav_lp as $lp_slug => $lp_label): ?>
-                    <li><a href="<?= $nav_lp_base ?>/<?= $lp_slug ?>"><?= htmlspecialchars($lp_label) ?></a></li>
+                    <?php /* Isti spisak kao padajuća lista „Usluge“ u meniju ($nav_lp iz
+                             partials/header.php; adrese iz php/routes.php, EN ima engleski URL). */ ?>
+                    <?php /* Marketing agencija Pančevo/Beograd NE idu u futer (zahtev 2026-12-25) - ostaju u meniju. */ ?>
+                    <?php foreach ($nav_lp as $lp_key => $lp_label): if (str_starts_with($lp_key, 'marketing-')) continue; ?>
+                    <li><a href="<?= vug_url($lp_key, $foot_lang, $base) ?>"><?= htmlspecialchars($lp_label) ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
@@ -66,16 +69,25 @@ $root         = dirname(__DIR__);
         </div>
 
         <div class="footer-bottom">
-            <span>&copy; <?= date('Y') ?> VUG. <?= $t['footer_rights'] ?></span>
-            <nav class="footer-legal" aria-label="<?= $t['footer_legal'] ?>">
-                <a href="<?= $base ?>/politika-privatnosti<?= $legal_q ?>"><?= $t['footer_privacy'] ?></a>
-                <a href="<?= $base ?>/uslovi-koriscenja<?= $legal_q ?>"><?= $t['footer_terms'] ?></a>
-                <a href="<?= $base ?>/politika-kolacica<?= $legal_q ?>"><?= $t['footer_cookies'] ?></a>
-            </nav>
-            <span><?= $t['footer_made'] ?></span>
+            <span>&copy; <?= date('Y') ?> VUG Digital Agency. <?= $t['footer_rights'] ?></span>
+            <span class="footer-legal">
+                <a href="<?= vug_url('privacy', $foot_lang, $base) ?>"><?= $t['footer_privacy'] ?></a>
+                <button type="button" class="footer-legal-btn js-consent-open"><?= $t['consent_settings'] ?></button>
+            </span>
         </div>
     </div>
 </footer>
+
+<!-- Pristanak za kolačiće (2026-12-28). Skriven dok js/main.js ne utvrdi da izbor ne postoji;
+     „Prihvatam“ i „Odbijam“ su jednako vidljivi. Izbor = kolačić vug_consent (6 meseci). -->
+<div class="consent" id="consent" role="region" aria-label="<?= htmlspecialchars($t['consent_label']) ?>" hidden>
+    <p class="consent-text"><?= htmlspecialchars($t['consent_text']) ?>
+        <a href="<?= vug_url('privacy', $foot_lang, $base) ?><?= $foot_lang === 'en' ? '#cookies' : '#kolacici' ?>"><?= htmlspecialchars($t['consent_more']) ?></a></p>
+    <div class="consent-actions">
+        <button type="button" class="btn consent-btn js-consent-reject"><?= htmlspecialchars($t['consent_reject']) ?></button>
+        <button type="button" class="btn consent-btn js-consent-accept"><?= htmlspecialchars($t['consent_accept']) ?></button>
+    </div>
+</div>
 
 <a href="#main" class="to-top" aria-label="<?= $is_sr ? 'Na vrh' : 'Back to top' ?>"><?= vug_icon('arrow-up') ?></a>
 

@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Obe jezičke verzije se indeksiraju (od 2026-11-05). Svaki <url> nosi pun,
      RECIPROČAN hreflang skup (sr + en + x-default -> srpska) - isti kao <link rel="alternate">
-     u <head>-u (partials/head.php). EN URL-ovi koriste isti srpski slug pod /en/.
+     u <head>-u (partials/head.php). Od 2026-12-25 EN URL-ovi imaju ENGLESKE slugove
+     (php/routes.php je jedan izvor adresa; stari EN URL-ovi 301-uju u .htaccess), a
+     portfolio (/projekti + 11 projekata) je u sitemap-u jer su demo projekti uklonjeni.
      <lastmod> menjati SAMO za stranice čiji se sadržaj stvarno promenio.
      Namerno BEZ <changefreq>/<priority> (Google ih ignoriše) i BEZ <image:title>
      (Google ga je ukinuo 2022). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vugagency.com/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/"/>
@@ -18,9 +20,9 @@
   </url>
   <url>
     <loc>https://vugagency.com/izrada-web-sajta-pancevo</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/izrada-web-sajta-pancevo"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/izrada-web-sajta-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/web-design-pancevo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/izrada-web-sajta-pancevo"/>
     <image:image>
       <image:loc>https://vugagency.com/img/web-mockup.svg</image:loc>
@@ -28,9 +30,9 @@
   </url>
   <url>
     <loc>https://vugagency.com/izrada-web-sajta-beograd</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/izrada-web-sajta-beograd"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/izrada-web-sajta-beograd"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/web-design-belgrade"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/izrada-web-sajta-beograd"/>
     <image:image>
       <image:loc>https://vugagency.com/img/web-mockup.svg</image:loc>
@@ -38,9 +40,9 @@
   </url>
   <url>
     <loc>https://vugagency.com/vodjenje-drustvenih-mreza-pancevo</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/vodjenje-drustvenih-mreza-pancevo"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/vodjenje-drustvenih-mreza-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/social-media-management-pancevo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/vodjenje-drustvenih-mreza-pancevo"/>
     <image:image>
       <image:loc>https://vugagency.com/img/social-mockup.svg</image:loc>
@@ -50,7 +52,7 @@
     <loc>https://vugagency.com/vodjenje-drustvenih-mreza-beograd</loc>
     <lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/vodjenje-drustvenih-mreza-beograd"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/vodjenje-drustvenih-mreza-beograd"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/social-media-management-belgrade"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/vodjenje-drustvenih-mreza-beograd"/>
     <image:image>
       <image:loc>https://vugagency.com/img/social-mockup.svg</image:loc>
@@ -58,9 +60,9 @@
   </url>
   <url>
     <loc>https://vugagency.com/marketing-agencija-pancevo</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/marketing-agencija-pancevo"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/marketing-agencija-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/digital-marketing-agency-pancevo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/marketing-agencija-pancevo"/>
     <image:image>
       <image:loc>https://vugagency.com/img/marketing-mockup.svg</image:loc>
@@ -68,17 +70,54 @@
   </url>
   <url>
     <loc>https://vugagency.com/marketing-agencija-beograd</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/marketing-agencija-beograd"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/marketing-agencija-beograd"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/digital-marketing-agency-belgrade"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/marketing-agencija-beograd"/>
     <image:image>
       <image:loc>https://vugagency.com/img/marketing-mockup.svg</image:loc>
     </image:image>
   </url>
   <url>
+    <loc>https://vugagency.com/cena-izrade-sajta</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/cena-izrade-sajta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/website-design-prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/cena-izrade-sajta"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/pricing-mockup.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/izrada-sajta-za-firmu</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/izrada-sajta-za-firmu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/business-website-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/izrada-sajta-za-firmu"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/business-mockup.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/izrada-internet-prodavnice</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/izrada-internet-prodavnice"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/ecommerce-website-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/izrada-internet-prodavnice"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/shop-mockup.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/kontakt</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/kontakt"/>
+  </url>
+  <url>
     <loc>https://vugagency.com/en</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/"/>
@@ -87,63 +126,348 @@
     </image:image>
   </url>
   <url>
-    <loc>https://vugagency.com/en/izrada-web-sajta-pancevo</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://vugagency.com/en/web-design-pancevo</loc>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/izrada-web-sajta-pancevo"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/izrada-web-sajta-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/web-design-pancevo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/izrada-web-sajta-pancevo"/>
     <image:image>
       <image:loc>https://vugagency.com/img/web-mockup.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://vugagency.com/en/izrada-web-sajta-beograd</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://vugagency.com/en/web-design-belgrade</loc>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/izrada-web-sajta-beograd"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/izrada-web-sajta-beograd"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/web-design-belgrade"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/izrada-web-sajta-beograd"/>
     <image:image>
       <image:loc>https://vugagency.com/img/web-mockup.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://vugagency.com/en/vodjenje-drustvenih-mreza-pancevo</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://vugagency.com/en/social-media-management-pancevo</loc>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/vodjenje-drustvenih-mreza-pancevo"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/vodjenje-drustvenih-mreza-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/social-media-management-pancevo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/vodjenje-drustvenih-mreza-pancevo"/>
     <image:image>
       <image:loc>https://vugagency.com/img/social-mockup.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://vugagency.com/en/vodjenje-drustvenih-mreza-beograd</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://vugagency.com/en/social-media-management-belgrade</loc>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/vodjenje-drustvenih-mreza-beograd"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/vodjenje-drustvenih-mreza-beograd"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/social-media-management-belgrade"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/vodjenje-drustvenih-mreza-beograd"/>
     <image:image>
       <image:loc>https://vugagency.com/img/social-mockup.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://vugagency.com/en/marketing-agencija-pancevo</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://vugagency.com/en/digital-marketing-agency-pancevo</loc>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/marketing-agencija-pancevo"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/marketing-agencija-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/digital-marketing-agency-pancevo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/marketing-agencija-pancevo"/>
     <image:image>
       <image:loc>https://vugagency.com/img/marketing-mockup.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://vugagency.com/en/marketing-agencija-beograd</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://vugagency.com/en/digital-marketing-agency-belgrade</loc>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/marketing-agencija-beograd"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/marketing-agencija-beograd"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/digital-marketing-agency-belgrade"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/marketing-agencija-beograd"/>
     <image:image>
       <image:loc>https://vugagency.com/img/marketing-mockup.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/website-design-prices</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/cena-izrade-sajta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/website-design-prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/cena-izrade-sajta"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/pricing-mockup.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/business-website-development</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/izrada-sajta-za-firmu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/business-website-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/izrada-sajta-za-firmu"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/business-mockup.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/ecommerce-website-development</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/izrada-internet-prodavnice"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/ecommerce-website-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/izrada-internet-prodavnice"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/shop-mockup.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/contact</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/kontakt"/>
+  </url>
+  <url>
+    <loc>https://vugagency.com/politika-privatnosti</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/politika-privatnosti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/politika-privatnosti"/>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/privacy-policy</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/politika-privatnosti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/politika-privatnosti"/>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti"/>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/vastrener</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/vastrener"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/vastrener"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/vastrener"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/vastrener/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/fitsport</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/fitsport"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/fitsport"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/fitsport"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/fitsport/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/kalupizza</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/kalupizza"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/kalupizza"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/kalupizza"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/kalupizza/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/gotovac</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/gotovac"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/gotovac"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/gotovac"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/gotovac/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/advapp</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/advapp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/advapp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/advapp"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/advapp/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/padel-pancevo</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/padel-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/padel-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/padel-pancevo"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/padel-pancevo/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/tara</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/tara"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/tara"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/tara"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/tara/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/janko-maksimovic</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/janko-maksimovic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/janko-maksimovic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/janko-maksimovic"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/janko-maksimovic/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/stetex</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/stetex"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/stetex"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/stetex"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/stetex/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/kalupizza-sajt</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/kalupizza-sajt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/kalupizza-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/kalupizza-sajt"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/kalupizza-sajt/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/projekti/promoravka</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/promoravka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/promoravka"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/promoravka"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/promoravka/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti"/>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/vastrener</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/vastrener"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/vastrener"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/vastrener"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/vastrener/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/fitsport</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/fitsport"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/fitsport"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/fitsport"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/fitsport/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/kalupizza</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/kalupizza"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/kalupizza"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/kalupizza"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/kalupizza/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/gotovac</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/gotovac"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/gotovac"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/gotovac"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/gotovac/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/advapp</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/advapp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/advapp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/advapp"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/advapp/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/padel-pancevo</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/padel-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/padel-pancevo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/padel-pancevo"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/padel-pancevo/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/tara</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/tara"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/tara"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/tara"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/tara/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/janko-maksimovic</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/janko-maksimovic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/janko-maksimovic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/janko-maksimovic"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/janko-maksimovic/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/stetex</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/stetex"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/stetex"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/stetex"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/stetex/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/kalupizza-website</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/kalupizza-sajt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/kalupizza-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/kalupizza-sajt"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/kalupizza-sajt/01-hero-mockup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vugagency.com/en/projects/promoravka</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vugagency.com/projekti/promoravka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vugagency.com/en/projects/promoravka"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vugagency.com/projekti/promoravka"/>
+    <image:image>
+      <image:loc>https://vugagency.com/img/projects/promoravka/01-hero-mockup.webp</image:loc>
     </image:image>
   </url>
 </urlset>

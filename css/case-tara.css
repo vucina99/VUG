@@ -1,0 +1,102 @@
+/* ==========================================================
+   CASE STUDY - TARA (2026-12-21). Dodaje se POSLE css/case.css (projekat.php
+   spaja case.css + case-<case>.css i ubacuje ih INLINE), pa ovde stoje samo boje i
+   tipografija brenda preko istih --vt-* tokena. Raspored i tipovi sekcija su
+   zajednički (partials/project-case.php).
+
+   Brend (tema „Flow“ na taraorg.com): maslinasta #858E2B (znak, traka sa porukama,
+   futer, dugmad za akcije), skoro crna #242424 (tekst, dugmad za kupovinu),
+   narandžasta #FFA842 (brojač kutije), svetlosiva #F7F7F7 (pozadine fotografija).
+   Fontovi sajta: Instrument Sans (naslovi, 700) i Figtree (tekst) -
+   fonts/instrument-sans-*.woff2 i fonts/figtree-*.woff2 (Google Fonts, OFL,
+   preuzeto 2026-12-21).
+   Kontrast (WCAG AA): akcent na tamnom #E3EA9C (6:1 na najsvetlijem delu tamne
+   podloge #4E5719), na svetlom tamna maslinasta #5A6219 (6,6:1 na beloj).
+   Čista #858E2B na beloj je samo 3,6:1 - ne koristiti je za tekst.
+   ========================================================== */
+
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/instrument-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/instrument-sans-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url('../fonts/figtree-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url('../fonts/figtree-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+/* ---------- Tokeni ---------- */
+.vt-case--tara{
+    --vt-blue:#5A6219;        /* brojke, krugovi i naslovi kartica na svetlom */
+    --vt-blue-light:#5A6219;  /* akcent na svetloj podlozi */
+    --vt-blue-dark:#3A4010;
+    --vt-navy:#2A300C;
+    --vt-grey:#6E7160;
+    --vt-sky:#E3EA9C;         /* akcent na tamnoj podlozi (svetla maslinasta) */
+    --vt-ink:#242424;
+    --vt-ink-soft:#5A5C52;
+    --vt-surface:#F4F5EC;
+    --vt-line-light:#E2E4D6;
+    --vt-ff-head:'Instrument Sans',Arial,sans-serif;
+    --vt-ff:'Figtree',Arial,sans-serif;
+}
+
+/* Instrument Sans je zbijen i jak u 700: naslovi blago uži, bez prevelikog razmaka */
+.vt-case--tara .vt-h1{font-size:80px;font-weight:700;line-height:1;letter-spacing:-.035em;}
+.vt-case--tara .vt-h2{font-size:52px;font-weight:700;line-height:1.06;letter-spacing:-.03em;}
+.vt-case--tara .vt-h3{font-size:24px;font-weight:700;letter-spacing:-.01em;}
+.vt-case--tara .vt-item__title,
+.vt-case--tara .vt-flow__title,
+.vt-case--tara .vt-scale__title{font-size:21px;font-weight:700;line-height:1.3;letter-spacing:-.01em;}
+.vt-case--tara .vt-glass__title{font-size:27px;font-weight:700;letter-spacing:-.02em;}
+.vt-case--tara .vt-type__name{font-size:48px;font-weight:700;letter-spacing:-.03em;}
+.vt-case--tara .vt-type__abc{font-size:18px;font-weight:400;}
+.vt-case--tara .vt-logo{height:112px;}
+/* krug u toku: narandžasti prsten kao brojač kutije */
+.vt-case--tara .vt-flow__n{box-shadow:0 0 0 4px #FFD9A6;}
+.vt-case--tara .vt-flow__step:hover .vt-flow__n{box-shadow:0 0 0 6px #fff,0 0 0 8px #FFA842;}
+
+/* ---------- Pozadine: maslinasta iz znaka sa toplim narandžastim sjajem ---------- */
+.vt-case--tara .vt-bg-dark{
+    background:
+        radial-gradient(900px 620px at 84% 8%,rgba(255,168,66,.16),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(24,28,6,.85),transparent 60%),
+        linear-gradient(155deg,#4E5719 0%,#3B4212 52%,#252A0A 100%);
+}
+.vt-case--tara .vt-bg-dark.vt-flip{
+    background:
+        radial-gradient(900px 620px at 84% 92%,rgba(255,168,66,.16),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(24,28,6,.85),transparent 60%),
+        linear-gradient(25deg,#4E5719 0%,#3B4212 52%,#252A0A 100%);
+}
+/* umesto trougla VašTrener-a: obris lista i grančice iz znaka TARA */
+.vt-case--tara .vt-bg-dark::after{
+    width:440px;height:520px;top:-50px;right:-60px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 360' fill='none' stroke='rgba(227,234,156,0.12)' stroke-width='1.5'%3E%3Cpath d='M150 340C150 250 150 170 150 40'/%3E%3Cpath d='M150 120C110 112 70 84 58 36c46 2 84 30 92 84z'/%3E%3Cpath d='M150 120c-22-28-60-38-92-84'/%3E%3Cpath d='M150 190c44-6 84-36 96-88-48 2-88 34-96 88z'/%3E%3Cpath d='M150 190c26-30 62-50 96-88'/%3E%3Cpath d='M150 262c-40-4-78-30-90-74 44 0 82 26 90 74z'/%3E%3Cpath d='M150 262c-22-26-56-48-90-74'/%3E%3Ccircle cx='150' cy='26' r='12'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.vt-case--tara .vt-bg-deep{background:linear-gradient(180deg,#252A0A 0%,#3B4212 100%);}
+.vt-case--tara .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(133,142,43,.14),transparent 60%),var(--vt-surface);}
+.vt-case--tara .vt-bg-white{background:#fff;}
+/* svetla podloga sa toplom nijansom, kao svetlosive pozadine fotografija na sajtu */
+.vt-case--tara .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(133,142,43,.05) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(255,168,66,.12),transparent 60%),
+        #F6F6F0;
+}
+.vt-case--tara .vt-orbits circle{stroke:rgba(133,142,43,.22);}
+.vt-case--tara .vt-orbits .vt-orbit-dot--a{fill:#858E2B;}
+.vt-case--tara .vt-orbits .vt-orbit-dot--b{fill:#FFA842;}
+.vt-case--tara .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--tara .vt-zoom__ic{background:rgba(37,42,10,.72);}
+.vt-case--tara .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(37,42,10,.5);}
+
+@media (max-width:1199.98px){
+    .vt-case--tara .vt-h1{font-size:64px;}
+    .vt-case--tara .vt-h2{font-size:44px;}
+}
+@media (max-width:767.98px){
+    .vt-case--tara .vt-h1{font-size:46px;}
+    .vt-case--tara .vt-h2{font-size:33px;}
+    .vt-case--tara .vt-item__title,
+    .vt-case--tara .vt-flow__title,
+    .vt-case--tara .vt-scale__title{font-size:19px;}
+    .vt-case--tara .vt-type__name{font-size:34px;}
+    .vt-case--tara .vt-logo{height:92px;}
+    .vt-case--tara .vt-bg-dark::after{width:280px;height:330px;top:-30px;right:-80px;}
+}

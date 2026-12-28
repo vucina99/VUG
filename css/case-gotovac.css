@@ -1,0 +1,108 @@
+/* ==========================================================
+   CASE STUDY - Gotovac & Saradnici (2026-12-22). Dodaje se POSLE css/case.css
+   (projekat.php spaja case.css + case-<case>.css i ubacuje ih INLINE), pa ovde
+   stoje samo boje i tipografija sajta kancelarije preko istih --vt-* tokena.
+   Raspored i tipovi sekcija su zajednički (partials/project-case.php).
+
+   Brend (C:\wamp64\www\gotovacWebsiteNew\public\css\style.css): teget #0E2442
+   (tamnije #0B1D36 / #081528), mesing #A8834A (svetlije #C9A66B, tamnije
+   #7A5C2E), pergament #F6F0E4, papir #FFFDF8, tekst #1E1B16. Naslovi Cinzel
+   (ima samo verzale i kapitalke - nema malih slova), tekst Lora, kao na sajtu
+   (fonts/cinzel-*.woff2, fonts/lora-*.woff2 sa Google Fonts, OFL).
+   Kontrast (WCAG AA): akcent na tamnom #C9A66B, na svetlom #7A5C2E.
+   ========================================================== */
+
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url('../fonts/cinzel-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url('../fonts/cinzel-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/lora-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/lora-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/lora-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/lora-italic-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+/* ---------- Tokeni ---------- */
+.vt-case--gotovac{
+    --vt-blue:#0E2442;        /* brojke, krugovi i naslovi kartica na svetlom (teget sajta) */
+    --vt-blue-light:#7A5C2E;  /* akcent na svetloj podlozi (tamni mesing) */
+    --vt-blue-dark:#0B1D36;
+    --vt-navy:#081528;
+    --vt-grey:#6E665A;
+    --vt-sky:#C9A66B;         /* akcent na tamnoj podlozi (svetli mesing) */
+    --vt-ink:#1E1B16;
+    --vt-ink-soft:#4B4439;
+    --vt-surface:#F6F0E4;
+    --vt-line-light:#DCCFB4;
+    --vt-ff-head:'Cinzel','Times New Roman',serif;
+    --vt-ff:'Lora',Georgia,'Times New Roman',serif;
+}
+
+/* Cinzel je širok i ima samo verzale: manji naslovi, težina 600, blago razmaknuta slova (kao na sajtu) */
+.vt-case--gotovac .vt-h1{font-size:62px;font-weight:600;line-height:1.08;letter-spacing:.01em;}
+.vt-case--gotovac .vt-h2{font-size:42px;font-weight:600;line-height:1.16;letter-spacing:.01em;}
+.vt-case--gotovac .vt-h3{font-size:22px;font-weight:600;letter-spacing:.02em;}
+.vt-case--gotovac .vt-item__title,
+.vt-case--gotovac .vt-flow__title,
+.vt-case--gotovac .vt-dev__title{font-size:19px;font-weight:600;line-height:1.35;letter-spacing:.02em;}
+.vt-case--gotovac .vt-glass__title{font-size:24px;font-weight:600;letter-spacing:.02em;}
+.vt-case--gotovac .vt-kicker{font-family:var(--vt-ff-head);font-weight:600;letter-spacing:.18em;}
+/* Cinzel crta cifru 1 kao rimsko I: redni brojevi stavki su u fontu Lora, da se poklapaju sa tačkama na slikama */
+.vt-case--gotovac .vt-item__num{font-family:var(--vt-ff);font-weight:600;}
+.vt-case--gotovac .vt-type__name{font-size:44px;font-weight:600;letter-spacing:.02em;}
+.vt-case--gotovac .vt-type--body .vt-type__name{font-family:var(--vt-ff);font-weight:500;letter-spacing:0;}
+.vt-case--gotovac .vt-type__abc{font-size:18px;font-weight:400;}
+.vt-case--gotovac .vt-logo{height:84px;}
+/* krug u toku: mesingani prsten oko tegeta, kao pečat sa vagom na sajtu */
+.vt-case--gotovac .vt-flow__n{box-shadow:0 0 0 4px #E8D6B2;}
+.vt-case--gotovac .vt-flow__step:hover .vt-flow__n{box-shadow:0 0 0 6px #FFFDF8,0 0 0 8px #A8834A;}
+
+/* ---------- Pozadine: teget sajta sa mesinganim sjajem ---------- */
+.vt-case--gotovac .vt-bg-dark{
+    background:
+        radial-gradient(900px 620px at 84% 8%,rgba(201,166,107,.18),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(8,21,40,.9),transparent 60%),
+        linear-gradient(155deg,#163560 0%,#0E2442 52%,#081528 100%);
+}
+.vt-case--gotovac .vt-bg-dark.vt-flip{
+    background:
+        radial-gradient(900px 620px at 84% 92%,rgba(201,166,107,.18),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(8,21,40,.9),transparent 60%),
+        linear-gradient(25deg,#163560 0%,#0E2442 52%,#081528 100%);
+}
+/* umesto trougla VašTrener-a: obris vage, kao pečat u herou sajta kancelarije */
+.vt-case--gotovac .vt-bg-dark::after{
+    width:460px;height:460px;top:-40px;right:-50px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(201,166,107,0.13)' stroke-width='.28' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='11.2'/%3E%3Cpath d='M12 4v15.2M8.6 19.6h6.8M5.4 8h13.2M12 4.4l-.8 1.2h1.6z'/%3E%3Cpath d='M7.2 8 5 13a2.3 2.3 0 0 0 4.4 0L7.2 8zM16.8 8 14.6 13a2.3 2.3 0 0 0 4.4 0l-2.2-5z'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.vt-case--gotovac .vt-bg-deep{background:linear-gradient(180deg,#081528 0%,#0E2442 100%);}
+.vt-case--gotovac .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(168,131,74,.12),transparent 60%),var(--vt-surface);}
+.vt-case--gotovac .vt-bg-white{background:#FFFDF8;}
+/* svetla podloga u boji pergamenta, sa tankim kosim linijama */
+.vt-case--gotovac .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(122,92,46,.045) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(201,166,107,.18),transparent 60%),
+        #EFE6D3;
+}
+.vt-case--gotovac .vt-orbits circle{stroke:rgba(168,131,74,.22);}
+.vt-case--gotovac .vt-orbits .vt-orbit-dot--a{fill:#0E2442;}
+.vt-case--gotovac .vt-orbits .vt-orbit-dot--b{fill:#A8834A;}
+.vt-case--gotovac .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--gotovac .vt-zoom__ic{background:rgba(8,21,40,.72);}
+.vt-case--gotovac .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(8,21,40,.5);}
+
+@media (max-width:1199.98px){
+    .vt-case--gotovac .vt-h1{font-size:52px;}
+    .vt-case--gotovac .vt-h2{font-size:36px;}
+}
+@media (max-width:767.98px){
+    .vt-case--gotovac .vt-h1{font-size:38px;}
+    .vt-case--gotovac .vt-h2{font-size:28px;}
+    .vt-case--gotovac .vt-item__title,
+    .vt-case--gotovac .vt-flow__title,
+    .vt-case--gotovac .vt-dev__title{font-size:17px;}
+    .vt-case--gotovac .vt-type__name{font-size:32px;}
+    .vt-case--gotovac .vt-logo{height:64px;}
+    .vt-case--gotovac .vt-bg-dark::after{width:280px;height:280px;top:-30px;right:-70px;}
+}
+
+/* „Papir“ (#FFFDF8) je skoro beo: tanak obris da se tačka vidi na pergamentu (is-white važi samo za #FFFFFF) */
+.vt-case--gotovac .vt-swatch:last-child .vt-swatch__dot{box-shadow:inset 0 0 0 1px #DCCFB4,0 10px 24px -14px rgba(8,21,40,.5);}

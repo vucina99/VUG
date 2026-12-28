@@ -1,158 +1,246 @@
 <?php
 /**
- * VUG — pravne stranice (Politika privatnosti / Uslovi korišćenja / Politika kolačića).
+ * VUG — Politika privatnosti (SR /politika-privatnosti, EN /en/privacy-policy), 2026-12-28.
  *
- * NAPOMENA: Tekst je NACRT zasnovan na stvarnom ponašanju sajta (kontakt forma,
- * Google Analytics, reCAPTCHA). Pre objavljivanja MORA ga pregledati pravnik i
- * dopuniti zvanične podatke o firmi (PIB, matični broj, registracioni podaci).
- * Do tada su stranice noindex (ne indeksiraju se), ali su dostupne i povezane u futeru.
+ * Konačan tekst (bez oznake nacrta, zahtev korisnika). Opisuje STVARNO ponašanje sajta:
+ * kontakt forma (php/contact.php, PHP mail() kod hostinga), reCAPTCHA v3 (lenjo, na formi),
+ * Google Analytics 4 i Microsoft Clarity SAMO uz pristanak iz banera (partials/head.php,
+ * js/main.js), Google mapa se prikazuje odmah (odluka korisnika 2026-12-28, partials/contact.php).
+ * Ako se ponašanje promeni (novi alat, drugi rokovi), MORA da se promeni i ovaj tekst.
+ * Ne upisivati PIB/MB/pravnu formu dok ih korisnik ne dostavi - ne izmišljati podatke.
+ *
+ * Stara politika kolačića 301-uje na #kolacici (.htaccess); stari uslovi korišćenja = 404.
  */
 
-$doc  = $_GET['doc'] ?? 'privacy';
-if (!in_array($doc, ['privacy', 'terms', 'cookies'], true)) $doc = 'privacy';
+require __DIR__ . '/php/routes.php';
+$base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
 
-$req  = $_SERVER['REQUEST_URI'] ?? '';
-$lang = (preg_match('#/en(/|$|\?)#', $req) || (($_GET['lang'] ?? '') === 'en')) ? 'en' : 'sr';
+$route = vug_route_match($base);
+if ($route && $route['key'] === 'privacy') {
+    $lang = $route['lang'];
+} elseif (vug_request_path($base) === 'legal.php') {
+    $lang = ((($_GET['lang'] ?? '') === 'en')) ? 'en' : 'sr';
+    header('Location: ' . vug_url('privacy', $lang, $base) . vug_keep_query(['doc', 'lang']), true, 301);
+    exit;
+} else {
+    require __DIR__ . '/404.php';
+    exit;
+}
 $t = require __DIR__ . '/lang/' . $lang . '.php';
 require __DIR__ . '/php/icons.php';
 
-$base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
-$home = $base === '' ? '/' : $base . '/';
-if ($lang === 'en') $home = $base . '/en';
+$home = vug_url('home', $lang, $base);
 
-// Clean rute (rade i u podfolderu i u rootu). EN dobija ?lang=en.
-$q = $lang === 'en' ? '?lang=en' : '';
-$routes = [
-    'privacy' => $base . '/politika-privatnosti' . $q,
-    'terms'   => $base . '/uslovi-koriscenja' . $q,
-    'cookies' => $base . '/politika-kolacica' . $q,
-];
-
-$company = 'VUG';
-$addr    = $t['contact_info_location_full'];
-
-// Email u pravnim tekstovima ide kao %EMAIL% token, a ne kao čista adresa:
-// legal_text() prvo escapuje tekst, pa token zameni HTML-entity obfuskacijom
-// (vug_email_obf) — pregledač prikaže adresu normalno, a spam harvesteri
-// (i SEO skeneri koji broje "email u izvornom kodu") ne vide ništa.
+// E-pošta ide kao %EMAIL% token (posle htmlspecialchars se menja obfuskacijom - nikad
+// čista adresa u HTML-u), a link ka Povereniku kao %POVERENIK%.
 $email_plain = $t['contact_info_email'];
-$email       = '%EMAIL%';
 $legal_text  = static function (string $s) use ($email_plain): string {
-    return str_replace('%EMAIL%', vug_email_obf($email_plain), htmlspecialchars($s));
+    $s = htmlspecialchars($s);
+    $s = str_replace('%EMAIL%', '<a href="' . vug_email_obf('mailto:' . $email_plain) . '">' . vug_email_obf($email_plain) . '</a>', $s);
+    return str_replace('%POVERENIK%', '<a href="https://www.poverenik.rs" target="_blank" rel="noopener">www.poverenik.rs</a>', $s);
 };
 
-/* ---------- Sadržaj (bilingvalno) ---------- */
+$effective = ['sr' => '28. decembra 2026. godine', 'en' => '28 December 2026'];
+
+/* ---------- Sadržaj: [naslov, [pasusi], [stavke liste] (opciono), id (opciono)] ---------- */
 $C = [];
 
 $C['sr'] = [
-    'review' => 'Napomena: ovo je radni nacrt. Konačan pravni tekst treba da pregleda i potvrdi pravnik pre objavljivanja.',
-    'updated'=> 'Poslednje ažuriranje',
-    'back'   => 'Nazad na početnu',
-    'privacy' => [
-        'title' => 'Politika privatnosti',
-        'intro' => "Ova politika objašnjava koje podatke {$company} prikuplja putem sajta, u koje svrhe i koja su Vaša prava. Za sva pitanja pišite na {$email}.",
-        'sections' => [
-            ['Podaci koje prikupljamo', "Kada popunite kontakt formu, prikupljamo podatke koje sami unesete: ime i prezime, email adresu, naslov i sadržaj poruke. Server dodatno beleži IP adresu i podatke o pregledaču radi zaštite od zloupotrebe (spam) i bezbednosti."],
-            ['Svrha obrade', 'Podatke koristimo isključivo da odgovorimo na Vaš upit i uspostavimo kontakt u vezi sa uslugama. Ne koristimo ih za automatsko donošenje odluka niti ih prodajemo trećim licima.'],
-            ['Pravni osnov', 'Obrada se zasniva na Vašem pristanku koji dajete slanjem forme, odnosno na legitimnom interesu za komunikaciju sa potencijalnim klijentima. [Za proveru pravnika: precizan pravni osnov po Zakonu o zaštiti podataka o ličnosti.]'],
-            ['Analitika (Google Analytics)', 'Sajt koristi Google Analytics za anonimnu statistiku poseta (broj posetilaca, izvori saobraćaja, ponašanje na stranici). Google može postavljati kolačiće - više u Politici kolačića.'],
-            ['Analiza korišćenja (Microsoft Clarity)', 'Sajt koristi Microsoft Clarity za analizu načina na koji posetioci koriste stranice (toplotne mape, klikovi, skrolovanje i anonimizovani snimci sesija). Unosi u polja forme se ne beleže. Microsoft može postavljati kolačiće - više u Politici kolačića.'],
-            ['Zaštita od spama (Google reCAPTCHA)', 'Kontakt forma je zaštićena Google reCAPTCHA v3 servisom radi sprečavanja zloupotrebe. Na reCAPTCHA se primenjuju Google-ova Politika privatnosti i Uslovi korišćenja.'],
-            ['Čuvanje podataka', 'Poruke iz kontakt forme čuvamo onoliko koliko je potrebno da obradimo Vaš upit i eventualnu saradnju. [Za proveru pravnika: tačan rok čuvanja.]'],
-            ['Vaša prava', 'Imate pravo na pristup, ispravku, brisanje i ograničenje obrade svojih podataka, kao i pravo na prigovor. Zahtev možete poslati na ' . $email . '.'],
-            ['Kontakt', "Rukovalac podacima: {$company}, {$addr}. Email: {$email}. [Za proveru pravnika: PIB, matični broj i zvanični naziv pravnog lica.]"],
-        ],
-    ],
-    'terms' => [
-        'title' => 'Uslovi korišćenja',
-        'intro' => "Korišćenjem sajta {$company} prihvatate uslove navedene u nastavku.",
-        'sections' => [
-            ['Sadržaj sajta', 'Sajt ima informativni i prezentacioni karakter. Trudimo se da informacije budu tačne i ažurne, ali ne garantujemo da su u svakom trenutku potpune ili bez grešaka.'],
-            ['Usluge i ponude', 'Prikazane usluge ne predstavljaju obavezujuću ponudu. Konkretni obim, rok i cena definišu se posebnom ponudom nakon konsultacija.'],
-            ['Intelektualna svojina', "Logo, tekstovi, dizajn i ostali sadržaj na sajtu su vlasništvo {$company}-a ili se koriste uz dozvolu i ne smeju se koristiti bez odobrenja."],
-            ['Linkovi ka trećim stranama', 'Sajt može sadržati linkove ka sajtovima trećih strana (npr. profili klijenata, društvene mreže). Ne odgovaramo za sadržaj i politike tih sajtova.'],
-            ['Ograničenje odgovornosti', 'Ne odgovaramo za eventualnu štetu nastalu korišćenjem sajta u meri dozvoljenoj zakonom. [Za proveru pravnika.]'],
-            ['Izmene uslova', 'Zadržavamo pravo izmene ovih uslova. Važeća verzija je uvek objavljena na ovoj stranici.'],
-            ['Kontakt', "Za pitanja u vezi sa uslovima: {$email}."],
-        ],
-    ],
-    'cookies' => [
-        'title' => 'Politika kolačića',
-        'intro' => 'Ova politika objašnjava kako sajt koristi kolačiće i slične tehnologije.',
-        'sections' => [
-            ['Šta su kolačići', 'Kolačići su male tekstualne datoteke koje sajt čuva u Vašem pregledaču kako bi funkcionisao ispravno i merio posete.'],
-            ['Neophodni kolačići', 'Potrebni za osnovno funkcionisanje sajta i bezbednost (npr. zaštita kontakt forme putem reCAPTCHA).'],
-            ['Analitički kolačići', 'Google Analytics i Microsoft Clarity postavljaju kolačiće za anonimnu statistiku poseta i analizu korišćenja stranica. Ovi kolačići pomažu da razumemo kako se sajt koristi i da ga unapredimo.'],
-            ['Kolačići trećih strana', 'Google (Analytics, reCAPTCHA, Google Maps mapa u kontakt sekciji) i Microsoft (Clarity) mogu postavljati sopstvene kolačiće u skladu sa svojim politikama privatnosti.'],
-            ['Upravljanje kolačićima', 'Kolačiće možete obrisati ili blokirati u podešavanjima svog pregledača. Blokiranje pojedinih kolačića može uticati na funkcionalnost sajta. [Za proveru pravnika: potreba za cookie-consent banerom.]'],
-            ['Kontakt', "Za pitanja u vezi sa kolačićima: {$email}."],
-        ],
+    'title'   => 'Politika privatnosti',
+    'desc'    => 'Kako VUG Digital Agency obrađuje podatke o ličnosti prikupljene putem sajta, koje kolačiće koristi, koliko dugo čuva podatke i koja su Vaša prava.',
+    'updated' => 'Važi od',
+    'back'    => 'Nazad na početnu',
+    'intro'   => 'Ovom politikom privatnosti obaveštavamo Vas o tome koje podatke o ličnosti prikupljamo putem sajta vugagency.com, u koje svrhe i po kom pravnom osnovu ih obrađujemo, kome ih možemo učiniti dostupnim, koliko dugo ih čuvamo i koja prava imate u vezi sa njihovom obradom. Politika je sačinjena u skladu sa Zakonom o zaštiti podataka o ličnosti („Službeni glasnik RS“, br. 87/2018) i propisima kojima se uređuju elektronske komunikacije.',
+    'sections' => [
+        ['1. Rukovalac podacima', [
+            'Rukovalac podacima o ličnosti koji se prikupljaju putem ovog sajta je VUG Digital Agency (u daljem tekstu: „VUG“, „mi“).',
+            'Adresa za kontakt i prepisku: Vojvođanska 12b, 26000 Pančevo, Srbija. Elektronska pošta: %EMAIL%. Telefon: ' . $t['contact_info_phone'] . '.',
+            'Sva pitanja u vezi sa obradom podataka o ličnosti i ostvarivanjem Vaših prava možete nam uputiti na navedenu adresu elektronske pošte.',
+        ]],
+        ['2. Podaci koje obrađujemo', [
+            'Obrađujemo samo podatke koji su neophodni za svrhe navedene u ovoj politici:',
+        ], [
+            'podatke koje unesete u kontakt formu - ime i prezime, adresu elektronske pošte, naslov i sadržaj poruke, kao i IP adresu, podatke o pregledaču i vreme slanja, koji se radi sprečavanja zloupotrebe automatski beleže uz poruku;',
+            'podatke iz prepiske i razgovora koje sa nama vodite elektronskom poštom ili telefonom;',
+            'tehničke podatke koje pri svakoj poseti beleži server pružaoca usluga hostinga - IP adresu, vrstu i verziju pregledača, operativni sistem, vreme pristupa i adresu tražene stranice;',
+            'podatke o uređaju i načinu korišćenja forme koje obrađuje servis Google reCAPTCHA radi zaštite od zloupotrebe, uključujući IP adresu koja se prosleđuje kompaniji Google radi provere;',
+            'podatke o korišćenju sajta (posećene stranice, trajanje posete, izvor posete, vrsta uređaja, interakcije sa sadržajem) - isključivo ako ste dali pristanak za analitičke alate.',
+        ]],
+        ['3. Svrhe i pravni osnov obrade', [
+            'Podatke obrađujemo u sledeće svrhe i na sledećem pravnom osnovu:',
+        ], [
+            'odgovor na upit i priprema ponude - preduzimanje radnji na Vaš zahtev pre zaključenja ugovora (član 12. stav 1. tačka 2) Zakona), odnosno naš legitimni interes da odgovorimo na upućenu poruku (član 12. stav 1. tačka 6) Zakona);',
+            'zaštita kontakt forme od neželjenih i automatizovanih poruka i obezbeđivanje rada sajta - naš legitimni interes da sajt i forma budu bezbedni i dostupni (član 12. stav 1. tačka 6) Zakona);',
+            'analiza posećenosti i načina korišćenja sajta putem servisa Google Analytics 4 i Microsoft Clarity - Vaš pristanak (član 12. stav 1. tačka 1) Zakona), koji dajete u obaveštenju o kolačićima i koji možete povući u svakom trenutku;',
+            'prikaz Google mape u kontakt sekciji, kako bismo posetiocima olakšali da nas pronađu - naš legitimni interes (član 12. stav 1. tačka 6) Zakona); pri učitavanju mape Google može da obradi IP adresu i postavi svoje kolačiće;',
+            'ispunjenje zakonskih obaveza - kada nas propis obavezuje da određene podatke čuvamo ili dostavimo nadležnom organu (član 12. stav 1. tačka 3) Zakona).',
+        ]],
+        ['4. Obavezni podaci', [
+            'Sva polja kontakt forme su obavezna. Bez imena, adrese elektronske pošte, naslova i sadržaja poruke nismo u mogućnosti da odgovorimo na Vaš upit. Ukoliko ne želite da koristite formu, možete nam se obratiti direktno elektronskom poštom ili telefonom.',
+        ]],
+        ['5. Primaoci podataka', [
+            'Vaše podatke ne prodajemo niti ih ustupamo trećim licima radi njihovog marketinga. Podaci mogu biti dostupni samo licima koja za nas obavljaju određene usluge, u meri u kojoj je to neophodno, kao i nadležnim organima kada to propis nalaže:',
+        ], [
+            'pružaocu usluga hostinga i elektronske pošte (Hostinger), na čijim se serverima nalazi sajt i preko kojih se šalju poruke iz kontakt forme;',
+            'kompaniji Google - za servise reCAPTCHA, Google Analytics 4 (samo uz pristanak) i Google Maps (prikaz mape u kontakt sekciji);',
+            'kompaniji Microsoft - za servis Microsoft Clarity (samo uz pristanak);',
+            'nadležnim organima - kada smo na to obavezni zakonom.',
+        ]],
+        ['6. Prenos podataka u druge države', [
+            'U okviru pružanja usluga hostinga, bezbednosti, analitike i prikaza mapa, naši pružaoci usluga mogu obrađivati podatke o ličnosti i izvan Republike Srbije, uključujući Sjedinjene Američke Države. Mesto obrade zavisi od konkretne usluge i načina na koji je ona podešena.',
+            'Za dodatne informacije o primaocima podataka, državama u kojima se podaci obrađuju i merama zaštite koje se primenjuju možete nam se obratiti na %EMAIL%.',
+        ]],
+        ['7. Rok čuvanja podataka', [
+            'Podatke čuvamo samo onoliko dugo koliko je potrebno za svrhu zbog koje su prikupljeni:',
+        ], [
+            'upite koji nisu doveli do saradnje, zajedno sa podacima koji se uz njih beleže - do 12 meseci od poslednje komunikacije;',
+            'neželjene i zloupotrebljene poruke - do 30 dana;',
+            'prepisku sa klijentima - tokom trajanja saradnje, a nakon toga koliko je potrebno radi ostvarivanja prava i obaveza iz ugovora ili propisanog roka čuvanja;',
+            'tehničke zapise servera - u skladu sa pravilima pružaoca usluga hostinga, po pravilu do 30 dana;',
+            'podatke analitičkih alata - u servisu Google Analytics 4 podaci na nivou korisnika i događaja čuvaju se najduže 14 meseci, u skladu sa podešavanjima servisa; snimci sesija u servisu Microsoft Clarity čuvaju se po pravilu 30 dana.',
+        ]],
+        ['8. Kolačići i slične tehnologije', [
+            'Kolačići su male tekstualne datoteke koje sajt čuva u Vašem pregledaču. Pri prvoj poseti prikazujemo obaveštenje u kome možete da prihvatite ili odbijete analitičke kolačiće. Svoj izbor možete promeniti ili povući u svakom trenutku putem opcije „Podešavanja kolačića“ u podnožju sajta, kao i brisanjem kolačića u podešavanjima pregledača.',
+            'Sajt koristi sledeće vrste kolačića:',
+        ], [
+            'neophodni kolačići - vug_consent čuva Vaš izbor u vezi sa kolačićima (6 meseci); kada otvorite kontakt formu, servis Google reCAPTCHA može da postavi kolačić neophodan za zaštitu forme od zloupotrebe;',
+            'analitički kolačići, samo uz Vaš pristanak - Google Analytics 4 (_ga i _ga_*, do 2 godine) i Microsoft Clarity (_clck do 1 godine, _clsk 1 dan, kao i kolačići na domenima kompanije Microsoft);',
+            'kolačići spoljnog sadržaja - Google može da postavi svoje kolačiće kada se učita mapa u kontakt sekciji.',
+        ], 'kolacici'],
+        ['9. Automatizovana obrada', [
+            'Ne donosimo odluke isključivo na osnovu automatizovane obrade koje bi proizvodile pravne posledice po Vas ili na Vas značajno uticale. Servis Google reCAPTCHA automatski procenjuje da li poruku šalje čovek, isključivo radi zaštite forme. Ukoliko poruka ne prođe ovu proveru, molimo Vas da nas kontaktirate elektronskom poštom ili telefonom.',
+        ]],
+        ['10. Zaštita podataka', [
+            'Primenjujemo odgovarajuće tehničke i organizacione mere kako bismo podatke zaštitili od neovlašćenog pristupa, gubitka ili izmene. Sajt je dostupan putem šifrovane veze (HTTPS), a pristup porukama iz kontakt forme imaju samo lica koja su ovlašćena da na njih odgovore.',
+        ]],
+        ['11. Vaša prava', [
+            'U vezi sa obradom Vaših podataka o ličnosti imate pravo:',
+        ], [
+            'na pristup podacima i dobijanje kopije podataka koje obrađujemo;',
+            'na ispravku netačnih i dopunu nepotpunih podataka;',
+            'na brisanje podataka, kada za njihovu obradu više ne postoji osnov;',
+            'na ograničenje obrade;',
+            'na prenosivost podataka, kada se obrada zasniva na pristanku ili ugovoru i vrši automatizovano;',
+            'na prigovor na obradu koja se zasniva na legitimnom interesu;',
+            'da u svakom trenutku povučete dati pristanak, bez uticaja na zakonitost obrade pre povlačenja.',
+        ]],
+        ['12. Ostvarivanje prava i pritužba', [
+            'Zahtev za ostvarivanje prava možete nam uputiti na %EMAIL%. Na zahtev odgovaramo bez nepotrebnog odlaganja, a najkasnije u roku od 30 dana od prijema, koji se u slučajevima predviđenim zakonom može produžiti.',
+            'Ukoliko smatrate da obrada Vaših podataka nije u skladu sa zakonom, imate pravo da podnesete pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti, Bulevar kralja Aleksandra 15, 11000 Beograd, %POVERENIK%.',
+        ]],
+        ['13. Maloletna lica', [
+            'Sajt nije namenjen licima mlađim od 15 godina i svesno ne prikupljamo njihove podatke.',
+        ]],
+        ['14. Izmene politike privatnosti', [
+            'Ovu politiku možemo izmeniti kada se promene propisi ili način na koji obrađujemo podatke. Važeća verzija je uvek objavljena na ovoj stranici, sa datumom od kada se primenjuje.',
+        ]],
     ],
 ];
 
 $C['en'] = [
-    'review' => 'Note: this is a working draft. The final legal text should be reviewed and approved by a lawyer before publishing.',
-    'updated'=> 'Last updated',
-    'back'   => 'Back to home',
-    'privacy' => [
-        'title' => 'Privacy Policy',
-        'intro' => "This policy explains what data {$company} collects through the website, for what purposes and what your rights are. For any questions, email {$email}.",
-        'sections' => [
-            ['Data we collect', 'When you fill in the contact form we collect the data you enter: full name, email address, subject and message. The server additionally logs the IP address and browser information to protect against abuse (spam) and for security.'],
-            ['Purpose of processing', 'We use the data solely to respond to your enquiry and get in touch regarding our services. We do not use it for automated decision‑making and we do not sell it to third parties.'],
-            ['Legal basis', 'Processing is based on the consent you give by submitting the form, or on the legitimate interest of communicating with prospective clients. [For lawyer review: exact legal basis under applicable data protection law.]'],
-            ['Analytics (Google Analytics)', 'The site uses Google Analytics for anonymous visit statistics (visitor count, traffic sources, on‑page behaviour). Google may set cookies - see the Cookie Policy.'],
-            ['Usage analysis (Microsoft Clarity)', 'The site uses Microsoft Clarity to analyse how visitors use its pages (heatmaps, clicks, scrolling and anonymised session recordings). Form field input is not recorded. Microsoft may set cookies - see the Cookie Policy.'],
-            ['Spam protection (Google reCAPTCHA)', 'The contact form is protected by Google reCAPTCHA v3 to prevent abuse. Google’s Privacy Policy and Terms of Service apply to reCAPTCHA.'],
-            ['Data retention', 'We keep contact‑form messages for as long as needed to handle your enquiry and any collaboration. [For lawyer review: exact retention period.]'],
-            ['Your rights', 'You have the right to access, rectify, erase and restrict the processing of your data, as well as the right to object. Requests can be sent to ' . $email . '.'],
-            ['Contact', "Data controller: {$company}, {$addr}. Email: {$email}. [For lawyer review: company registration details and official legal name.]"],
-        ],
-    ],
-    'terms' => [
-        'title' => 'Terms of Use',
-        'intro' => "By using the {$company} website you accept the terms below.",
-        'sections' => [
-            ['Website content', 'The site is informational and presentational. We strive to keep information accurate and up to date but do not guarantee it is always complete or error‑free.'],
-            ['Services and offers', 'The services shown do not constitute a binding offer. The specific scope, timeline and price are defined in a separate quote after consultation.'],
-            ['Intellectual property', "The logo, texts, design and other content on the site are owned by {$company} or used with permission and may not be used without approval."],
-            ['Third‑party links', 'The site may contain links to third‑party websites (e.g. client profiles, social media). We are not responsible for the content or policies of those sites.'],
-            ['Limitation of liability', 'We are not liable for any damage arising from use of the site to the extent permitted by law. [For lawyer review.]'],
-            ['Changes to the terms', 'We reserve the right to change these terms. The current version is always published on this page.'],
-            ['Contact', "For questions about the terms: {$email}."],
-        ],
-    ],
-    'cookies' => [
-        'title' => 'Cookie Policy',
-        'intro' => 'This policy explains how the site uses cookies and similar technologies.',
-        'sections' => [
-            ['What cookies are', 'Cookies are small text files a site stores in your browser so it can work correctly and measure visits.'],
-            ['Essential cookies', 'Required for basic site functionality and security (e.g. contact‑form protection via reCAPTCHA).'],
-            ['Analytics cookies', 'Google Analytics and Microsoft Clarity set cookies for anonymous visit statistics and usage analysis. These help us understand how the site is used and improve it.'],
-            ['Third‑party cookies', 'Google (Analytics, reCAPTCHA, the Google Maps map in the contact section) and Microsoft (Clarity) may set their own cookies in accordance with their privacy policies.'],
-            ['Managing cookies', 'You can delete or block cookies in your browser settings. Blocking some cookies may affect site functionality. [For lawyer review: whether a cookie‑consent banner is required.]'],
-            ['Contact', "For questions about cookies: {$email}."],
-        ],
+    'title'   => 'Privacy policy',
+    'desc'    => 'How VUG Digital Agency processes personal data collected through its website, which cookies it uses, how long data is kept and what your rights are.',
+    'updated' => 'Effective from',
+    'back'    => 'Back to home',
+    'intro'   => 'This privacy policy explains which personal data we collect through the vugagency.com website, for what purposes and on what legal basis we process it, to whom we may disclose it, how long we keep it and what rights you have in relation to its processing. The policy has been prepared in accordance with the Law on Personal Data Protection of the Republic of Serbia (Official Gazette of the RS, No. 87/2018) and the regulations governing electronic communications.',
+    'sections' => [
+        ['1. Data controller', [
+            'The controller of the personal data collected through this website is VUG Digital Agency (hereinafter “VUG”, “we” or “us”).',
+            'Contact and correspondence address: Vojvođanska 12b, 26000 Pančevo, Serbia. Email: %EMAIL%. Telephone: ' . $t['contact_info_phone'] . '.',
+            'Please send any questions about the processing of personal data or the exercise of your rights to the email address above.',
+        ]],
+        ['2. Data we process', [
+            'We process only the data necessary for the purposes set out in this policy:',
+        ], [
+            'data you enter in the contact form - your full name, email address, subject and message, together with the IP address, browser information and time of submission, which are recorded automatically with the message to prevent abuse;',
+            'data from correspondence and calls you have with us by email or telephone;',
+            'technical data recorded by our hosting provider’s server on every visit - IP address, browser type and version, operating system, time of access and the address of the requested page;',
+            'device and form interaction data processed by Google reCAPTCHA to protect against abuse, including the IP address, which is passed to Google for verification;',
+            'website usage data (pages visited, visit duration, traffic source, device type, interactions with content) - only if you have consented to analytics tools.',
+        ]],
+        ['3. Purposes and legal basis', [
+            'We process data for the following purposes and on the following legal bases:',
+        ], [
+            'responding to your enquiry and preparing a quotation - taking steps at your request prior to entering into a contract (Article 12(1)(2) of the Law), or our legitimate interest in replying to the message you sent (Article 12(1)(6) of the Law);',
+            'protecting the contact form from unwanted and automated messages and keeping the website running - our legitimate interest in a secure and available website and form (Article 12(1)(6) of the Law);',
+            'analysing traffic and website usage with Google Analytics 4 and Microsoft Clarity - your consent (Article 12(1)(1) of the Law), which you give in the cookie notice and may withdraw at any time;',
+            'displaying the Google map in the contact section, to help visitors find us - our legitimate interest (Article 12(1)(6) of the Law); when the map loads, Google may process your IP address and set its own cookies;',
+            'compliance with legal obligations - where the law requires us to retain certain data or provide it to a competent authority (Article 12(1)(3) of the Law).',
+        ]],
+        ['4. Mandatory data', [
+            'All fields of the contact form are mandatory. Without your name, email address, subject and message we are unable to respond to your enquiry. If you prefer not to use the form, you may contact us directly by email or telephone.',
+        ]],
+        ['5. Recipients', [
+            'We do not sell your data or share it with third parties for their own marketing. Data may be accessible only to parties that provide certain services to us, to the extent necessary, and to competent authorities where the law requires it:',
+        ], [
+            'our hosting and email provider (Hostinger), whose servers host the website and send messages from the contact form;',
+            'Google - for reCAPTCHA, Google Analytics 4 (only with consent) and Google Maps (the map in the contact section);',
+            'Microsoft - for Microsoft Clarity (only with consent);',
+            'competent authorities - where we are required to do so by law.',
+        ]],
+        ['6. International transfers', [
+            'Our hosting, security, analytics and mapping service providers may process personal data outside the Republic of Serbia, including in the United States. The location of processing depends on the service and its configuration.',
+            'For further information about recipients, processing locations and applicable safeguards, please contact us at %EMAIL%.',
+        ]],
+        ['7. Retention', [
+            'We keep data only for as long as necessary for the purpose for which it was collected:',
+        ], [
+            'enquiries that did not lead to a working relationship, together with the data recorded with them - up to 12 months after the last communication;',
+            'unwanted and abusive messages - up to 30 days;',
+            'correspondence with clients - for the duration of the working relationship and thereafter for as long as necessary to exercise contractual rights and fulfil contractual obligations, or for the statutory retention period;',
+            'server logs - in line with our hosting provider’s rules, generally up to 30 days;',
+            'analytics data - in Google Analytics 4, user-level and event-level data are kept for no longer than 14 months, in line with the service settings; Microsoft Clarity session recordings are generally kept for 30 days.',
+        ]],
+        ['8. Cookies and similar technologies', [
+            'Cookies are small text files that a website stores in your browser. On your first visit we display a notice in which you can accept or reject analytics cookies. You can change or withdraw your choice at any time using “Cookie settings” in the website footer, or by deleting cookies in your browser settings.',
+            'The website uses the following types of cookies:',
+        ], [
+            'essential cookies - vug_consent stores your cookie choice (6 months); when you open the contact form, Google reCAPTCHA may set a cookie necessary to protect the form from abuse;',
+            'analytics cookies, only with your consent - Google Analytics 4 (_ga and _ga_*, up to 2 years) and Microsoft Clarity (_clck up to 1 year, _clsk 1 day, as well as cookies on Microsoft domains);',
+            'third-party content cookies - Google may set its own cookies when the map in the contact section loads.',
+        ], 'cookies'],
+        ['9. Automated processing', [
+            'We do not make decisions based solely on automated processing that produce legal effects concerning you or otherwise significantly affect you. Google reCAPTCHA automatically assesses whether a message is sent by a human, solely to protect the form. If your message does not pass this check, please contact us by email or telephone.',
+        ]],
+        ['10. Data security', [
+            'We apply appropriate technical and organisational measures to protect data against unauthorised access, loss or alteration. The website is available over an encrypted connection (HTTPS), and only the people authorised to respond have access to messages from the contact form.',
+        ]],
+        ['11. Your rights', [
+            'In relation to the processing of your personal data, you have the right:',
+        ], [
+            'to access your data and obtain a copy of the data we process;',
+            'to have inaccurate data rectified and incomplete data completed;',
+            'to have your data erased where there is no longer a basis for processing it;',
+            'to restriction of processing;',
+            'to data portability, where processing is based on consent or a contract and carried out by automated means;',
+            'to object to processing based on legitimate interest;',
+            'to withdraw your consent at any time, without affecting the lawfulness of processing before its withdrawal.',
+        ]],
+        ['12. Exercising your rights and complaints', [
+            'You may send a request to exercise your rights to %EMAIL%. We respond without undue delay and in any event within 30 days of receipt, which may be extended in the cases provided for by law.',
+            'If you believe that the processing of your data does not comply with the law, you have the right to lodge a complaint with the Commissioner for Information of Public Importance and Personal Data Protection, Bulevar kralja Aleksandra 15, 11000 Belgrade, %POVERENIK%.',
+        ]],
+        ['13. Minors', [
+            'The website is not intended for persons under the age of 15, and we do not knowingly collect their data.',
+        ]],
+        ['14. Changes to this policy', [
+            'We may amend this policy when the regulations or the way we process data change. The current version is always published on this page, together with the date from which it applies.',
+        ]],
     ],
 ];
 
-$page = $C[$lang][$doc];
-$labels = $C[$lang];
-$updated = date('d.m.Y.', @filemtime(__FILE__) ?: time());
+$page = $C[$lang];
 
 /* ── Zajednički layout (partials/head + header + footer) ── */
 $SITE_URL    = 'https://vugagency.com';
 $phone_clean = preg_replace('/\s+/', '', $t['contact_info_phone']);
-$doc_slugs   = ['privacy' => 'politika-privatnosti', 'terms' => 'uslovi-koriscenja', 'cookies' => 'politika-kolacica'];
-$slug        = $doc_slugs[$doc];
 
 $meta_title       = $page['title'] . ' | VUG Digital Agency';
-// Meta description ne sme da sadrži %EMAIL% token (ni samu adresu) — izbacujemo
-// celu rečenicu u kojoj se nalazi; opis i tako treba da bude kratak.
-$meta_description = trim(preg_replace('/\s*[^.]*%EMAIL%[^.]*\.\s*/u', ' ', $page['intro']));
-$canonical        = $SITE_URL . '/' . $slug . ($lang === 'en' ? '?lang=en' : '');
-$robots           = 'noindex, follow';
-$href_other       = $base . '/' . $slug . ($lang === 'sr' ? '?lang=en' : '');
+$meta_description = $page['desc'];
+$canonical        = vug_abs('privacy', $lang, $SITE_URL);
+$robots           = 'index, follow';
+$hreflang         = ['sr' => vug_abs('privacy', 'sr', $SITE_URL), 'en' => vug_abs('privacy', 'en', $SITE_URL)];
+$href_other       = vug_url('privacy', $lang === 'sr' ? 'en' : 'sr', $base);
 
 $nav_prefix       = $home;
 $contact_href     = $home . '#contact';
@@ -161,22 +249,19 @@ $show_lang_toggle = true;
 
 $extra_head = <<<'HTML'
     <style>
-        .legal-wrap{max-width:820px;margin:0 auto;padding:calc(var(--nav-h) + 60px) 20px 80px;position:relative;z-index:1;}
+        .legal-wrap{max-width:820px;margin:0 auto;padding:calc(var(--nav-h) + 60px) 20px 96px;position:relative;z-index:1;}
         .legal-back{display:inline-flex;align-items:center;gap:8px;color:var(--txt-soft);font-weight:600;font-size:14px;margin-bottom:28px;}
         .legal-back:hover{color:var(--mint);}
-        .legal-h1{font-size:clamp(30px,5vw,50px);font-weight:800;letter-spacing:-.03em;color:var(--txt);}
-        .legal-updated{color:var(--txt-muted);font-family:var(--ff-mono);font-size:13px;margin-top:10px;}
-        .legal-intro{color:var(--txt-soft);font-size:18px;line-height:1.6;margin:22px 0 8px;}
-        .legal-review{display:flex;gap:12px;align-items:flex-start;margin:26px 0 10px;padding:16px 18px;border-radius:14px;
-            background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.3);color:#ffd98a;font-size:14px;line-height:1.55;}
-        .legal-section{margin-top:34px;}
-        .legal-section h2{font-size:clamp(19px,2.4vw,24px);font-weight:700;color:var(--txt);letter-spacing:-.02em;}
-        .legal-section p{color:var(--txt-soft);line-height:1.7;margin-top:10px;}
-        .legal-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
-        .legal-nav a{padding:8px 16px;border-radius:100px;border:1px solid var(--line-strong);color:var(--txt-soft);font-size:13px;font-weight:600;}
-        .legal-nav a[aria-current]{background:var(--mint);color:var(--deep);border-color:var(--mint);}
-        .legal-nav a:hover{color:var(--mint);}
-        .legal-nav a[aria-current]:hover{color:var(--deep);}
+        .legal-h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.03em;color:var(--txt);}
+        .legal-updated{color:var(--txt-muted);font-family:var(--ff-mono);font-size:13px;margin-top:12px;}
+        .legal-intro{color:var(--txt-soft);font-size:18px;line-height:1.7;margin:26px 0 8px;}
+        .legal-section{margin-top:40px;scroll-margin-top:calc(var(--nav-h) + 24px);}
+        .legal-section h2{font-size:clamp(19px,2.3vw,23px);font-weight:700;color:var(--txt);letter-spacing:-.02em;}
+        .legal-section p{color:var(--txt-soft);line-height:1.75;margin-top:12px;}
+        .legal-section ul{margin:12px 0 0;padding-left:20px;color:var(--txt-soft);line-height:1.75;}
+        .legal-section li{margin-top:8px;}
+        .legal-section li::marker{color:var(--mint);}
+        .legal-section a,.legal-intro a{color:var(--mint);text-decoration:underline;text-underline-offset:3px;}
     </style>
 HTML;
 
@@ -185,25 +270,20 @@ require __DIR__ . '/partials/header.php';
 ?>
 
 <div class="legal-wrap">
-    <a class="legal-back" href="<?= $home ?>"><?= vug_icon('arrow-right') ?> <?= htmlspecialchars($labels['back']) ?></a>
-
-    <div class="legal-nav">
-        <a href="<?= $routes['privacy'] ?>"<?= $doc==='privacy'?' aria-current="page"':'' ?>><?= $t['footer_privacy'] ?></a>
-        <a href="<?= $routes['terms'] ?>"<?= $doc==='terms'?' aria-current="page"':'' ?>><?= $t['footer_terms'] ?></a>
-        <a href="<?= $routes['cookies'] ?>"<?= $doc==='cookies'?' aria-current="page"':'' ?>><?= $t['footer_cookies'] ?></a>
-    </div>
+    <a class="legal-back" href="<?= $home ?>"><?= vug_icon('arrow-left') ?> <?= htmlspecialchars($page['back']) ?></a>
 
     <h1 class="legal-h1"><?= htmlspecialchars($page['title']) ?></h1>
-    <div class="legal-updated"><?= htmlspecialchars($labels['updated']) ?>: <?= $updated ?></div>
-
-    <div class="legal-review"><?= vug_icon('briefcase') ?> <span><?= htmlspecialchars($labels['review']) ?></span></div>
+    <div class="legal-updated"><?= htmlspecialchars($page['updated']) ?>: <?= htmlspecialchars($effective[$lang]) ?></div>
 
     <p class="legal-intro"><?= $legal_text($page['intro']) ?></p>
 
     <?php foreach ($page['sections'] as $s): ?>
-    <section class="legal-section">
+    <section class="legal-section"<?= isset($s[3]) ? ' id="' . $s[3] . '"' : '' ?>>
         <h2><?= htmlspecialchars($s[0]) ?></h2>
-        <p><?= $legal_text($s[1]) ?></p>
+        <?php foreach ($s[1] as $para): ?><p><?= $legal_text($para) ?></p><?php endforeach; ?>
+        <?php if (!empty($s[2])): ?>
+        <ul><?php foreach ($s[2] as $li): ?><li><?= $legal_text($li) ?></li><?php endforeach; ?></ul>
+        <?php endif; ?>
     </section>
     <?php endforeach; ?>
 </div>

@@ -4,31 +4,37 @@
  * Dvojezično (SR/EN), koristi zajednički layout: partials/head + header + footer.
  *
  * Čisti URL-ovi (.htaccess):
- *   /izrada-web-sajta-pancevo        -> landing.php?loc=pancevo
- *   /izrada-web-sajta-beograd        -> landing.php?loc=beograd
- *   /en/izrada-web-sajta-pancevo     -> landing.php?loc=pancevo&lang=en
- *   /en/izrada-web-sajta-beograd     -> landing.php?loc=beograd&lang=en
- *   /vodjenje-drustvenih-mreza-<grad> -> landing.php?svc=social&loc=<grad>
- *   /marketing-agencija-<grad>        -> landing.php?svc=marketing&loc=<grad>
- *   (EN varijante pod /en/ sa istim srpskim slug-om)
+ *   /izrada-web-sajta-<grad>, /vodjenje-drustvenih-mreza-<grad>, /marketing-agencija-<grad>
+ *   i engleske adrese (/en/web-design-<grad>, /en/social-media-management-<grad>,
+ *   /en/digital-marketing-agency-<grad>) -> landing.php. Adrese su u php/routes.php.
  */
 
-$loc = $_GET['loc'] ?? 'pancevo';
-if (!in_array($loc, ['pancevo', 'beograd'], true)) $loc = 'pancevo';
-
-// Tip usluge: 'web' (izrada sajta), 'social' (vođenje društvenih mreža) ili
-// 'marketing' (marketing agencija - oglašavanje, Google profil, SEO, strategija).
-$svc = $_GET['svc'] ?? 'web';
-if (!in_array($svc, ['web', 'social', 'marketing'], true)) $svc = 'web';
-
+require __DIR__ . '/php/routes.php';
 $req  = $_SERVER['REQUEST_URI'] ?? '';
-$lang = (preg_match('#/en(/|$|\?)#', $req) || (($_GET['lang'] ?? '') === 'en')) ? 'en' : 'sr';
+$base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+
+// Usluga ('web' izrada sajta, 'social' društvene mreže, 'marketing' oglašavanje,
+// Google profil, SEO), grad i jezik dolaze iz PUTANJE (php/routes.php), ne iz
+// query parametara - tako ?loc=… u adresi ne može da podmetne drugu stranicu.
+$route = vug_route_match($base);
+if ($route && preg_match('/^(web|social|marketing)-(pancevo|beograd)$/', $route['key'], $m)) {
+    [, $svc, $loc] = $m;
+    $lang = $route['lang'];
+} elseif (vug_request_path($base) === 'landing.php') {
+    // Direktan pristup /landing.php?… (stari linkovi): parametri, pa 301 na čist URL niže.
+    $loc  = in_array($_GET['loc'] ?? '', ['pancevo', 'beograd'], true) ? $_GET['loc'] : 'pancevo';
+    $svc  = in_array($_GET['svc'] ?? '', ['web', 'social', 'marketing'], true) ? $_GET['svc'] : 'web';
+    $lang = (($_GET['lang'] ?? '') === 'en') ? 'en' : 'sr';
+} else {
+    require __DIR__ . '/404.php';
+    exit;
+}
+$route_key = $svc . '-' . $loc;
 $t = require __DIR__ . '/lang/' . $lang . '.php';
 require __DIR__ . '/php/icons.php';
 require __DIR__ . '/php/org.php';
 
 $SITE_URL = 'https://vugagency.com';
-$base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
 
 $phone_clean = preg_replace('/\s+/', '', $t['contact_info_phone']);
 $phone_intl  = '+381' . ltrim($phone_clean, '0');
@@ -48,14 +54,14 @@ $CITY = [
             'intro' => 'Potreban Vam je moderan, brz i profesionalan web sajt? VUG Digital Agency pruža uslugu izrade web sajtova u Pančevu, uz individualan pristup, unikatan dizajn i SEO optimizaciju. Kreiramo sajtove koji predstavljaju Vaš biznis, privlače potencijalne klijente i doprinose rastu poslovanja.',
             'sec_h2' => 'Zašto Vašem biznisu u Pančevu treba profesionalan sajt?',
             'p1' => 'Pančevo je grad u kojem posao i dalje najviše ide od preporuke i poznanstva - ali sve više kupaca prvo „proveri“ firmu na internetu pre nego što pozove. Ako Vas u tom trenutku ne pronađu ili naiđu na zastareo sajt, poverenje tiho odlazi konkurenciji koja je uložila u svoje online prisustvo.',
-            'p2' => '<strong>Mi smo domaća agencija - sedište nam je u Pančevu.</strong> Za dogovor Vam ne treba više od kratke šetnje ili poziva, a sve možemo rešiti i online. Izrada web sajtova i web aplikacija je jedna od naših ključnih delatnosti: svaki projekat radimo posvećeno i po meri Vašeg posla, bez šablonskih rešenja koja se ne izdvajaju od drugih.',
+            'p2' => '<strong>Mi smo domaća agencija iz Pančeva.</strong> Za dogovor Vam ne treba više od kratke šetnje ili poziva, a sve možemo rešiti i online. Izrada web sajtova i web aplikacija je jedna od naših ključnih delatnosti: svaki projekat radimo posvećeno i po meri Vašeg posla, bez šablonskih rešenja koja se ne izdvajaju od drugih.',
             'p3' => 'Za lokalni biznis presudno je da se pojavi baš kad neko iz okoline traži uslugu. Zato Vaš sajt gradimo da bude <span class="lp-mark">brz</span>, pregledan i prilagođen svim mobilnim telefonima, te povezan sa Google profilom i mapama - da Vas podjednako lako nađu klijenti iz Pančeva, Srbije pa i celog sveta.',
             'p4' => 'Radimo sa klijentima iz svih delatnosti. Pre nego što napravimo prvi korak ka realizaciji projekta, dobro se upoznamo sa Vašim biznisom: čime se bavite, ko su Vaši klijenti i šta želite da postignete. Tek onda gradimo sajt po meri - uz direktan razgovor, jasne rokove i cene bez skrivenih troškova - tako da rezultat nije samo još jedan web sajt na internetu, već web sajt koji će Vam donositi <strong>konkretne pozive i upite</strong>.',
             'meta_title' => 'Izrada web sajta Pančevo | VUG Digital Agency',
             'meta_desc'  => 'Izrada sajtova u Pančevu sa fokusom na kvalitet, funkcionalnost i rezultate. Predstavite svoj biznis na pravi način. Besplatne konsultacije i ponuda za 24h.',
             'checks' => [
                 ['palette2', 'Dizajn po meri Vašeg brenda', 'Unikatan dizajn koji gradimo za Vas'],
-                ['phone', 'Prilagođen mobilnim uređajima', 'Savršen prikaz na telefonu, tabletu i računaru'],
+                ['phone', 'Prilagođen mobilnim uređajima', 'Pregledan prikaz na telefonu, tabletu i računaru'],
                 ['graph-up', 'Brz i lako se pronalazi', 'Brzo učitavanje i spremnost za Google pretragu'],
                 ['cash-coin', 'Napravljen da donosi upite', 'Jasni pozivi na akciju koji pretvaraju posetioce u klijente'],
                 ['tools', 'Podrška nakon lansiranja', 'Tu smo za izmene, savete i održavanje'],
@@ -73,7 +79,7 @@ $CITY = [
             'meta_desc'  => 'Website development in Pančevo focused on quality, functionality and results. Present your business the right way. Free consultation and a quote within 24h.',
             'checks' => [
                 ['palette2', 'Design tailored to your brand', 'A unique design we build just for you'],
-                ['phone', 'Optimised for mobile devices', 'Perfect on phones, tablets and desktops'],
+                ['phone', 'Optimised for mobile devices', 'Easy to read on phones, tablets and desktops'],
                 ['graph-up', 'Fast and easy to find', 'Fast loading and search-ready'],
                 ['cash-coin', 'Built to bring enquiries', 'Clear calls to action that turn visitors into clients'],
                 ['tools', 'Support after launch', 'We’re here for changes, advice and maintenance'],
@@ -96,7 +102,7 @@ $CITY = [
             'badge'      => 'Digitalna agencija za Beograd',
             'checks' => [
                 ['palette2', 'Vizuelni identitet bez šablona', 'Izgled koji se ne meša sa stotinama sličnih sajtova'],
-                ['phone', 'Besprekoran na svakom ekranu', 'Većina posetilaca dolazi sa telefona - njih planiramo prve'],
+                ['phone', 'Prilagođen svakom ekranu', 'Većina posetilaca dolazi sa telefona - njih planiramo prve'],
                 ['graph-up', 'Vidljiv na Google pretrazi', 'Tehnička SEO osnova i optimizovana brzina od prvog dana'],
                 ['cash-coin', 'Fokus na upite i prodaju', 'Svaka stranica vodi posetioca ka pozivu ili poruci'],
                 ['tools', 'Održavanje i dorade', 'Posle lansiranja ostajemo uz Vas za izmene i nove funkcije'],
@@ -115,7 +121,7 @@ $CITY = [
             'badge'      => 'Digital agency for Belgrade',
             'checks' => [
                 ['palette2', 'A visual identity with no templates', 'A look that doesn’t blend in with hundreds of similar sites'],
-                ['phone', 'Flawless on every screen', 'Most visitors arrive on a phone - we plan for them first'],
+                ['phone', 'Built for every screen', 'Most visitors arrive on a phone - we plan for them first'],
                 ['graph-up', 'Visible in Google Search', 'A technical SEO foundation and optimised speed from day one'],
                 ['cash-coin', 'Focused on enquiries and sales', 'Every page guides the visitor towards a call or a message'],
                 ['tools', 'Maintenance and upgrades', 'After launch we stay with you for changes and new features'],
@@ -196,7 +202,7 @@ $CITY_SOCIAL = [
             'p3' => 'We manage Instagram, Facebook, TikTok and LinkedIn end to end - from the <span class="lp-mark">monthly content plan</span> and visual design, through reels and stories, to advertising and audience communication. Every activity is aimed at a single goal: turning followers into customers.',
             'p4' => 'We work with brands of different sizes and industries across Belgrade, with clearly defined deadlines, transparent pricing and regular monthly reports. As a result, you get social channels that aren’t just for a good impression but <strong>deliver measurable enquiries and sales</strong>.',
             'meta_title' => 'Social media management Belgrade | VUG Digital Agency',
-            'meta_desc'  => 'Professional social media management in Belgrade - strategy, content, reels and campaigns that drive enquiries and sales. Free consultation and a quote in 24h.',
+            'meta_desc'  => 'Social media management in Belgrade - strategy, content, reels and campaigns that drive enquiries and sales. Free consultation and a quote within 24h.',
             'badge'      => 'Digital agency for Belgrade',
             'checks' => [
                 ['tag', 'Strategy and posting schedule', 'Content aligned with your goals and your audience’s habits'],
@@ -244,7 +250,7 @@ $CITY_MARKETING = [
             'p3' => 'We combine Google Ads campaigns for users actively searching for your services, Meta advertising to increase brand awareness, and Google Business Profile optimisation for better local visibility. Every activity is directed towards achieving concrete business results.',
             'p4' => 'Before launching campaigns we analyse your business, target audience and competitors, and then define the strategy and budget. Through regular monthly reports we give you transparent insight into results and recommendations for further improvement, so that digital marketing becomes <strong>a measurable and profitable investment</strong> in the growth of your business.',
             'meta_title' => 'Digital marketing agency Pančevo | VUG Digital Agency',
-            'meta_desc'  => 'Marketing agency in Pančevo - Google Ads, Meta advertising, SEO and Google profile optimisation for more enquiries. Free consultation, quote in 24h.',
+            'meta_desc'  => 'Marketing agency in Pančevo - Google Ads, Meta ads, SEO and Google profile optimisation for more enquiries. Free consultation and a quote within 24h.',
             'checks' => [
                 ['search', 'Google Ads campaigns', 'Visibility with users actively searching for your services'],
                 ['cash-coin', 'Meta advertising', 'Facebook and Instagram campaigns for Pančevo and the area'],
@@ -285,7 +291,7 @@ $CITY_MARKETING = [
             'p3' => 'We run Google Ads, Meta and TikTok campaigns, remarketing aimed at users who have already visited your website, and SEO for the searches where you want stable, long-term visibility. All channels operate as part of a single strategy, so insights from one campaign are immediately applied to the others.',
             'p4' => 'We work with companies of all sizes in Belgrade, in person or online, with direct communication with the person responsible for your project. Through monthly reports we provide clear insight into budget, number of enquiries and cost per contact, along with concrete recommendations for optimising campaigns and increasing the return on your investment.',
             'meta_title' => 'Digital marketing agency Belgrade | VUG Digital Agency',
-            'meta_desc'  => 'Digital marketing for Belgrade businesses - Google Ads, social media advertising, SEO and monthly performance reports. Free consultation, quote in 24h.',
+            'meta_desc'  => 'Digital marketing for Belgrade businesses - Google Ads, social media ads, SEO and monthly reports. Free consultation and a quote within 24h.',
             'badge'      => 'Digital agency for Belgrade',
             'checks' => [
                 ['bar-chart', 'Tracking from day one', 'Calls, enquiries and purchases measured before campaigns launch'],
@@ -400,31 +406,33 @@ $P = $COPY[$lang];
 
 /* ── Prošireni sadržaj (usluge, proces, delatnosti, cena, FAQ, lokacija) ──
    Živi u php/landing-content.php jer je strukturiran sadržaj, ne UI copy -
-   isti princip kao php/projects.php i legal.php. $X može biti prazan (grad
+   isti princip kao php/projects.php. $X može biti prazan (grad
    ili usluga bez proširenog sadržaja); tada se dodatne sekcije ne renderuju. */
 $LC = require __DIR__ . '/php/landing-content.php';
 $U  = $LC['ui'][$svc][$lang];
 $X  = $LC['city'][$svc][$loc][$lang] ?? [];
 
 // Interni linkovi u sadržaju (tokeni {lp_web_pancevo} / {lp_social_pancevo}, isti
-// kao u lang/*.php na početnoj): base-aware putanja, EN vodi na /en/<slug>.
+// kao u lang/*.php na početnoj): base-aware putanja iz php/routes.php (EN = engleski URL).
 // FAQ JSON-LD ionako skida tagove (strip_tags), pa u markup ide samo tekst.
 $lp_tokens = [
-    '{lp_web_pancevo}'    => $base . ($lang === 'en' ? '/en' : '') . '/izrada-web-sajta-pancevo',
-    '{lp_social_pancevo}' => $base . ($lang === 'en' ? '/en' : '') . '/vodjenje-drustvenih-mreza-pancevo',
+    '{lp_web_pancevo}'    => vug_url('web-pancevo', $lang, $base),
+    '{lp_social_pancevo}' => vug_url('social-pancevo', $lang, $base),
+    // Uslužne stranice bez grada (usluga.php, 2026-11-14)
+    '{lp_cena}'           => vug_url('cena', $lang, $base),
+    '{lp_firma}'          => vug_url('firma', $lang, $base),
+    '{lp_shop}'           => vug_url('shop', $lang, $base),
 ];
 array_walk_recursive($X, function (&$v) use ($lp_tokens) {
     if (is_string($v)) $v = strtr($v, $lp_tokens);
 });
 
 /* ── URL-ovi / jezik ── */
-$slug_base   = ['web' => 'izrada-web-sajta-', 'social' => 'vodjenje-drustvenih-mreza-', 'marketing' => 'marketing-agencija-'][$svc];
 $hero_img    = ['web' => 'web-mockup.svg', 'social' => 'social-mockup.svg', 'marketing' => 'marketing-mockup.svg'][$svc];
-$slug        = $slug_base . $loc;
-$url_sr_page = ($base === '' ? '' : $base) . '/' . $slug;              // base-aware (za linkove)
-$url_en_page = $base . '/en/' . $slug;
-$abs_sr      = $SITE_URL . '/' . $slug;                                 // apsolutni (canonical)
-$abs_en      = $SITE_URL . '/en/' . $slug;
+$url_sr_page = vug_url($route_key, 'sr', $base);                         // base-aware (za linkove)
+$url_en_page = vug_url($route_key, 'en', $base);
+$abs_sr      = vug_abs($route_key, 'sr', $SITE_URL);                     // apsolutni (canonical)
+$abs_en      = vug_abs($route_key, 'en', $SITE_URL);
 
 $canonical  = $lang === 'en' ? $abs_en : $abs_sr;
 $href_other = $lang === 'en' ? $url_sr_page : $url_en_page;
@@ -432,10 +440,8 @@ $href_other = $lang === 'en' ? $url_sr_page : $url_en_page;
 // Direktan pristup /landing.php?... -> 301 na čist URL (2026-10-27). Canonical je
 // to već pokrivao, ali je /landing.php vraćao 200 za bilo koji (i nepostojeći) loc/svc,
 // pa je Google imao dodatne adrese iste stranice. Ostali parametri (utm_*) se prenose.
-if (preg_match('#/landing\.php$#i', parse_url($req, PHP_URL_PATH) ?? '')) {
-    $qs = $_GET;
-    unset($qs['loc'], $qs['svc'], $qs['lang']);
-    header('Location: ' . ($lang === 'en' ? $url_en_page : $url_sr_page) . ($qs ? '?' . http_build_query($qs) : ''), true, 301);
+if (vug_request_path($base) === 'landing.php') {
+    header('Location: ' . ($lang === 'en' ? $url_en_page : $url_sr_page) . vug_keep_query(['loc', 'svc', 'lang']), true, 301);
     exit;
 }
 $home       = $lang === 'en' ? $base . '/en' : ($base === '' ? '/' : $base . '/');
@@ -467,7 +473,6 @@ $json_ld = [
             // na početnoj, pa Google spaja čvorove u jedan entitet.
             'provider' => vug_org_schema($SITE_URL, $lang, $phone_intl),
             'areaServed' => ['@type' => 'City', 'name' => $NAME],
-            'inLanguage' => $lang === 'sr' ? 'sr-RS' : 'en',
         ],
         [
             // WebPage ispod pokazuje na ovaj čvor preko isPartOf - bez njega
@@ -528,9 +533,11 @@ foreach ($json_ld['@graph'] as $i => $node) {
         $json_ld['@graph'][$i]['mainEntity'] = $qs;
     }
 
-    /* Service - precizno područje rada (grad + okolina) i katalog podusluga.
-       areaServed sa listom mesta je najjači lokalni signal koji stranica može
-       da pošalje, jer pokriva i pretrage iz okolnih opština. */
+    /* Service - područje rada i katalog podusluga.
+       areaServed sme da sadrži SAMO mesta koja se vide na stranici (Google:
+       structured data mora da odgovara vidljivom sadržaju). Na stranicama za
+       izradu sajta ta mesta nabraja FAQ „Da li radite i za firme iz okoline…“ /
+       „…iz svih delova Beograda?“; ostale stranice imaju samo grad + Srbiju. */
     if (($node['@type'] ?? '') === 'Service') {
         if (!empty($X['area_served'])) {
             $places = [];
@@ -564,7 +571,7 @@ foreach ($json_ld['@graph'] as $i => $node) {
 
 /* ── Konfiguracija za header/footer partiale ── */
 $nav_prefix       = $home;      // sidra vode na sekcije početne (u tekućem jeziku)
-$nav_current_lp   = $slug;      // stavka ove stranice u padajućoj listi „Usluge“ dobija aria-current
+$nav_current_lp   = $route_key; // stavka ove stranice u padajućoj listi „Usluge“ dobija aria-current
 // Landing stranice SADA imaju kontakt formu (partials/contact.php na dnu), pa
 // "Kontakt" u meniju i CTA dugme vode na #contact NA OVOJ stranici - korisnik
 // ne mora da menja stranicu da bi poslao upit.
@@ -572,172 +579,8 @@ $contact_href     = '#contact';
 $cta_href         = '#contact';
 $show_lang_toggle = true;
 
-/* ── Stil specifičan za stranicu ── */
-$extra_head = <<<'HTML'
-    <style>
-        .lp-hero{position:relative;padding:calc(var(--nav-h) + 60px) 0 60px;overflow:hidden;}
-        .lp-hero-glow{position:absolute;top:-15%;left:60%;width:min(760px,85vw);height:520px;
-            background:radial-gradient(closest-side,rgba(93,211,245,.18),rgba(79,70,152,.10) 55%,transparent 70%);
-            filter:blur(20px);pointer-events:none;z-index:0;}
-        .lp-hero .container{position:relative;z-index:1;}
-        .lp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center;}
-        @media(max-width:860px){.lp-grid{grid-template-columns:1fr;}}
-        .lp-crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--txt-muted);
-            font-family:var(--ff-mono);margin-bottom:20px;}
-        .lp-crumb a{color:var(--txt-muted);} .lp-crumb a:hover{color:var(--mint);} .lp-crumb span{opacity:.6;}
-        .lp-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid var(--line-strong);
-            border-radius:100px;font-size:13px;font-weight:600;color:var(--txt-soft);margin-bottom:22px;}
-        .lp-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);}
-        .lp-h1{font-size:clamp(34px,5.4vw,64px);line-height:1.03;letter-spacing:-.035em;font-weight:800;color:var(--txt);}
-        .lp-h1 em{font-style:normal;
-            background:linear-gradient(120deg,var(--mint),var(--cyan) 55%,var(--soft));
-            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-            padding-bottom:.1em;}
-        .lp-lead{font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:var(--txt-soft);max-width:56ch;margin:22px 0 30px;}
-        .lp-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
-        /* Hero slika je LCP: BEZ .reveal (opacity:0 dok main.js ne doda .in-view - LCP je
-           tako čekao JS, 2026-10-06). Ulazak je samo translate (hero-rise iz critical.css),
-           opacity ostaje 1, pa je slika vidljiva od prvog frejma. */
-        .lp-figure{animation:hero-rise .8s .1s var(--ease) both;}
-        @media(prefers-reduced-motion:reduce){.lp-figure{animation:none;}}
-        .lp-figure img{width:100%;height:auto;display:block;}
-        .lp-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:start;}
-        @media(max-width:860px){.lp-cols{grid-template-columns:1fr;}}
-        .lp-prose p{color:var(--txt-soft);line-height:1.85;font-size:clamp(16px,1.4vw,18px);margin-top:20px;}
-        .lp-prose p:first-child{margin-top:0;}
-        .lp-prose strong{color:var(--txt);font-weight:700;}
-        .lp-mark{color:var(--violet);font-weight:800;white-space:nowrap;}
-        /* Dva brend dugmeta (nav, hero, tekst) */
-        .btn--violet{background:var(--violet);color:#fff;}
-        .btn--violet .vi{color:#fff;}
-        .btn--violet:hover{background:var(--violet-2);transform:translateY(-2px);}
-        .btn--violet:hover .vi{transform:translateX(4px);}
-        .btn--cyan{background:linear-gradient(135deg,var(--cyan),var(--mint));color:var(--deep);}
-        .btn--cyan .vi{color:var(--deep);}
-        .btn--cyan:hover{transform:translateY(-2px);filter:brightness(1.05);}
-        /* #3275b4 umesto --blue (#3b82c4): beli tekst na --blue ima kontrast 4.06:1, ispod WCAG AA 4.5:1 */
-        .btn--blue{background:#3275b4;color:#fff;}
-        .btn--blue .vi{color:#fff;}
-        .btn--blue:hover{transform:translateY(-2px);filter:brightness(1.08);}
-        .btn--blue:hover .vi{transform:translateX(4px);}
-        .nav-back{display:inline-flex;align-items:center;}
-        .lp-cta-line{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
-        /* Mobilni: dva dugmeta po 50% širine, jedan pored drugog */
-        @media(max-width:575.98px){
-            .lp-actions,.lp-cta-line{gap:10px;flex-wrap:nowrap;}
-            .lp-actions .btn,.lp-cta-line .btn{flex:1 1 0;min-width:0;justify-content:center;padding:13px 10px;font-size:14px;}
-            .lp-cta-line{margin-top:38px;margin-bottom:12px;}
-        }
-        .lp-side{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;
-            box-shadow:0 24px 60px rgba(42,28,74,.10);}
-        .lp-side-h{text-align:center;padding:18px 20px;
-            background:linear-gradient(135deg,var(--bg-2) 0%,var(--deep) 55%,var(--violet) 100%);}
-        .lp-side-t{font-family:var(--ff);font-weight:800;font-size:19px;letter-spacing:-.02em;color:#fff;}
-        .lp-side-t em{font-style:normal;color:#fff;}
-        .lp-check{list-style:none;margin:0;padding:4px 26px 20px;}
-        .lp-check li{display:flex;gap:15px;align-items:center;padding:17px 0;border-top:1px solid var(--line);}
-        .lp-check li:first-child{border-top:0;}
-        .lp-check .lp-ic{width:44px;height:44px;flex-shrink:0;border-radius:13px;display:grid;place-items:center;
-            background:linear-gradient(135deg,rgba(79,70,152,.12),rgba(93,211,245,.16));
-            border:1px solid rgba(79,70,152,.16);color:var(--violet);}
-        .lp-check .lp-ic .vi{width:21px;height:21px;}
-        .lp-check .lp-ct{display:flex;flex-direction:column;gap:3px;}
-        .lp-check .lp-ct strong{font-weight:700;color:var(--txt);font-size:16px;line-height:1.3;letter-spacing:-.01em;}
-        .lp-check .lp-ct small{font-weight:500;color:var(--txt-soft);font-size:13px;line-height:1.45;}
-    </style>
-HTML;
-
-/* ── Stil proširenih sekcija (usluge / proces / delatnosti / cena / lokacija) ──
-   Stoji u $extra_head, a ne u css/style.css, jer se koristi SAMO na landing
-   stranicama - ostale stranice ne treba da plaćaju ove kilobajte. Svaka
-   komponenta ima i svetlu varijantu (.section--light / .section--cream), jer
-   se sekcije smenjuju tamno → svetlo kao na početnoj; na svetlom se akcent
-   --mint/--cyan menja u --violet/--blue, isto kao kod .svc i .step. */
-$extra_head .= <<<'HTML'
-    <style>
-        /* Kartice usluga */
-        .lp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px);}
-        @media(max-width:1024px){.lp-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
-        @media(max-width:640px){.lp-cards{grid-template-columns:1fr;}}
-        .lp-card{padding:clamp(24px,2.4vw,34px);border:1px solid var(--line);border-radius:20px;
-            background:rgba(255,255,255,.03);
-            transition:transform .45s var(--ease),border-color .35s,background .35s,box-shadow .35s,opacity .6s;}
-        .lp-card:hover{transform:translateY(-4px);border-color:var(--line-strong);}
-        .lp-card-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
-            background:linear-gradient(135deg,rgba(93,211,245,.16),rgba(79,70,152,.20));
-            border:1px solid var(--line-strong);color:var(--mint);}
-        .lp-card-ic .vi{width:21px;height:21px;}
-        .lp-card h3{font-size:clamp(17px,1.5vw,19px);font-weight:700;letter-spacing:-.018em;color:var(--txt);margin-bottom:10px;}
-        .lp-card p{font-size:15px;line-height:1.7;color:var(--txt-soft);}
-        .section--light .lp-card,.section--cream .lp-card{background:#fff;box-shadow:0 1px 2px rgba(42,28,74,.04);}
-        .section--light .lp-card:hover,.section--cream .lp-card:hover{box-shadow:0 18px 44px rgba(42,28,74,.09);}
-        .section--light .lp-card-ic,.section--cream .lp-card-ic{
-            background:rgba(79,70,152,.08);border-color:rgba(79,70,152,.18);color:var(--violet);}
-
-        /* Koraci (proces i faktori cene) - vertikalna linija sa tačkama.
-           Krug sa brojem i njegov hover su NAMERNO isti kao .step-dot na početnoj
-           (bg swap + scale + glow + isprekidan prsten), samo manji. Brojevi idu
-           1,2,3 - bez vodeće nule, jer ih ovde ima najviše pet. */
-        .lp-steps{list-style:none;margin:0;padding:0;max-width:900px;}
-        .lp-step{position:relative;display:grid;grid-template-columns:62px 1fr;gap:24px;padding-bottom:34px;
-            align-items:center;transition:transform .6s var(--ease),opacity .6s;}
-        .lp-step:last-child{padding-bottom:0;}
-        .lp-step-rail{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;}
-        .lp-step-rail::before{content:'';position:absolute;left:50%;transform:translateX(-50%);
-            top:0;bottom:-34px;width:1px;background:var(--line-strong);}
-        .lp-step:first-child .lp-step-rail::before{top:50%;}
-        .lp-step:last-child .lp-step-rail::before{bottom:50%;}
-        .lp-step-n{position:relative;z-index:1;width:62px;height:62px;border-radius:50%;
-            display:flex;align-items:center;justify-content:center;
-            font-family:var(--ff-mono);font-size:20px;font-weight:700;color:var(--mint);
-            background:var(--bg-2);border:1px solid var(--line-strong);
-            transition:background .35s,border-color .35s,color .35s,transform .5s var(--ease),box-shadow .35s;}
-        .lp-step-n::before{content:'';position:absolute;inset:-4px;border-radius:50%;
-            border:1px dashed rgba(207,251,246,.18);opacity:0;transition:opacity .35s;}
-        .lp-step:hover .lp-step-n{background:var(--mint);color:var(--deep);border-color:var(--mint);
-            transform:scale(1.08);box-shadow:0 0 40px rgba(207,251,246,.35);}
-        .lp-step:hover .lp-step-n::before{opacity:1;}
-        .lp-step h3{font-size:clamp(17px,1.5vw,19px);font-weight:700;letter-spacing:-.018em;color:var(--txt);margin:0 0 8px;}
-        .lp-step p{font-size:15.5px;line-height:1.75;color:var(--txt-soft);}
-        .section--light .lp-step-n,.section--cream .lp-step-n{background:var(--deep);color:var(--mint);}
-        .section--light .lp-step:hover .lp-step-n,.section--cream .lp-step:hover .lp-step-n{
-            background:var(--mint);color:var(--deep);border-color:var(--deep);box-shadow:0 0 40px rgba(79,70,152,.35);}
-        .section--light .lp-step:hover .lp-step-n::before,.section--cream .lp-step:hover .lp-step-n::before{
-            border-color:rgba(79,70,152,.3);}
-
-        /* Delatnosti - chip-ovi. Hover je isti jezik kao krug sa brojem
-           (.lp-step-n): akcentna pozadina, taman tekst, blago podizanje i glow. */
-        .lp-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;}
-        .lp-chips li{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:100px;
-            border:1px solid var(--line-strong);background:rgba(255,255,255,.03);
-            font-size:14.5px;font-weight:600;color:var(--txt-soft);cursor:default;
-            transition:background .35s,border-color .35s,color .35s,transform .5s var(--ease),box-shadow .35s,opacity .6s;}
-        .lp-chips li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mint);flex-shrink:0;
-            transition:background .35s,transform .35s var(--ease);}
-        .lp-chips li:hover{background:var(--mint);border-color:var(--mint);color:var(--deep);
-            transform:translateY(-2px);box-shadow:0 0 30px rgba(207,251,246,.30);}
-        .lp-chips li:hover::before{background:var(--deep);transform:scale(1.25);}
-        .section--light .lp-chips li,.section--cream .lp-chips li{background:rgba(79,70,152,.05);border-color:rgba(79,70,152,.18);}
-        .section--light .lp-chips li::before,.section--cream .lp-chips li::before{background:var(--violet);}
-        .section--light .lp-chips li:hover,.section--cream .lp-chips li:hover{
-            background:var(--mint);border-color:var(--deep);color:var(--deep);box-shadow:0 0 30px rgba(79,70,152,.30);}
-        .section--light .lp-chips li:hover::before,.section--cream .lp-chips li:hover::before{background:var(--deep);}
-
-        /* Cena - koraci + izdvojena napomena */
-        .lp-split{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,4vw,56px);align-items:start;}
-        @media(max-width:900px){.lp-split{grid-template-columns:1fr;}}
-        /* Ne koristi position:sticky - kartica stoji na mestu dok se skroluje. */
-        .lp-note{padding:clamp(26px,2.6vw,36px);border:1px solid var(--line);border-radius:22px;
-            background:rgba(255,255,255,.03);}
-        .lp-note h3{font-size:clamp(18px,1.6vw,21px);font-weight:700;letter-spacing:-.02em;color:var(--txt);margin-bottom:14px;}
-        .lp-note p{font-size:15.5px;line-height:1.75;color:var(--txt-soft);margin-bottom:24px;}
-        .section--light .lp-note,.section--cream .lp-note{background:#fff;box-shadow:0 20px 50px rgba(42,28,74,.09);}
-        .lp-btns{display:flex;flex-wrap:wrap;gap:12px;}
-        .lp-btns .btn{flex:1 1 auto;}
-        .section--light .btn--ghost:hover,.section--cream .btn--ghost:hover{border-color:var(--violet);color:var(--violet);}
-
-    </style>
-HTML;
+/* ── Stil stranice (hero, kartice, koraci, chip-ovi, cena) - deljen sa usluga.php ── */
+require __DIR__ . '/partials/lp-style.php';
 
 require __DIR__ . '/partials/head.php';
 require __DIR__ . '/partials/header.php';
@@ -963,6 +806,18 @@ endif; ?>
     </div>
 </section>
 <?php endif; ?>
+
+<?php if (!empty($X['fp'])):
+    // IZDVOJENI PROJEKTI (2026-12-25, samo izrada sajta Pančevo/Beograd): 3 kartice + link
+    // ka /projekti, neposredno pre kontakt forme (zahtev korisnika). Tamna podloga zbog
+    // ritma: FAQ cream → projekti tamno → kontakt svetlo.
+    $fp       = $X['fp'];
+    $fp_num   = $num();
+    $fp_class = 'section';
+    $card_sizes = '(min-width: 1200px) 403px, (min-width: 992px) 31vw, (min-width: 600px) 560px, 92vw';
+    require __DIR__ . '/partials/featured-projects.php';
+    unset($card_sizes);
+endif; ?>
 
 <?php endif; /* !empty($X) */ ?>
 

@@ -78,5 +78,15 @@
                 <?php endforeach; ?>
             </div>
         </div>
+        <?php /* Pauza trake (WCAG 2.2.2: sadržaj koji se sam pomera mora moći da se zaustavi).
+                 Skriveno dok traka ne krene (main.js) - bez JS-a i uz „smanji animacije“
+                 traka stoji, pa dugme nije potrebno. */ ?>
+        <button type="button" class="t-pause" id="tPause" aria-pressed="false"
+                data-label-pause="<?= htmlspecialchars($t['testimonials_pause']) ?>"
+                data-label-play="<?= htmlspecialchars($t['testimonials_play']) ?>"
+                aria-label="<?= htmlspecialchars($t['testimonials_pause']) ?>" hidden>
+            <span class="t-pause-ic t-pause-ic--pause"><?= vug_icon('pause-fill') ?></span>
+            <span class="t-pause-ic t-pause-ic--play"><?= vug_icon('play-fill') ?></span>
+        </button>
     </div>
 </section>

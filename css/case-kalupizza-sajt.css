@@ -1,0 +1,77 @@
+/* ==========================================================
+   CASE STUDY - KaluPizza (sajt) (2026-12-21, kratak prikaz: hero + pregled, zahtev
+   korisnika „kratak opis ko su i šta su i to je to“). Dodaje se POSLE css/case.css,
+   pa ovde stoje samo boje brenda preko --vt-* tokena (napravljeno po uzoru na
+   css/case-advapp.css). Brend: tamnocrvena #7E0303 i zlatna #FFBD59 iz znaka, crvena dugmad #D71920. Font: Inter.
+   Kontrast (WCAG AA): akcent na tamnom zlatna #FFBD59, na svetlom #9C1414.
+   ========================================================== */
+
+/* ---------- Tokeni ---------- */
+.vt-case--kalupizza-sajt{
+    --vt-blue:#7E0303;        /* brojke i naslovi kartica na svetlom */
+    --vt-blue-light:#9C1414;  /* akcent na svetloj podlozi */
+    --vt-blue-dark:#560303;
+    --vt-navy:#2A0404;
+    --vt-grey:#64748B;
+    --vt-sky:#FFBD59;         /* akcent na tamnoj podlozi */
+    --vt-ink:#1F0A0A;
+    --vt-ink-soft:#475569;
+    --vt-surface:#FBF6F2;
+    --vt-line-light:#EFE3DC;
+    --vt-ff-head:'Inter',Arial,sans-serif;
+    --vt-ff:'Inter',Arial,sans-serif;
+}
+
+/* Inter za naslove i tekst (već je u css/case.css) */
+.vt-case--kalupizza-sajt .vt-h1{font-size:72px;line-height:1.02;letter-spacing:-.035em;}
+.vt-case--kalupizza-sajt .vt-h2{font-size:48px;line-height:1.08;letter-spacing:-.03em;}
+.vt-case--kalupizza-sajt .vt-h3{font-size:22px;letter-spacing:-.01em;}
+.vt-case--kalupizza-sajt .vt-item__title{font-size:20px;line-height:1.3;letter-spacing:-.01em;}
+.vt-case--kalupizza-sajt .vt-glass__title{font-size:26px;letter-spacing:-.02em;}
+.vt-case--kalupizza-sajt .vt-type__name{font-size:48px;letter-spacing:-.03em;}
+.vt-case--kalupizza-sajt .vt-type__abc{font-size:18px;font-weight:400;}
+.vt-case--kalupizza-sajt .vt-logo{height:96px;}
+
+/* ---------- Pozadine u bojama brenda ---------- */
+.vt-case--kalupizza-sajt .vt-bg-dark{
+    background:
+        radial-gradient(900px 620px at 84% 8%,rgba(255,189,89,.24),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(0,0,0,.35),transparent 60%),
+        linear-gradient(155deg,#7E0303 0%,#560303 52%,#2A0404 100%);
+}
+.vt-case--kalupizza-sajt .vt-bg-dark.vt-flip{
+    background:
+        radial-gradient(900px 620px at 84% 92%,rgba(255,189,89,.24),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(0,0,0,.35),transparent 60%),
+        linear-gradient(25deg,#7E0303 0%,#560303 52%,#2A0404 100%);
+}
+.vt-case--kalupizza-sajt .vt-bg-deep{background:linear-gradient(180deg,#2A0404 0%,#560303 100%);}
+.vt-case--kalupizza-sajt .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(255,189,89,.10),transparent 60%),var(--vt-surface);}
+.vt-case--kalupizza-sajt .vt-bg-white{background:#fff;}
+.vt-case--kalupizza-sajt .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(255,189,89,.10),transparent 60%),
+        #FBF6F2;
+}
+.vt-case--kalupizza-sajt .vt-orbits circle{stroke:rgba(0,0,0,.12);}
+.vt-case--kalupizza-sajt .vt-orbits .vt-orbit-dot--a{fill:#9C1414;}
+.vt-case--kalupizza-sajt .vt-orbits .vt-orbit-dot--b{fill:#FFBD59;}
+.vt-case--kalupizza-sajt .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--kalupizza-sajt .vt-zoom__ic{background:rgba(0,0,0,.6);}
+.vt-case--kalupizza-sajt .vt-arrow{color:var(--vt-blue);}
+.vt-case--kalupizza-sajt .vt-arrow:not(:disabled):hover{background:var(--vt-blue);border-color:var(--vt-blue);color:#fff;}
+.vt-case--kalupizza-sajt .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(0,0,0,.4);}
+
+@media (max-width:1199.98px){
+    .vt-case--kalupizza-sajt .vt-h1{font-size:60px;}
+    .vt-case--kalupizza-sajt .vt-h2{font-size:42px;}
+}
+@media (max-width:767.98px){
+    .vt-case--kalupizza-sajt .vt-h1{font-size:44px;}
+    .vt-case--kalupizza-sajt .vt-h2{font-size:32px;}
+    .vt-case--kalupizza-sajt .vt-item__title{font-size:19px;}
+    .vt-case--kalupizza-sajt .vt-type__name{font-size:34px;}
+    .vt-case--kalupizza-sajt .vt-logo{height:44px;}
+    .vt-case--kalupizza-sajt .vt-bg-dark::after{width:260px;height:346px;top:-30px;right:-60px;}
+}

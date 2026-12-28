@@ -135,7 +135,7 @@ $critical_css = str_replace('../fonts/', $base . '/fonts/', $critical_css);
     <link rel="preload" as="image" href="<?= $base ?>/img/logoes/logo-blue-white-c-2x.png">
 <?php if ($json_ld !== null): ?>
     <script type="application/ld+json">
-<?= json_encode($json_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
+<?= json_encode($json_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) ?>
     </script>
 <?php endif; ?>
 
@@ -147,8 +147,8 @@ $critical_css = str_replace('../fonts/', $base . '/fonts/', $critical_css);
          zahteva. Izvor je css/critical.css; ne pisati stilove direktno ovde. -->
     <style><?= $critical_css ?></style>
 
-    <!-- Google Analytics + Microsoft Clarity — gtag.js i clarity.js se učitavaju
-         LENJO (posle load-a ili na prvu interakciju), pa ne troše propusni opseg
+    <!-- Google Analytics + Microsoft Clarity — SAMO uz pristanak (baner u partials/footer.php),
+         i tada LENJO (posle load-a ili na prvu interakciju), pa ne troše propusni opseg
          na putu do prvog iscrtavanja. dataLayer i clarity.q su queue: pozivi pre
          dolaska biblioteke se izvrše kad ona stigne. -->
     <script>
@@ -157,8 +157,13 @@ $critical_css = str_replace('../fonts/', $base . '/fonts/', $critical_css);
         gtag('js', new Date());
         gtag('config', '<?= $GA_ID ?>');
         window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-        (function () {
+        // PRISTANAK (2026-12-28): GA i Clarity se učitavaju SAMO uz pristanak iz banera
+        // (kolačić vug_consent=granted, js/main.js). Bez pristanka se ne učitava ništa.
+        window.vugConsent = (document.cookie.match(/(?:^|; )vug_consent=(granted|denied)(?:;|$)/) || [])[1] || null;
+        window.vugLoadAnalytics = function () {
             var done = false;
+            // Clarity consent API (queue se izvrši kad stigne biblioteka) - analitika da, oglasi ne.
+            window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
             function add(src) {
                 var s = document.createElement('script');
                 s.async = true;
@@ -178,7 +183,8 @@ $critical_css = str_replace('../fonts/', $base . '/fonts/', $critical_css);
             ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
                 window.addEventListener(ev, load, { once: true, passive: true });
             });
-        })();
+        };
+        if (window.vugConsent === 'granted') window.vugLoadAnalytics();
     </script>
 
     <!-- Ostatak stilova — NON-BLOCKING: media="print" ne blokira iscrtavanje,
@@ -191,8 +197,17 @@ $critical_css = str_replace('../fonts/', $base . '/fonts/', $critical_css);
          FCP 2,6 s -> 1,8 s (landing), 2,9 s -> 2,3 s (početna). Cena: na vrlo
          sporoj vezi sadržaj ISPOD prvog ekrana može nakratko biti bez stilova
          dok se fajl ne učita - prvi ekran je pokriven inline critical CSS-om. -->
+<?php if (!empty($style_blocking)): ?>
+    <!-- $style_blocking (kontakt.php): forma je na PRVOM ekranu, a njeni stilovi su u
+         style.css - blokirajuće učitavanje, da polja ne „uskoče“ posle prvog iscrtavanja. -->
+    <link rel="stylesheet" href="<?= $base ?>/css/style.css?v=<?= $css_v ?>">
+<?php else: ?>
     <link rel="stylesheet" href="<?= $base ?>/css/style.css?v=<?= $css_v ?>" media="print" onload="this.media='all';this.onload=null">
     <noscript><link rel="stylesheet" href="<?= $base ?>/css/style.css?v=<?= $css_v ?>"></noscript>
+<?php endif; ?>
+    <!-- Bez JS-a .reveal/.stagger ostaju na opacity:0 (animaciju pokreće main.js) - sadržaj,
+         uključujući cene, mora da se vidi i tada (Codex 2026-12-28). -->
+    <noscript><style>.reveal,.stagger>*{opacity:1!important;transform:none!important}.js-consent-open{display:none!important}</style></noscript>
 <?= $extra_head ?>
 </head>
 <body data-lang="<?= htmlspecialchars($t['lang_code']) ?>">

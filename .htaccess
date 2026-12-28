@@ -20,6 +20,13 @@ ErrorDocument 404 /404.php
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Razvojni fajlovi ne smeju da budu dostupni ni ako slučajno odu na server
+    # (2026-12-25, Codex audit: /.git/config i /CLAUDE.md su vraćali 200): skriveni
+    # fajlovi i folderi (.git, .idea, .claude…; .well-known ostaje dostupan) i izvorne
+    # slike koje sajt ne koristi.
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+    RewriteRule ^img/(VasTrener_case_study_v7|logoes/original)(/|$) - [F,L,NC]
+
     # ======================================================
     # KANONIKALIZACIJA DOMENA (samo produkcija vugagency.com)
     # Cilj: jedna kanonska verzija -> https://vugagency.com
@@ -40,15 +47,41 @@ ErrorDocument 404 /404.php
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteRule ^ https://vugagency.com%{REQUEST_URI} [R=301,L]
 
-    # 3) Kosa crta na kraju -> čist URL (301), za landing i pravne stranice.
-    #    Canonical bi to i sam pokrio, ali ovako Google i linkovi vide samo jednu
-    #    adresu. %1 = pun REQUEST_URI bez završne kose crte, pa radi i u podfolderu
+    # 3) Stari EN URL-ovi (srpski slug pod /en/, do 2026-12-25) -> engleski URL (301).
+    #    EN stranice su se indeksirale od 2026-11-05, pa adrese moraju trajno da
+    #    preusmeravaju (jedan skok, i sa kosom crtom na kraju). Mapa je ista kao u
+    #    php/routes.php. %1 = folder sajta iz REQUEST_URI, pa radi i u podfolderu
+    #    (lokal) i u rootu; query string (utm_*) Apache prenosi sam.
+    RewriteCond %{REQUEST_URI} ^(.*/)en/izrada-web-sajta-pancevo/?$
+    RewriteRule ^en/izrada-web-sajta-pancevo/?$ %1en/web-design-pancevo [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/izrada-web-sajta-beograd/?$
+    RewriteRule ^en/izrada-web-sajta-beograd/?$ %1en/web-design-belgrade [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/vodjenje-drustvenih-mreza-pancevo/?$
+    RewriteRule ^en/vodjenje-drustvenih-mreza-pancevo/?$ %1en/social-media-management-pancevo [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/vodjenje-drustvenih-mreza-beograd/?$
+    RewriteRule ^en/vodjenje-drustvenih-mreza-beograd/?$ %1en/social-media-management-belgrade [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/marketing-agencija-pancevo/?$
+    RewriteRule ^en/marketing-agencija-pancevo/?$ %1en/digital-marketing-agency-pancevo [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/marketing-agencija-beograd/?$
+    RewriteRule ^en/marketing-agencija-beograd/?$ %1en/digital-marketing-agency-belgrade [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/cena-izrade-sajta/?$
+    RewriteRule ^en/cena-izrade-sajta/?$ %1en/website-design-prices [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/izrada-sajta-za-firmu/?$
+    RewriteRule ^en/izrada-sajta-za-firmu/?$ %1en/business-website-development [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/izrada-internet-prodavnice/?$
+    RewriteRule ^en/izrada-internet-prodavnice/?$ %1en/ecommerce-website-development [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/kontakt/?$
+    RewriteRule ^en/kontakt/?$ %1en/contact [R=301,L]
+
+    # 4) Kosa crta na kraju -> čist URL (301), za landing, uslužne, kontakt i portfolio
+    #    stranice. Canonical bi to i sam pokrio, ali ovako Google i linkovi vide samo
+    #    jednu adresu. %1 = pun REQUEST_URI bez završne kose crte, pa radi i u podfolderu
     #    (lokal) i u rootu; query string (npr. utm_*) Apache prenosi sam.
     #    /en/ -> /en rešava index.php, zato nije ovde.
     RewriteCond %{REQUEST_URI} ^(.+)/$
-    RewriteRule ^((en/)?(izrada-web-sajta|vodjenje-drustvenih-mreza|marketing-agencija)-(pancevo|beograd)|politika-privatnosti|uslovi-koriscenja|politika-kolacica)/$ %1 [R=301,L]
+    RewriteRule ^(((izrada-web-sajta|vodjenje-drustvenih-mreza|marketing-agencija)-(pancevo|beograd)|cena-izrade-sajta|izrada-sajta-za-firmu|izrada-internet-prodavnice|kontakt|politika-privatnosti)|en/((web-design|social-media-management|digital-marketing-agency)-(pancevo|belgrade)|website-design-prices|business-website-development|ecommerce-website-development|contact|privacy-policy)|projekti(/[a-z0-9-]+)?|en/projects(/[a-z0-9-]+)?)/$ %1 [R=301,L]
 
-    # 4) /index.php -> / (301), da početna ima samo jednu adresu.
+    # 5) /index.php -> / (301), da početna ima samo jednu adresu.
     #    THE_REQUEST je originalni zahtev klijenta, pa interni prepisi (DirectoryIndex,
     #    /en -> index.php?lang=en) ne okidaju pravilo i nema petlje. %1 iz REQUEST_URI
     #    čuva putanju foldera (radi i u podfolderu na lokalu), query string ide sam.
@@ -57,54 +90,49 @@ ErrorDocument 404 /404.php
     RewriteRule ^index\.php$ %1 [R=301,L]
 
     # ------------------------------------------------------
-    # Cist URL za jezik: /en -> index.php?lang=en (srpski ostaje na /)
-    # Radi i u podfolderu (lokal) i u rootu (produkcija).
+    # Interni prepisi na kontrolere. Kontroleri stranicu i jezik čitaju iz PUTANJE
+    # (php/routes.php, vug_route_match); parametri ovde su samo rezerva.
+    # Srpske adrese su bez prefiksa, engleske pod /en/ sa engleskim slugom.
     # ------------------------------------------------------
     RewriteRule ^en/?$ index.php?lang=en [L,QSA]
 
-    # ------------------------------------------------------
-    # Portfolio — PRIVREMENO ISKLJUČEN (2026-09-23, pred izlazak na produkciju).
-    # Sadržaj je demo, pa stranice ne smeju da postoje ni za posetioca ni za
-    # Google: sve rute vraćaju pravi 404, kao i direktan pristup .php fajlovima.
-    # NAMERNO bez Disallow u robots.txt — zabrana puzanja bi sprečila Google da
-    # uopšte vidi 404, pa bi URL-ovi duže ostali u indeksu.
-    # Fajlovi (projekti.php, projekat.php, php/projects.php, img/projects/) NISU
-    # obrisani. Vraćanje portfolija = obrisati tri 404 pravila ispod, odkomentarisati
-    # rute, vratiti stavku u partials/header.php i footer.php i dodati URL-ove u
-    # sitemap.xml (uz $GLOBALS['VUG_PROJECTS_DEMO'] = false u php/projects.php).
-    #
-    #   RewriteRule ^en/projects/?$ projekti.php?lang=en [L,QSA]
-    #   RewriteRule ^projekti/?$    projekti.php [L,QSA]
-    #   RewriteRule ^en/projects/([a-z0-9-]+)/?$ projekat.php?slug=$1&lang=en [L,QSA]
-    #   RewriteRule ^projekti/([a-z0-9-]+)/?$    projekat.php?slug=$1 [L,QSA]
-    # ------------------------------------------------------
-    RewriteRule ^en/projects(/|$)          - [R=404,L]
-    RewriteRule ^projekti(/|$)             - [R=404,L]
-    RewriteRule ^(projekti|projekat)\.php$ - [R=404,L]
+    # Portfolio (indeksira se od 2026-12-25, kada su demo projekti uklonjeni).
+    # Direktan pristup .php fajlovima -> 301 na čist URL (rade sami kontroleri).
+    RewriteRule ^en/projects/?$                projekti.php?lang=en [L,QSA]
+    RewriteRule ^projekti/?$                   projekti.php [L,QSA]
+    RewriteRule ^en/projects/([a-z0-9-]+)/?$   projekat.php?slug=$1&lang=en [L,QSA]
+    RewriteRule ^projekti/([a-z0-9-]+)/?$      projekat.php?slug=$1 [L,QSA]
 
-    # Lokalne landing stranice (izrada web sajta po gradovima) -> landing.php
-    # EN varijante prvo (specifičnije rute), pa SR.
-    RewriteRule ^en/izrada-web-sajta-pancevo/?$ landing.php?loc=pancevo&lang=en [L,QSA]
-    RewriteRule ^en/izrada-web-sajta-beograd/?$ landing.php?loc=beograd&lang=en [L,QSA]
-    RewriteRule ^izrada-web-sajta-pancevo/?$    landing.php?loc=pancevo [L,QSA]
-    RewriteRule ^izrada-web-sajta-beograd/?$    landing.php?loc=beograd [L,QSA]
+    # Lokalne landing stranice -> landing.php (izrada sajta, društvene mreže, marketing)
+    RewriteRule ^izrada-web-sajta-(pancevo|beograd)/?$             landing.php?svc=web&loc=$1 [L,QSA]
+    RewriteRule ^vodjenje-drustvenih-mreza-(pancevo|beograd)/?$    landing.php?svc=social&loc=$1 [L,QSA]
+    RewriteRule ^marketing-agencija-(pancevo|beograd)/?$           landing.php?svc=marketing&loc=$1 [L,QSA]
+    RewriteRule ^en/web-design-(pancevo|belgrade)/?$               landing.php?svc=web&lang=en [L,QSA]
+    RewriteRule ^en/social-media-management-(pancevo|belgrade)/?$  landing.php?svc=social&lang=en [L,QSA]
+    RewriteRule ^en/digital-marketing-agency-(pancevo|belgrade)/?$ landing.php?svc=marketing&lang=en [L,QSA]
 
-    # Vođenje društvenih mreža po gradovima -> landing.php (svc=social)
-    RewriteRule ^en/vodjenje-drustvenih-mreza-pancevo/?$ landing.php?svc=social&loc=pancevo&lang=en [L,QSA]
-    RewriteRule ^en/vodjenje-drustvenih-mreza-beograd/?$ landing.php?svc=social&loc=beograd&lang=en [L,QSA]
-    RewriteRule ^vodjenje-drustvenih-mreza-pancevo/?$     landing.php?svc=social&loc=pancevo [L,QSA]
-    RewriteRule ^vodjenje-drustvenih-mreza-beograd/?$     landing.php?svc=social&loc=beograd [L,QSA]
+    # Uslužne stranice bez grada (2026-11-14) -> usluga.php
+    RewriteRule ^cena-izrade-sajta/?$                  usluga.php?p=cena [L,QSA]
+    RewriteRule ^izrada-sajta-za-firmu/?$              usluga.php?p=firma [L,QSA]
+    RewriteRule ^izrada-internet-prodavnice/?$         usluga.php?p=shop [L,QSA]
+    RewriteRule ^en/website-design-prices/?$           usluga.php?p=cena&lang=en [L,QSA]
+    RewriteRule ^en/business-website-development/?$    usluga.php?p=firma&lang=en [L,QSA]
+    RewriteRule ^en/ecommerce-website-development/?$   usluga.php?p=shop&lang=en [L,QSA]
 
-    # Marketing agencija po gradovima -> landing.php (svc=marketing)
-    RewriteRule ^en/marketing-agencija-pancevo/?$ landing.php?svc=marketing&loc=pancevo&lang=en [L,QSA]
-    RewriteRule ^en/marketing-agencija-beograd/?$ landing.php?svc=marketing&loc=beograd&lang=en [L,QSA]
-    RewriteRule ^marketing-agencija-pancevo/?$     landing.php?svc=marketing&loc=pancevo [L,QSA]
-    RewriteRule ^marketing-agencija-beograd/?$     landing.php?svc=marketing&loc=beograd [L,QSA]
+    # Politika privatnosti -> legal.php (2026-12-28). Stara politika kolačića (ukinuta
+    # 2026-12-25) vodi na odeljak o kolačićima.
+    RewriteRule ^politika-privatnosti/?$                legal.php [L,QSA]
+    RewriteRule ^en/privacy-policy/?$                   legal.php?lang=en [L,QSA]
+    # Uslovi korišćenja nisu deo politike privatnosti - njihove stare adrese vraćaju 404.
+    RewriteCond %{REQUEST_URI} ^(.*/)politika-kolacica/?$
+    RewriteRule ^politika-kolacica/?$ %1politika-privatnosti#kolacici [R=301,NE,QSD,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)en/cookie-policy/?$
+    RewriteRule ^en/cookie-policy/?$ %1en/privacy-policy#cookies [R=301,NE,QSD,L]
 
-    # Pravne stranice (cisti URL-ovi) -> legal.php
-    RewriteRule ^politika-privatnosti/?$ legal.php?doc=privacy [L,QSA]
-    RewriteRule ^uslovi-koriscenja/?$    legal.php?doc=terms   [L,QSA]
-    RewriteRule ^politika-kolacica/?$    legal.php?doc=cookies [L,QSA]
+    # Kontakt (2026-11-14) -> kontakt.php
+    RewriteRule ^kontakt/?$     kontakt.php [L,QSA]
+    RewriteRule ^en/contact/?$  kontakt.php?lang=en [L,QSA]
+
 </IfModule>
 
 # ==========================================================
@@ -120,6 +148,10 @@ ErrorDocument 404 /404.php
 # Zastita osetljivih fajlova
 # ==========================================================
 <FilesMatch "^\.(htaccess|env|gitignore)$">
+    Require all denied
+</FilesMatch>
+# Interna dokumentacija (CLAUDE.md i sl.) - nije za javnost
+<FilesMatch "(?i)\.md$">
     Require all denied
 </FilesMatch>
 

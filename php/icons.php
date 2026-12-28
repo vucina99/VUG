@@ -67,6 +67,8 @@ $GLOBALS['VUG_ICONS'] = [
     // Dodato za portfolio (stranice projekata): TikTok kanal, play bedž na reels
     // vizualima i globus u "browser" traci web projekata.
     'tiktok' => '<path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/>',
+    // Dugme za pauzu trake recenzija (2026-12-25).
+    'pause-fill' => '<path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5m5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5"/>',
     'play-fill' => '<path d="M5 3.3v9.4a.5.5 0 0 0 .76.43l7.5-4.7a.5.5 0 0 0 0-.86l-7.5-4.7A.5.5 0 0 0 5 3.3"/>',
     'globe' => '<circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.25"/><ellipse cx="8" cy="8" rx="2.9" ry="6.6" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M1.8 5.9h12.4M1.8 10.1h12.4" fill="none" stroke="currentColor" stroke-width="1.25"/>',
 ];

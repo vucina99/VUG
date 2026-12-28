@@ -1,0 +1,77 @@
+/* ==========================================================
+   CASE STUDY - ŠteteX (2026-12-21, kratak prikaz: hero + pregled, zahtev
+   korisnika „kratak opis ko su i šta su i to je to“). Dodaje se POSLE css/case.css,
+   pa ovde stoje samo boje brenda preko --vt-* tokena (napravljeno po uzoru na
+   css/case-advapp.css). Brend: teget #001A4D (gornja traka, pozadine), crvena #E31B23 (dugmad, „X“ u znaku). Font: Inter.
+   Kontrast (WCAG AA): akcent na tamnom #F28B8F, na svetlom #1F4FA8.
+   ========================================================== */
+
+/* ---------- Tokeni ---------- */
+.vt-case--stetex{
+    --vt-blue:#0A2A66;        /* brojke i naslovi kartica na svetlom */
+    --vt-blue-light:#1F4FA8;  /* akcent na svetloj podlozi */
+    --vt-blue-dark:#06204F;
+    --vt-navy:#001234;
+    --vt-grey:#64748B;
+    --vt-sky:#F28B8F;         /* akcent na tamnoj podlozi */
+    --vt-ink:#0B1530;
+    --vt-ink-soft:#475569;
+    --vt-surface:#F3F5FA;
+    --vt-line-light:#E2E7F0;
+    --vt-ff-head:'Inter',Arial,sans-serif;
+    --vt-ff:'Inter',Arial,sans-serif;
+}
+
+/* Inter za naslove i tekst (već je u css/case.css) */
+.vt-case--stetex .vt-h1{font-size:72px;line-height:1.02;letter-spacing:-.035em;}
+.vt-case--stetex .vt-h2{font-size:48px;line-height:1.08;letter-spacing:-.03em;}
+.vt-case--stetex .vt-h3{font-size:22px;letter-spacing:-.01em;}
+.vt-case--stetex .vt-item__title{font-size:20px;line-height:1.3;letter-spacing:-.01em;}
+.vt-case--stetex .vt-glass__title{font-size:26px;letter-spacing:-.02em;}
+.vt-case--stetex .vt-type__name{font-size:48px;letter-spacing:-.03em;}
+.vt-case--stetex .vt-type__abc{font-size:18px;font-weight:400;}
+.vt-case--stetex .vt-logo{height:96px;}
+
+/* ---------- Pozadine u bojama brenda ---------- */
+.vt-case--stetex .vt-bg-dark{
+    background:
+        radial-gradient(900px 620px at 84% 8%,rgba(227,27,35,.20),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(0,0,0,.35),transparent 60%),
+        linear-gradient(155deg,#0A2A66 0%,#06204F 52%,#001234 100%);
+}
+.vt-case--stetex .vt-bg-dark.vt-flip{
+    background:
+        radial-gradient(900px 620px at 84% 92%,rgba(227,27,35,.20),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(0,0,0,.35),transparent 60%),
+        linear-gradient(25deg,#0A2A66 0%,#06204F 52%,#001234 100%);
+}
+.vt-case--stetex .vt-bg-deep{background:linear-gradient(180deg,#001234 0%,#06204F 100%);}
+.vt-case--stetex .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(227,27,35,.10),transparent 60%),var(--vt-surface);}
+.vt-case--stetex .vt-bg-white{background:#fff;}
+.vt-case--stetex .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(227,27,35,.10),transparent 60%),
+        #F3F5FA;
+}
+.vt-case--stetex .vt-orbits circle{stroke:rgba(0,0,0,.12);}
+.vt-case--stetex .vt-orbits .vt-orbit-dot--a{fill:#1F4FA8;}
+.vt-case--stetex .vt-orbits .vt-orbit-dot--b{fill:#F28B8F;}
+.vt-case--stetex .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--stetex .vt-zoom__ic{background:rgba(0,0,0,.6);}
+.vt-case--stetex .vt-arrow{color:var(--vt-blue);}
+.vt-case--stetex .vt-arrow:not(:disabled):hover{background:var(--vt-blue);border-color:var(--vt-blue);color:#fff;}
+.vt-case--stetex .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(0,0,0,.4);}
+
+@media (max-width:1199.98px){
+    .vt-case--stetex .vt-h1{font-size:60px;}
+    .vt-case--stetex .vt-h2{font-size:42px;}
+}
+@media (max-width:767.98px){
+    .vt-case--stetex .vt-h1{font-size:44px;}
+    .vt-case--stetex .vt-h2{font-size:32px;}
+    .vt-case--stetex .vt-item__title{font-size:19px;}
+    .vt-case--stetex .vt-type__name{font-size:34px;}
+    .vt-case--stetex .vt-logo{height:44px;}
+    .vt-case--stetex .vt-bg-dark::after{width:260px;height:346px;top:-30px;right:-60px;}
+}

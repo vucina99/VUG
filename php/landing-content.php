@@ -2,8 +2,8 @@
 /**
  * VUG - prošireni sadržaj lokalnih landing stranica (landing.php).
  *
- * ZAŠTO ZASEBAN FAJL: ovo je strukturiran sadržaj (kao php/projects.php i
- * legal.php), a ne UI copy, pa ne ide u lang/*.php. landing.php ostaje
+ * ZAŠTO ZASEBAN FAJL: ovo je strukturiran sadržaj (kao php/projects.php),
+ * a ne UI copy, pa ne ide u lang/*.php. landing.php ostaje
  * kontroler + prikaz; sav dugi tekst po gradu/usluzi/jeziku živi ovde.
  *
  * STRUKTURA:
@@ -167,6 +167,16 @@ return [
 'price_note' => 'Ne radimo po principu otvorene satnice. Posle kratkog razgovora - telefonom ili uživo - dobijate pisanu ponudu sa fiksnom cenom, rokom i tačnim spiskom onoga što ulazi u posao. Ponuda stiže u roku od 24 sata, besplatna je i ne obavezuje Vas na dalju saradnju.',
 
 'rev' => true,   // sekcija „Šta kažu klijenti“ (partials/testimonials.php)
+// Izdvojeni projekti (partials/featured-projects.php) - pre kontakt forme. Tekst je
+// poseban za stranicu (ne ponavlja opise sa /projekti); izbor projekata zadao korisnik.
+'fp' => [
+    'slugs' => ['fitsport', 'padel-pancevo', 'vastrener'],
+    'notes' => [
+        'fitsport'      => 'Zajednički sajt za tri pančevačke teretane - raspored, One Pass članarina i admin panel u kome se pišu dvojezične novosti i čitaju poruke.',
+        'padel-pancevo' => 'Sajt kluba sa online rezervacijom terena - igrači plaćaju unapred uplaćenim kreditom, a klub kroz panel unosi i telefonske rezervacije.',
+        'vastrener'     => 'Platforma na kojoj klijenti pronalaze personalnog trenera po lokaciji, sportu i ceni, a treneri dobijaju profil i direktan kontakt.',
+    ],
+],
 
 'faq_h2'   => 'Česta pitanja o izradi sajta u Pančevu <em>-</em>',
 'faq_lead' => 'Pitanja koja nam klijenti iz Pančeva postavljaju na prvom sastanku. Ako Vaše nije na spisku, javite se - odgovaramo istog dana.',
@@ -174,9 +184,9 @@ return [
     ['star-fill',      'Zašto izabrati VUG za izradu web sajta u Pančevu?',
                        'VUG Digital Agency nudi profesionalnu izradu web sajtova u Pančevu, uz individualan pristup, direktnu komunikaciju i transparentne uslove saradnje. Svaki sajt je namenski kodiran, optimizovan za brzinu i Google pretragu, uz mogućnost nadogradnje novim funkcionalnostima u skladu sa rastom i potrebama Vašeg poslovanja. Ako uz sajt želite i aktivne profile, isti tim radi i <a href="{lp_social_pancevo}">vođenje društvenih mreža u Pančevu</a> - pa sajt i mreže govore istim jezikom.'],
     ['briefcase',      'Koliko košta izrada web sajta u Pančevu?',
-                       'Cena zavisi od obima: broja stranica, da li je dizajn po meri ili prilagođen, i da li sajt ima prodavnicu, rezervacije ili druge funkcionalnosti. Zato ne objavljujemo cenovnik „od“ - posle kratkog razgovora dobijate <strong>pisanu ponudu sa fiksnom cenom i rokom</strong>, bez skrivenih troškova. Procena stiže u roku od 24 sata i ne obavezuje Vas.'],
+                       'Okvirne cene paketa - od prezentacionog sajta do internet prodavnice - objavili smo na stranici <a href="{lp_cena}">cena izrade sajta</a>. Tačan iznos za Vaš sajt zavisi od broja stranica, dizajna i funkcionalnosti, pa posle kratkog razgovora dobijate <strong>pisanu ponudu sa fiksnom cenom i rokom</strong>, bez skrivenih troškova. Procena stiže u roku od 24 sata i ne obavezuje Vas.'],
     ['clock',          'Koliko traje izrada sajta?',
-                       'Prezentacioni sajt srednjeg obima najčešće je gotov za <strong>8 do 12 dana</strong>, a online prodavnice i web aplikacije mogu i duže, u zavisnosti od funkcionalnosti. Najveći deo roka zavisi od toga koliko brzo dobijemo tekstove, fotografije i Vaše odobrenje na dizajn - zato rok dogovaramo zajedno na početku i držimo ga se.'],
+                       'Prezentacioni sajt srednjeg obima najčešće je gotov za <strong>8 do 12 radnih dana</strong>, a online prodavnice i web aplikacije mogu i duže, u zavisnosti od funkcionalnosti. Najveći deo roka zavisi od toga koliko brzo dobijemo tekstove, fotografije i Vaše odobrenje na dizajn - zato rok dogovaramo zajedno na početku i držimo ga se.'],
     ['check2-circle',  'Šta mi je potrebno da bismo počeli?',
                        'Za prvi razgovor ne treba ništa - dovoljno je da nam ispričate čime se bavite i šta želite da postignete. Kasnije nam trebaju osnovne informacije o uslugama, kontakt podaci i, ako imate, logo i fotografije. Ako nemate ništa od toga, <strong>pišemo tekstove i pripremamo vizuale umesto Vas</strong>.'],
     ['search',         'Da li ću se pojaviti na Google pretrazi?',
@@ -185,11 +195,14 @@ return [
                        'Radimo, i to je čest posao. Kod redizajna pazimo da <strong>ne izgubite pozicije koje već imate</strong>: prenosimo sadržaj, zadržavamo adrese stranica ili postavljamo preusmerenja, i tek onda menjamo dizajn, brzinu i strukturu. Pre početka Vam kažemo šta na sadašnjem sajtu vredi zadržati, a šta ne.'],
     ['person',         'Ko je vlasnik sajta, domena i hostinga?',
                        'Vi. Domen i hosting se registruju <strong>na Vaše ime i Vašu firmu</strong>, a pristupne podatke dobijate po lansiranju. Sajt je Vaše vlasništvo i u svakom trenutku možete da ga prenesete kome želite, bez ikakvih ograničenja sa naše strane.'],
+    ['geo-alt',        'Da li radite i za firme iz okoline Pančeva?',
+                       'Radimo. Osim firmi iz samog grada, sajtove pravimo i za preduzetnike iz Starčeva, Omoljice, Kačareva, Jabuke i Dolova, kao i iz Kovina, Opova, Kovačice i Vršca. Sastanak možemo da održimo u Pančevu, kod Vas ili online - kako Vam više odgovara.'],
     ['phone',          'Da li sajt radi na mobilnom telefonu?',
                        'Radi, i to je prioritet, a ne dodatak. Veći deo posetilaca lokalnim sajtovima dolazi sa telefona, pa <strong>svaku stranicu prvo proveravamo na telefonu</strong>, pa onda na tabletu i računaru. Broj telefona je na dodir, mape se otvaraju u jednom kliku, a kontakt forma se popunjava lako i prilagođena je posetiocima sajta.'],
 ],
 
-'area_served' => ['Pančevo', 'Starčevo', 'Omoljica', 'Jabuka', 'Kačarevo', 'Dolovo', 'Opovo', 'Kovačica', 'Kovin', 'Alibunar', 'Vršac', 'Južnobanatski okrug', 'Beograd', 'Srbija'],
+// areaServed = ista mesta koja su navedena u vidljivom FAQ odgovoru (2026-11-14)
+'area_served' => ['Pančevo', 'Starčevo', 'Omoljica', 'Kačarevo', 'Jabuka', 'Dolovo', 'Kovin', 'Opovo', 'Kovačica', 'Vršac', 'Južnobanatski okrug', 'Srbija'],
 ],
 
 'en' => [
@@ -243,6 +256,14 @@ return [
 'price_note' => 'We don’t work on an open-ended hourly rate. After a short conversation - by phone or in person - you receive a written quote with a fixed price, a deadline and an exact list of what the job includes. The quote arrives within 24 hours, is free of charge and does not commit you to anything further.',
 
 'rev' => true,
+'fp' => [
+    'slugs' => ['fitsport', 'padel-pancevo', 'vastrener'],
+    'notes' => [
+        'fitsport'      => 'A shared website for three Pančevo gyms - the timetable, One Pass and an admin panel for writing bilingual news and reading messages.',
+        'padel-pancevo' => 'The club’s website with online court booking - players pay with prepaid credit, and the club adds phone bookings through the admin panel.',
+        'vastrener'     => 'A platform where clients find a personal trainer by location, sport and price, and trainers get their own profile and direct contact.',
+    ],
+],
 
 'faq_h2'   => 'Frequently asked questions about websites in Pančevo <em>-</em>',
 'faq_lead' => 'The questions clients from Pančevo ask us at the first meeting. If yours isn’t on the list, get in touch - we reply the same day.',
@@ -250,9 +271,9 @@ return [
     ['star-fill',      'Why choose VUG for website development in Pančevo?',
                        'VUG Digital Agency offers professional website development in Pančevo, with an individual approach, direct communication and transparent terms of cooperation. Every site is purpose-built in code, optimised for speed and Google Search, with the option to add new functionality as your business grows and its needs change. If you want active social profiles alongside the site, the same team also handles <a href="{lp_social_pancevo}">social media management in Pančevo</a> - so your website and channels speak with one voice.'],
     ['briefcase',      'How much does a website in Pančevo cost?',
-                       'The price depends on the scope: the number of pages, whether the design is custom or adapted, and whether the site has a store, booking or other functionality. That is why we don’t publish a “starting from” price list - after a short conversation you receive a <strong>written quote with a fixed price and deadline</strong>, with no hidden costs. The estimate arrives within 24 hours and commits you to nothing.'],
+                       'Starting prices for our packages - from a brochure site to an online shop - are published on the <a href="{lp_cena}">website pricing</a> page. The exact amount for your site depends on the number of pages, the design and the functionality, so after a short conversation you receive a <strong>written quote with a fixed price and deadline</strong>, with no hidden costs. The estimate arrives within 24 hours and commits you to nothing.'],
     ['clock',          'How long does it take to build a website?',
-                       'A mid-sized brochure site is usually finished in <strong>8 to 12 days</strong>, while online stores and web applications can take longer, depending on the functionality. Most of the timeline depends on how quickly we receive your texts, photos and your approval of the design - which is why we agree the deadline together at the start and stick to it.'],
+                       'A mid-sized brochure site is usually finished in <strong>8 to 12 working days</strong>, while online stores and web applications can take longer, depending on the functionality. Most of the timeline depends on how quickly we receive your texts, photos and your approval of the design - which is why we agree the deadline together at the start and stick to it.'],
     ['check2-circle',  'What do I need to get started?',
                        'For the first conversation, nothing - just tell us what you do and what you want to achieve. Later we need basic information about your services, your contact details and, if you have them, a logo and photos. If you have none of that, <strong>we write the copy and prepare the visuals for you</strong>.'],
     ['search',         'Will I appear in Google search?',
@@ -261,11 +282,14 @@ return [
                        'We do, and it is a common job. With a redesign we make sure you <strong>don’t lose the positions you already have</strong>: we migrate the content, keep the page addresses or set up redirects, and only then change the design, the speed and the structure. Before we start we tell you what on your current site is worth keeping and what isn’t.'],
     ['person',         'Who owns the site, the domain and the hosting?',
                        'You do. The domain and hosting are registered <strong>in your name and your company’s name</strong>, and you receive the access details at launch. The site is your property and you can move it to anyone you like at any time, with no restrictions on our side.'],
+    ['geo-alt',        'Do you also work with businesses around Pančevo?',
+                       'We do. Besides companies in the town itself, we build websites for businesses from Starčevo, Omoljica, Kačarevo, Jabuka and Dolovo, as well as Kovin, Opovo, Kovačica and Vršac. We can meet in Pančevo, at your premises or online - whichever suits you better.'],
     ['phone',          'Does the site work on mobile phones?',
                        'It does, and that is a priority rather than an add-on. Most visitors to local websites arrive from a phone, so <strong>we check every page on a phone first</strong>, then on tablet and desktop. The phone number is tap-to-call, maps open in one click, and the contact form is easy to fill in and adapted to your visitors.'],
 ],
 
-'area_served' => ['Pančevo', 'Starčevo', 'Omoljica', 'Jabuka', 'Kačarevo', 'Dolovo', 'Opovo', 'Kovačica', 'Kovin', 'Alibunar', 'Vršac', 'South Banat District', 'Belgrade', 'Serbia'],
+// areaServed = ista mesta koja su navedena u vidljivom FAQ odgovoru (2026-11-14)
+'area_served' => ['Pančevo', 'Starčevo', 'Omoljica', 'Kačarevo', 'Jabuka', 'Dolovo', 'Kovin', 'Opovo', 'Kovačica', 'Vršac', 'South Banat District', 'Serbia'],
 ],
 ],
 
@@ -322,6 +346,15 @@ return [
 'price_note' => 'Nakon uvodnog razgovora - uživo u Beogradu ili preko video poziva - dobijate pisanu ponudu sa fiksnom cenom, rokovima po fazama i tačnim spiskom onoga što ulazi u posao. Ponuda stiže u roku od 24 sata, besplatna je, napisana tako da možete da je uporedite sa bilo kojom drugom, i ne stvara nikakve obaveze prema nama.',
 
 'rev' => true,   // sekcija „Šta kažu klijenti“ (partials/testimonials.php) - zahtev korisnika 2026-10-28
+// Izdvojeni projekti (partials/featured-projects.php) - pre kontakt forme, izbor zadao korisnik.
+'fp' => [
+    'slugs' => ['gotovac', 'kalupizza', 'advapp'],
+    'notes' => [
+        'gotovac'   => 'Sajt na srpskom i engleskom, sa galerijom latinskih pravnih maksima, blogom koji tim kancelarije sam uređuje i formom za konsultacije.',
+        'kalupizza' => 'Jedna dostava kroz tri uloge - radnica za pultom je zadužuje, dostavljač je potvrđuje na telefonu, a vlasnik prati vreme dostave i zaradu.',
+        'advapp'    => 'Predmeti po vrsti postupka, kalendar ročišta i odštetni zahtevi na jednom mestu, prilagođeno svakoj kancelariji, na računaru i telefonu.',
+    ],
+],
 
 'faq_h2'   => 'Česta pitanja o izradi sajta u Beogradu <em>-</em>',
 'faq_lead' => 'Pitanja koja najčešće čujemo od beogradskih klijenata pre potpisivanja. Ako Vaše nije ovde, javite se - odgovaramo istog dana.',
@@ -329,9 +362,9 @@ return [
     ['check2-circle',     'Zašto izabrati VUG Digital Agency za izradu web sajta u Beogradu?',
                        'U VUG Digital Agency svaki web sajt razvijamo namenski, bez gotovih šablona, uz fokus na brzinu, funkcionalnost i SEO optimizaciju. Naša rešenja omogućavaju jednostavnu nadogradnju novim funkcionalnostima kako Vaš biznis raste. Uz direktnu komunikaciju, transparentne uslove i individualan pristup, dobijate web sajt prilagođen Vašim poslovnim ciljevima.'],
     ['briefcase',      'Koliko košta izrada web sajta u Beogradu?',
-                       'Cena zavisi od obima, složenosti funkcionalnosti i toga da li je dizajn po meri. Zato ne objavljujemo cenovnik „od“ - on na beogradskom tržištu ionako ne znači ništa dok se ne zna šta sajt treba da radi. Posle kratkog razgovora dobijate <strong>pisanu ponudu sa fiksnom cenom, rokovima po fazama i spiskom svega što ulazi u posao</strong>, u roku od 24 sata.'],
+                       'Polazne cene za prezentacioni sajt, sajt za firmu i internet prodavnicu navedene su na stranici <a href="{lp_cena}">cena izrade sajta</a>, zajedno sa spiskom onoga što ulazi u svaki paket. Projekti u Beogradu su često obimniji - više jezika, integracije sa ERP-om ili CRM-om, veći katalozi - pa konačan iznos određujemo posle razgovora: dobijate <strong>pisanu ponudu sa fiksnom cenom, rokovima po fazama i spiskom svega što ulazi u posao</strong>, u roku od 24 sata.'],
     ['clock',          'Koliko traje izrada sajta?',
-                       'Za prezentacioni sajt srednjeg obima rok je obično <strong>8 do 12 dana</strong>, dok korporativni sajtovi, online prodavnice i web aplikacije mogu i duže, zavisno od obima i integracija. Rok delimo na faze sa tačnim datumima, pa u svakom trenutku znate dokle se stiglo i šta se čeka od Vas.'],
+                       'Za prezentacioni sajt srednjeg obima rok je obično <strong>8 do 12 radnih dana</strong>, dok korporativni sajtovi, online prodavnice i web aplikacije mogu i duže, zavisno od obima i integracija. Rok delimo na faze sa tačnim datumima, pa u svakom trenutku znate dokle se stiglo i šta se čeka od Vas.'],
     ['star-fill',      'Po čemu se Vaš sajt razlikuje od jeftinih šablonskih rešenja?',
                        'Šablon je isti kod Vas i kod još nekoliko hiljada firmi koje su ga kupile, nosi kod koji Vam ne treba i zato se sporo učitava. Mi pišemo <strong>dizajn i kod po meri Vašeg posla</strong>: sajt je lakši, brži, prilagođen tome kako Vaši kupci zaista donose odluku i, što je najvažnije na beogradskom tržištu, ne liči ni na jedan drugi.'],
     ['code-slash',     'Da li radite i web aplikacije, ne samo prezentacione sajtove?',
@@ -342,11 +375,14 @@ return [
                        'Svaki sajt isporučujemo tehnički spreman za pretragu: brzo učitavanje i dobri Core Web Vitals pokazatelji, ispravna struktura naslova, opisi stranica, mapa sajta, strukturirani podaci i povezan Search Console. <strong>Ozbiljne pozicije na konkurentnim pojmovima traže vreme i stalan rad</strong> - to je posebna, mesečna usluga o kojoj razgovaramo otvoreno, sa realnim rokovima i bez obećanja prvog mesta za nedelju dana.'],
     ['person',         'Ko je vlasnik domena, hostinga i koda?',
                        'Vi. Domen i hosting idu <strong>na Vaše ime i Vašu firmu</strong>, pristupne podatke dobijate po lansiranju, a sajt je Vaše vlasništvo. U svakom trenutku možete da ga prenesete drugom izvođaču - ne koristimo zatvorena rešenja koja Vas vezuju za nas.'],
+    ['geo-alt',        'Da li radite sa firmama iz svih delova Beograda?',
+                       'Radimo. Sajtove pravimo za firme iz centralnih opština kao što su Vračar, Stari grad i Savski venac, sa Novog Beograda i iz Zemuna, sa Voždovca i Zvezdare, ali i iz Surčina, Obrenovca i Grocke. Sastanke uživo održavamo u Vašoj kancelariji, a ostatak saradnje vodimo online - bez gubljenja vremena u saobraćaju.'],
     ['phone',          'Da li sajt radi na mobilnom telefonu?',
                        'Radi, i tako ga gradimo od prve skice. Većina poseta danas stiže sa telefona, pa <strong>svaki ekran prvo složimo za mobilni</strong>, a tek onda za tablet i računar. Broj telefona se poziva jednim dodirom, mapa se otvara u jednom kliku, a kontakt forma je kratka i jednostavna za popunjavanje.'],
 ],
 
-'area_served' => ['Beograd', 'Novi Beograd', 'Zemun', 'Vračar', 'Stari grad', 'Savski venac', 'Zvezdara', 'Voždovac', 'Palilula', 'Čukarica', 'Rakovica', 'Surčin', 'Obrenovac', 'Grocka', 'Srbija'],
+// areaServed = ista mesta koja su navedena u vidljivom FAQ odgovoru (2026-11-14)
+'area_served' => ['Beograd', 'Vračar', 'Stari grad', 'Savski venac', 'Novi Beograd', 'Zemun', 'Voždovac', 'Zvezdara', 'Surčin', 'Obrenovac', 'Grocka', 'Srbija'],
 ],
 
 'en' => [
@@ -400,6 +436,14 @@ return [
 'price_note' => 'After an introductory conversation - in person in Belgrade or over a video call - you receive a written quote with a fixed price, deadlines per phase and an exact list of what the job includes. The quote arrives within 24 hours, is free of charge, written so you can compare it with any other, and creates no obligation towards us.',
 
 'rev' => true,
+'fp' => [
+    'slugs' => ['gotovac', 'kalupizza', 'advapp'],
+    'notes' => [
+        'gotovac'   => 'A website in Serbian and English, with a gallery of Latin legal maxims, a blog the firm’s team edits itself and a consultation form.',
+        'kalupizza' => 'One delivery, three roles - counter staff assign it, the courier confirms it on their phone and the owner follows delivery times and earnings.',
+        'advapp'    => 'Cases by type of proceeding, hearings and compensation claims in one place, customised for each firm, on computers and phones.',
+    ],
+],
 
 'faq_h2'   => 'Frequently asked questions about websites in Belgrade <em>-</em>',
 'faq_lead' => 'The questions we hear most often from Belgrade clients before signing. If yours isn’t here, get in touch - we reply the same day.',
@@ -407,9 +451,9 @@ return [
     ['star-fill',      'Why choose VUG Digital Agency for website development in Belgrade?',
                        'At VUG Digital Agency we build every website for its purpose, with no ready-made templates, focusing on speed, functionality and SEO optimisation. Our solutions make it easy to add new functionality as your business grows. With direct communication, transparent terms and an individual approach, you get a website tailored to your business goals.'],
     ['briefcase',      'How much does a website in Belgrade cost?',
-                       'The price depends on the scope, the complexity of the functionality and whether the design is custom. That is why we don’t publish a “starting from” price list - in the Belgrade market it means nothing until it is clear what the site has to do. After a short conversation you receive a <strong>written quote with a fixed price, deadlines per phase and a list of everything the job includes</strong>, within 24 hours.'],
+                       'Starting prices for a brochure site, a business website and an online shop are listed on the <a href="{lp_cena}">website pricing</a> page, together with what each package includes. Projects in Belgrade are often larger - several languages, ERP or CRM integrations, bigger catalogues - so we set the final amount after a conversation: you receive a <strong>written quote with a fixed price, deadlines per phase and a list of everything the job includes</strong>, within 24 hours.'],
     ['clock',          'How long does it take to build a website?',
-                       'For a mid-sized brochure site the usual timeline is <strong>8 to 12 days</strong>, while corporate sites, online stores and web applications can take longer, depending on the scope and the integrations. We split the timeline into phases with exact dates, so at any moment you know where things stand and what is waiting on you.'],
+                       'For a mid-sized brochure site the usual timeline is <strong>8 to 12 working days</strong>, while corporate sites, online stores and web applications can take longer, depending on the scope and the integrations. We split the timeline into phases with exact dates, so at any moment you know where things stand and what is waiting on you.'],
     ['star-fill',      'How is your website different from cheap template solutions?',
                        'A template is identical for you and for the several thousand other companies that bought it, it carries code you don’t need and that is why it loads slowly. We write <strong>the design and the code to fit your business</strong>: the site is lighter, faster, built around how your customers actually decide and - most important in the Belgrade market - it looks like nothing else out there.'],
     ['code-slash',     'Do you build web applications too, not just brochure sites?',
@@ -420,11 +464,14 @@ return [
                        'Every site we deliver is technically ready for search: fast loading and good Core Web Vitals, a correct heading structure, page descriptions, a sitemap, structured data and a connected Search Console. <strong>Serious rankings on competitive terms take time and steady work</strong> - it is a separate monthly service we discuss openly, with realistic timeframes and no promises of first place within a week.'],
     ['person',         'Who owns the domain, the hosting and the code?',
                        'You do. The domain and hosting go <strong>in your name and your company’s name</strong>, you receive the access details at launch, and the site is your property. You can hand it over to another contractor at any time - we don’t use closed solutions that tie you to us.'],
+    ['geo-alt',        'Do you work with companies from every part of Belgrade?',
+                       'We do. We build websites for companies in central municipalities such as Vračar, Stari grad and Savski venac, in New Belgrade and Zemun, in Voždovac and Zvezdara, and also in Surčin, Obrenovac and Grocka. We hold in-person meetings at your office and run the rest of the collaboration online - with no time lost in traffic.'],
     ['phone',          'Does the site work on mobile phones?',
                        'It does, and we build it that way from the first sketch. Most visits now come from a phone, so <strong>we lay out every screen for mobile first</strong>, and only then for tablet and desktop. The phone number dials with a single tap, the map opens in one click, and the contact form is short and simple to fill in.'],
 ],
 
-'area_served' => ['Belgrade', 'New Belgrade', 'Zemun', 'Vračar', 'Stari grad', 'Savski venac', 'Zvezdara', 'Voždovac', 'Palilula', 'Čukarica', 'Rakovica', 'Surčin', 'Obrenovac', 'Grocka', 'Serbia'],
+// areaServed = ista mesta koja su navedena u vidljivom FAQ odgovoru (2026-11-14)
+'area_served' => ['Belgrade', 'Vračar', 'Stari grad', 'Savski venac', 'New Belgrade', 'Zemun', 'Voždovac', 'Zvezdara', 'Surčin', 'Obrenovac', 'Grocka', 'Serbia'],
 ],
 ],
 
@@ -488,7 +535,7 @@ return [
 ],
 'price_note' => 'Ne radimo „paket“ u koji se ne vidi šta ulazi. Posle kratkog razgovora dobijate pisanu ponudu sa tačnim brojem objava, priča i reels-a, jasnom mesečnom cenom i spiskom onoga što se plaća odvojeno. Ponudu šaljemo u roku od 24 sata, bez naknade i bez obaveze da nastavite dalje.',
 
-'rev' => true,   // sekcija „Šta kažu klijenti“ (partials/testimonials.php)
+// Recenzije uklonjene 2026-12-25: traka govori o izradi sajtova, pa na stranicama za društvene mreže i marketing nije na temi, a ponavljala se na 12 stranica.
 
 'faq_h2'   => 'Česta pitanja o vođenju društvenih mreža u Pančevu <em>-</em>',
 'faq_lead' => 'Pitanja koja nam klijenti iz Pančeva najčešće postavljaju pre početka saradnje.',
@@ -510,7 +557,9 @@ return [
     ['graph-up',  'Kako znam da li se isplati?',
                   'Svakog meseca dobijate izveštaj sa brojevima koji nešto znače: <strong>doseg, novi pratioci, poruke, klikovi ka sajtu i pozivi</strong>, uz kratak zaključak o tome šta je dalo rezultate i šta unapređujemo naredni mesec. Ako još nemate sajt na koji bi ti klikovi vodili, pogledajte kako radimo <a href="{lp_web_pancevo}">izradu web sajta u Pančevu</a>.'],
 ],
-'area_served' => ['Pančevo', 'Starčevo', 'Omoljica', 'Jabuka', 'Kačarevo', 'Dolovo', 'Opovo', 'Kovačica', 'Kovin', 'Alibunar', 'Vršac', 'Južnobanatski okrug', 'Beograd', 'Srbija'],
+// areaServed = samo mesta koja se vide na stranici (Google: markup mora da odgovara
+// vidljivom sadržaju; spisak sela/opština bez teksta je uklonjen 2026-11-14).
+'area_served' => ['Pančevo', 'Srbija'],
 ],
 
 'en' => [
@@ -563,7 +612,6 @@ return [
 ],
 'price_note' => 'We don’t sell a “package” you cannot see into. After a short conversation you receive a written quote with the exact number of posts, stories and reels, a clear monthly price and a list of what is paid separately. We send the quote within 24 hours, free of charge and with no obligation to go further.',
 
-'rev' => true,
 
 'faq_h2'   => 'Frequently asked questions about social media management in Pančevo <em>-</em>',
 'faq_lead' => 'The questions clients from Pančevo ask us most often before we start.',
@@ -585,7 +633,9 @@ return [
     ['graph-up',  'How do I know it’s worth it?',
                   'Every month you receive a report with numbers that mean something: <strong>reach, new followers, messages, clicks to your website and calls</strong>, plus a short conclusion on what delivered results and what we will improve next month. If you don’t yet have a website for those clicks to land on, see how we approach <a href="{lp_web_pancevo}">website development in Pančevo</a>.'],
 ],
-'area_served' => ['Pančevo', 'Starčevo', 'Omoljica', 'Jabuka', 'Kačarevo', 'Dolovo', 'Opovo', 'Kovačica', 'Kovin', 'Alibunar', 'Vršac', 'South Banat District', 'Belgrade', 'Serbia'],
+// areaServed = samo mesta koja se vide na stranici (Google: markup mora da odgovara
+// vidljivom sadržaju; spisak sela/opština bez teksta je uklonjen 2026-11-14).
+'area_served' => ['Pančevo', 'Serbia'],
 ],
 ],
 
@@ -661,7 +711,9 @@ return [
     ['graph-up',  'Kakve izveštaje dobijam?',
                   'Mesečni izveštaj sa dosegom, rastom pratilaca, interakcijama, porukama i klikovima ka sajtu, uz poređenje sa prethodnim mesecom. Uz brojeve ide i <strong>kratak zaključak: šta je radilo, šta nije i šta menjamo</strong> - bez tabela iz kojih se ne vidi odluka.'],
 ],
-'area_served' => ['Beograd', 'Novi Beograd', 'Zemun', 'Vračar', 'Stari grad', 'Savski venac', 'Zvezdara', 'Voždovac', 'Palilula', 'Čukarica', 'Rakovica', 'Surčin', 'Srbija'],
+// areaServed = samo mesta koja se vide na stranici (Google: markup mora da odgovara
+// vidljivom sadržaju; spisak sela/opština bez teksta je uklonjen 2026-11-14).
+'area_served' => ['Beograd', 'Srbija'],
 ],
 
 'en' => [
@@ -734,7 +786,9 @@ return [
     ['graph-up',  'What kind of reports do I get?',
                   'A monthly report with reach, follower growth, engagement, messages and clicks to your website, compared with the previous month. Alongside the numbers there is <strong>a short conclusion: what worked, what didn’t and what we are changing</strong> - no tables you cannot draw a decision from.'],
 ],
-'area_served' => ['Belgrade', 'New Belgrade', 'Zemun', 'Vračar', 'Stari grad', 'Savski venac', 'Zvezdara', 'Voždovac', 'Palilula', 'Čukarica', 'Rakovica', 'Surčin', 'Serbia'],
+// areaServed = samo mesta koja se vide na stranici (Google: markup mora da odgovara
+// vidljivom sadržaju; spisak sela/opština bez teksta je uklonjen 2026-11-14).
+'area_served' => ['Belgrade', 'Serbia'],
 ],
 ],
 
@@ -799,7 +853,7 @@ return [
 ],
 'price_note' => 'Našu naknadu i budžet za oglase uvek prikazujemo odvojeno, kako biste imali potpun uvid u strukturu ulaganja. Nakon kratkog razgovora dostavljamo pisanu ponudu sa predlogom budžeta i ciljevima za prvi mesec - u roku od 24 sata, bez naknade i bez obaveze.',
 
-'rev' => true,   // sekcija „Šta kažu klijenti“ (partials/testimonials.php)
+// Recenzije uklonjene 2026-12-25: traka govori o izradi sajtova, pa na stranicama za društvene mreže i marketing nije na temi, a ponavljala se na 12 stranica.
 
 'faq_h2'   => 'Česta pitanja o marketingu u Pančevu <em>-</em>',
 'faq_lead' => 'Odgovori na pitanja koja vlasnici firmi iz Pančeva najčešće postavljaju pre pokretanja oglašavanja.',
@@ -821,7 +875,9 @@ return [
     ['graph-up',   'Kako mogu da pratim isplativost marketinga?',
                    'Svakog meseca dobijate izveštaj sa ključnim pokazateljima: <strong>potrošenim budžetom, brojem poziva i upita i cenom jednog kontakta</strong>. Na osnovu tih podataka zajedno donosimo odluke o daljim koracima i raspodeli budžeta.'],
 ],
-'area_served' => ['Pančevo', 'Starčevo', 'Omoljica', 'Jabuka', 'Kačarevo', 'Dolovo', 'Opovo', 'Kovačica', 'Kovin', 'Alibunar', 'Vršac', 'Južnobanatski okrug', 'Beograd', 'Srbija'],
+// areaServed = samo mesta koja se vide na stranici (Google: markup mora da odgovara
+// vidljivom sadržaju; spisak sela/opština bez teksta je uklonjen 2026-11-14).
+'area_served' => ['Pančevo', 'Srbija'],
 ],
 
 'en' => [
@@ -874,7 +930,6 @@ return [
 ],
 'price_note' => 'We always show our fee and the ad budget separately, so you have full insight into how your investment is structured. After a short conversation we send a written quote with a proposed budget and goals for the first month - within 24 hours, free of charge and with no obligation.',
 
-'rev' => true,
 
 'faq_h2'   => 'Frequently asked questions about marketing in Pančevo <em>-</em>',
 'faq_lead' => 'Answers to the questions business owners in Pančevo most often ask before they start advertising.',
@@ -896,7 +951,9 @@ return [
     ['graph-up',   'How can I track whether marketing pays off?',
                    'Every month you receive a report with the key indicators: <strong>budget spent, number of calls and enquiries and the cost of one contact</strong>. Based on that data, we make decisions together about next steps and budget allocation.'],
 ],
-'area_served' => ['Pančevo', 'Starčevo', 'Omoljica', 'Jabuka', 'Kačarevo', 'Dolovo', 'Opovo', 'Kovačica', 'Kovin', 'Alibunar', 'Vršac', 'South Banat District', 'Belgrade', 'Serbia'],
+// areaServed = samo mesta koja se vide na stranici (Google: markup mora da odgovara
+// vidljivom sadržaju; spisak sela/opština bez teksta je uklonjen 2026-11-14).
+'area_served' => ['Pančevo', 'Serbia'],
 ],
 ],
 
@@ -952,7 +1009,7 @@ return [
 ],
 'price_note' => 'Ponuda jasno razdvaja naknadu agencije od medijskog budžeta i precizno navodi aktivnosti koje se sprovode svakog meseca. Dostavljamo je u roku od 24 sata nakon razgovora, uz predlog budžeta usklađen sa ciljevima i mogućnostima Vašeg poslovanja.',
 
-'rev' => true,   // sekcija „Šta kažu klijenti“ (partials/testimonials.php) - zahtev korisnika 2026-10-22
+// Recenzije uklonjene 2026-12-25: traka govori o izradi sajtova, pa na stranicama za društvene mreže i marketing nije na temi, a ponavljala se na 12 stranica.
 
 'faq_h2'   => 'Česta pitanja o digitalnom marketingu u Beogradu <em>-</em>',
 'faq_lead' => 'Odgovori na pitanja koja nam firme iz Beograda najčešće postavljaju pre pokretanja prve kampanje.',
@@ -974,7 +1031,9 @@ return [
     ['graph-up',     'Šta sadrži mesečni izveštaj?',
                      'Izveštaj je pregledan i fokusiran na poslovne rezultate: troškove po kanalu, broj poziva, upita i kupovina, cenu po kontaktu i poređenje sa prethodnim periodom. Uz rezultate dobijate i <strong>plan optimizacije za naredni mesec</strong>.'],
 ],
-'area_served' => ['Beograd', 'Novi Beograd', 'Zemun', 'Vračar', 'Stari grad', 'Savski venac', 'Zvezdara', 'Voždovac', 'Palilula', 'Čukarica', 'Rakovica', 'Surčin', 'Srbija'],
+// areaServed = samo mesta koja se vide na stranici (Google: markup mora da odgovara
+// vidljivom sadržaju; spisak sela/opština bez teksta je uklonjen 2026-11-14).
+'area_served' => ['Beograd', 'Srbija'],
 ],
 
 'en' => [
@@ -1027,7 +1086,6 @@ return [
 ],
 'price_note' => 'The quote clearly separates the agency fee from the media budget and specifies the activities carried out each month. We send it within 24 hours of our conversation, with a budget proposal aligned with the goals and capacity of your business.',
 
-'rev' => true,
 
 'faq_h2'   => 'Frequently asked questions about digital marketing in Belgrade <em>-</em>',
 'faq_lead' => 'Answers to the questions Belgrade companies most often ask us before launching their first campaign.',
@@ -1049,7 +1107,9 @@ return [
     ['graph-up',     'What does the monthly report contain?',
                      'The report is clear and focused on business results: costs by channel, number of calls, enquiries and purchases, cost per contact and a comparison with the previous period. Alongside the results you receive <strong>an optimisation plan for the following month</strong>.'],
 ],
-'area_served' => ['Belgrade', 'New Belgrade', 'Zemun', 'Vračar', 'Stari grad', 'Savski venac', 'Zvezdara', 'Voždovac', 'Palilula', 'Čukarica', 'Rakovica', 'Surčin', 'Serbia'],
+// areaServed = samo mesta koja se vide na stranici (Google: markup mora da odgovara
+// vidljivom sadržaju; spisak sela/opština bez teksta je uklonjen 2026-11-14).
+'area_served' => ['Belgrade', 'Serbia'],
 ],
 ],
 

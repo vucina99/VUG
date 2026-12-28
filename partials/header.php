@@ -12,12 +12,12 @@
  *
  * Opciono:
  *   $nav_prefix        — prefiks za sidra ('' na početnoj, $home na podstranicama)  [default '']
- *   $contact_href      — link stavke "Kontakt"                    [default $nav_prefix.'#contact']
+ *   $contact_href      — cilj CTA dugmeta „Pošaljite upit“ (forma) [default $nav_prefix.'#contact']
  *   $cta_href          — link CTA dugmeta u navigaciji            [default $contact_href]
+ *   (Stavka „Kontakt“ u meniju i futeru od 2026-11-14 UVEK vodi na /kontakt.)
  *   $show_lang_toggle  — prikaži prekidač jezika                  [default true]
  *   $href_other        — URL druge jezičke verzije (za prekidač)
- * (Stavka "Projekti" je privremeno uklonjena iz navigacije — portfolio je
- *  isključen dok ne uđu pravi projekti; vidi blok u .htaccess.)
+ *   $nav_active        — 'projects' na portfoliju (stavka dobija aria-current)
  */
 $nav_prefix       = $nav_prefix       ?? '';
 $contact_href     = $contact_href     ?? ($nav_prefix . '#contact');
@@ -25,21 +25,35 @@ $cta_href         = $cta_href         ?? $contact_href;
 $show_lang_toggle = $show_lang_toggle ?? true;
 $is_sr            = (($t['lang_code'] ?? 'sr') === 'sr');
 
-// Lokalne landing stranice - JEDAN spisak za padajuću listu „Usluge“ (desktop),
-// mobilni meni i kolonu usluga u futeru (footer.php koristi isti $nav_lp).
-// EN posetilac ostaje na EN verziji (isti srpski slug pod /en).
-// $nav_current_lp (slug) postavlja landing.php - ta stavka dobija aria-current.
-$nav_lp_base    = $base . ($is_sr ? '' : '/en');
+require_once __DIR__ . '/../php/routes.php';
+$nav_lang = $is_sr ? 'sr' : 'en';
+
+// Lokalne landing i uslužne stranice - JEDAN spisak za padajuću listu „Usluge“
+// (desktop), mobilni meni i kolonu usluga u futeru (footer.php koristi isti $nav_lp).
+// Ključ = ruta iz php/routes.php, pa EN posetilac dobija engleski URL.
+// $nav_current_lp (ključ rute) postavljaju landing.php i usluga.php - ta stavka dobija aria-current.
 $nav_current_lp = $nav_current_lp ?? '';
 $nav_lp = [
-    'izrada-web-sajta-beograd'          => $t['lp_web_beograd'],
-    'izrada-web-sajta-pancevo'          => $t['lp_web_pancevo'],
-    'vodjenje-drustvenih-mreza-beograd' => $t['lp_social_beograd'],
-    'vodjenje-drustvenih-mreza-pancevo' => $t['lp_social_pancevo'],
-    'marketing-agencija-beograd'        => $t['lp_marketing_beograd'],
-    'marketing-agencija-pancevo'        => $t['lp_marketing_pancevo'],
+    // Uslužne stranice bez grada (usluga.php, 2026-11-14) - prve, jer pokrivaju celu Srbiju.
+    'firma'             => $t['lp_firma'],
+    'shop'              => $t['lp_shop'],
+    'cena'              => $t['lp_cena'],
+    'web-beograd'       => $t['lp_web_beograd'],
+    'web-pancevo'       => $t['lp_web_pancevo'],
+    'social-beograd'    => $t['lp_social_beograd'],
+    'social-pancevo'    => $t['lp_social_pancevo'],
+    'marketing-beograd' => $t['lp_marketing_beograd'],
+    'marketing-pancevo' => $t['lp_marketing_pancevo'],
 ];
-$nav_lp_attr = fn($slug) => $slug === $nav_current_lp ? ' aria-current="page"' : '';
+$nav_lp_attr = fn($key) => $key === $nav_current_lp ? ' aria-current="page"' : '';
+
+// Portfolio (/projekti, /en/projects) - footer.php koristi iste promenljive.
+$projects_href = vug_url('projects', $nav_lang, $base);
+$projects_attr = (($nav_active ?? '') === 'projects') ? ' aria-current="page"' : '';
+
+// Stranica Kontakt (/kontakt, /en/contact) - footer.php koristi iste promenljive.
+$contact_page_href = vug_url('kontakt', $nav_lang, $base);
+$contact_page_attr = (($nav_active ?? '') === 'contact') ? ' aria-current="page"' : '';
 ?>
 <?= vug_icon_sprite() ?>
 
@@ -71,16 +85,17 @@ $nav_lp_attr = fn($slug) => $slug === $nav_current_lp ? ' aria-current="page"' :
                 <a href="<?= $nav_prefix ?>#services" class="nav-link nav-dd-trigger"><?= $t['nav_services'] ?><?= vug_icon('chevron-right') ?></a>
                 <div class="nav-dd-menu">
                     <a href="<?= $nav_prefix ?>#services" class="nav-dd-item"><?= $t['nav_services_all'] ?></a>
-                    <?php foreach ($nav_lp as $lp_slug => $lp_label): ?>
-                    <a href="<?= $nav_lp_base ?>/<?= $lp_slug ?>" class="nav-dd-item"<?= $nav_lp_attr($lp_slug) ?>><?= htmlspecialchars($lp_label) ?></a>
+                    <?php foreach ($nav_lp as $lp_key => $lp_label): ?>
+                    <a href="<?= vug_url($lp_key, $nav_lang, $base) ?>" class="nav-dd-item"<?= $nav_lp_attr($lp_key) ?>><?= htmlspecialchars($lp_label) ?></a>
                     <?php endforeach; ?>
                 </div>
             </div>
+            <a href="<?= $projects_href ?>" class="nav-link"<?= $projects_attr ?>><?= $t['nav_projects'] ?></a>
             <a href="<?= $nav_prefix ?>#about" class="nav-link"><?= $t['nav_about'] ?></a>
             <a href="<?= $nav_prefix ?>#process" class="nav-link"><?= $t['nav_process'] ?></a>
             <a href="<?= $nav_prefix ?>#faq" class="nav-link"><?= $t['nav_faq'] ?></a>
             <a href="<?= $nav_prefix ?>#references" class="nav-link"><?= $t['nav_references'] ?></a>
-            <a href="<?= $contact_href ?>" class="nav-link"><?= $t['nav_contact'] ?></a>
+            <a href="<?= $contact_page_href ?>" class="nav-link"<?= $contact_page_attr ?>><?= $t['nav_contact'] ?></a>
         </div>
 
         <div class="nav-actions">
@@ -104,16 +119,17 @@ $nav_lp_attr = fn($slug) => $slug === $nav_current_lp ? ' aria-current="page"' :
         <summary><?= $t['nav_services'] ?><?= vug_icon('chevron-right') ?></summary>
         <div class="nav-mobile-sub">
             <a href="<?= $nav_prefix ?>#services"><?= $t['nav_services_all'] ?></a>
-            <?php foreach ($nav_lp as $lp_slug => $lp_label): ?>
-            <a href="<?= $nav_lp_base ?>/<?= $lp_slug ?>"<?= $nav_lp_attr($lp_slug) ?>><?= htmlspecialchars($lp_label) ?></a>
+            <?php foreach ($nav_lp as $lp_key => $lp_label): ?>
+            <a href="<?= vug_url($lp_key, $nav_lang, $base) ?>"<?= $nav_lp_attr($lp_key) ?>><?= htmlspecialchars($lp_label) ?></a>
             <?php endforeach; ?>
         </div>
     </details>
+    <a href="<?= $projects_href ?>"<?= $projects_attr ?>><?= $t['nav_projects'] ?></a>
     <a href="<?= $nav_prefix ?>#about"><?= $t['nav_about'] ?></a>
     <a href="<?= $nav_prefix ?>#process"><?= $t['nav_process'] ?></a>
     <a href="<?= $nav_prefix ?>#faq"><?= $t['nav_faq'] ?></a>
     <a href="<?= $nav_prefix ?>#references"><?= $t['nav_references'] ?></a>
-    <a href="<?= $contact_href ?>"><?= $t['nav_contact'] ?></a>
+    <a href="<?= $contact_page_href ?>"<?= $contact_page_attr ?>><?= $t['nav_contact'] ?></a>
 </div>
 
 <main id="main">

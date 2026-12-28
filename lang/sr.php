@@ -23,6 +23,9 @@ return [
     // Padajuća lista „Usluge“ u meniju + kolona usluga u futeru (jedan izvor naziva).
     // Opisni naziv = ciljni upit landing stranice (interni link sa svake stranice).
     'nav_services_all' => 'Naše usluge',
+    'lp_firma' => 'Izrada sajta za firmu',
+    'lp_shop' => 'Izrada internet prodavnice',
+    'lp_cena' => 'Cena izrade sajta',
     'lp_web_beograd' => 'Izrada web sajta Beograd',
     'lp_web_pancevo' => 'Izrada web sajta Pančevo',
     'lp_social_beograd' => 'Vođenje društvenih mreža Beograd',
@@ -38,12 +41,10 @@ return [
     'hero_subtitle' => 'VUG radi projekte koji ne samo da izgledaju atraktivno - već privlače pažnju, grade poverenje i donose klijente. Spajamo kreativnost i strategiju kako bismo Vaš brend izdvojili od konkurencije i ostvarili konkretne rezultate.',
     'hero_cta_primary' => 'Pokrenite projekat',
     'hero_cta_secondary' => 'Pogledajte usluge',
-    'hero_stat_1_num' => '54+',
-    'hero_stat_1_label' => 'Zadovoljnih klijenata',
-    'hero_stat_2_num' => '11+',
-    'hero_stat_2_label' => 'Godina iskustva',
-    'hero_stat_3_num' => '24/7',
-    'hero_stat_3_label' => 'Podrška i održavanje',
+    'hero_stat_1_label' => 'Godina iskustva',
+    'hero_stat_2_num' => '24/7',
+    'hero_stat_2_label' => 'Podrška i održavanje',
+    'hero_stat_3_label' => 'Rok za ponudu',
 
     // Services
     'services_eyebrow' => 'Naše usluge',
@@ -56,12 +57,6 @@ return [
     'service_1_tag_2' => 'Web prodavnice',
     'service_1_tag_3' => 'Web prezentacije',
     'service_1_tag_4' => 'Custom kod',
-
-    'service_3_title' => 'Mobilne aplikacije',
-    'service_3_desc' => 'Native i cross‑platform aplikacije za iOS i Android - intuitivne, brze i dizajnirane da Vaše korisnike zadrže na ekranu.',
-    'service_3_tag_1' => 'iOS',
-    'service_3_tag_2' => 'Android',
-    'service_3_tag_3' => 'Cross‑platform',
 
     'service_4_title' => 'Brending i grafički dizajn',
     'service_4_desc' => 'Izrada logoa, vizuelnog identiteta i kompletne štampe - vizit karte, flajeri, lifleti i trifold brošure koje Vaš brend čine prepoznatljivim.',
@@ -110,42 +105,35 @@ return [
     'process_4_title' => 'Lansiranje & rast',
     'process_4_desc' => 'Sajt se lansira, kampanje kreću, a mi merimo i optimizujemo dalje.',
 
-    // Marquee
-    'marquee_words' => ['Web Design', 'Web Development', 'Branding', 'SEO', 'Social Media', 'Marketing', 'UI/UX', 'E‑commerce', 'Strategija', 'Digital'],
-
-    // Tech stack
-    'tech_eyebrow' => 'Tehnologije',
-    'tech_title' => 'Alati kojima gradimo',
-    'tech_subtitle' => 'Koristimo proverene tehnologije i dizajn alate - pravimo brzo, sigurno i skalabilno.',
-
     // References
     'references_eyebrow' => 'Reference',
     'references_title' => 'Brendovi koji nam veruju',
     'references_subtitle' => 'Neki od brendova koji su nam ukazali poverenje i postali deo naše poslovne priče.',
 
     // ── Portfolio (sekcija na početnoj + /projekti + /projekti/<slug>) ──
-    // Tekstovi samih projekata su u php/projects.php (bilingvalno, kao legal.php).
+    // Tekstovi samih projekata su u php/projects.php (bilingvalno).
     'nav_projects' => 'Projekti',
 
     'projects_eyebrow' => 'Naši projekti',
-    'projects_title' => 'Realizovani projekti',
-    'projects_subtitle' => 'U nastavku izdvajamo neke od projekata koje smo realizovali u oblastima izrade sajtova i web aplikacija, mobilnih aplikacija, brendinga i vođenja društvenih mreža.',
+    'projects_title' => 'Realizovani <em>projekti</em>',
+    'projects_subtitle' => 'Izbor projekata koje smo realizovali za klijente iz različitih oblasti - pravnih usluga, fitnesa i sporta, ugostiteljstva, online prodaje i poljoprivrede.',
     'projects_view' => 'Otvorite projekat',
-    'projects_cta_all' => 'Pogledajte sve projekte',
-    'projects_more_text' => 'Kompletan portfolio, sa detaljima i rezultatima svakog projekta, nalazi se na <em>jednom mestu</em>.',
+    'projects_all' => 'Pogledajte sve projekte',
+    // Izdvojeni projekti na početnoj (partials/featured-projects.php, 2026-12-25)
+    'fp_eyebrow' => 'Projekti',
+    'fp_h2' => 'Neki od naših <em>projekata</em>',
+    'fp_lead' => 'Deo sajtova i web aplikacija koje smo dizajnirali, programirali i prilagodili potrebama klijenata.',
+    'home_fp_note_fitsport' => 'Sajt za tri teretane u Pančevu - One Pass, cenovnik i raspored, uz admin panel za pisanje dvojezičnih novosti, poruke i žalbe članova.',
+    'home_fp_note_vastrener' => 'Web aplikacija u kojoj klijenti biraju trenera po lokaciji, sportu, vrsti treninga i ceni, a treneri i administratori imaju svoje panele.',
+    'home_fp_note_gotovac' => 'Dvojezični sajt beogradske advokatske kancelarije - tradicionalan pravni stil, stručni blog i online zakazivanje konsultacija.',
 
-    'pf_meta_title' => 'Portfolio - projekti agencije VUG | Sajtovi, web aplikacije i društvene mreže',
-    'pf_meta_description' => 'Portfolio agencije VUG: izrada sajtova i web aplikacija, mobilne aplikacije, brending i vođenje društvenih mreža. Pogledajte kako vodimo projekat - od prvog razgovora do merljivog rezultata.',
-    'pf_meta_keywords' => 'portfolio, projekti, izrada sajtova, izrada web aplikacija, mobilne aplikacije, brending, vođenje društvenih mreža, VUG',
+    'pf_meta_title' => 'Portfolio | Sajtovi i web aplikacije | VUG Digital Agency',
+    'pf_meta_description' => 'Studije slučaja agencije VUG: sajtovi i web aplikacije za advokatske kancelarije, teretane, piceriju, padel klub, online prodavnicu i farmu.',
     'pf_badge' => 'Portfolio agencije VUG',
     'pf_title_1' => 'Ideje koje smo pretvorili',
     'pf_title_2' => 'u digitalna rešenja',
     'pf_lead' => 'Neki od brendova sa kojima smo sarađivali prepoznali su vrednost jasne strategije, kvalitetnog dizajna i promišljenih digitalnih rešenja. Ponosni smo na projekte koje smo zajedno realizovali i rezultate koje smo ostvarili. Hoće li se i Vaš brend naći na ovoj listi?',
-    'pf_stat_1_label' => 'Realizovanih projekata',
-    'pf_stat_2_label' => 'Kategorije projekata',
-    'pf_stat_3_label' => 'Tehnologija u primeni',
     'pf_cta_scroll' => 'Pregledajte projekte',
-    'pf_ticker' => ['Web sajtovi', 'Web aplikacije', 'Mobilne aplikacije', 'E‑commerce', 'Brending', 'Logo', 'Društvene mreže', 'Oglašavanje', 'SEO'],
 
     // Oblasti rada (sekcija #scope na /projekti). Nazivi i redosled prate usluge
     // sa početne strane (services_*), da sajt govori istim jezikom.
@@ -163,74 +151,45 @@ return [
             ['Web prezentacije', 'Web prodavnice', 'Web aplikacije', 'Custom kod'],
         ],
         [
-            'Mobilne aplikacije',
-            'Native i cross‑platform aplikacije za iOS i Android - jasne za korišćenje i povezane sa istim podacima kao Vaš sajt.',
-            ['iOS', 'Android', 'Cross‑platform', 'Integracija sa sajtom'],
-        ],
-        [
             'Brending i grafički dizajn',
             'Vizuelni identitet koji se prenosi sa ekrana na papir - od logotipa i tipografije do vizit karti, flajera i trifold brošura.',
             ['Logo & brend', 'UI/UX dizajn', 'Vizit karte', 'Flajeri & trifold'],
         ],
         [
-            'Društvene mreže i oglašavanje',
-            'Instagram, Facebook, TikTok i LinkedIn, uz pažljivo vođene Google i Meta kampanje. Kreiramo sadržaj, planiramo objave i upravljamo budžetom sa jasnim fokusom na rezultate.',
-            ['Sadržaj i reels', 'Komunikacija sa pratiocima', 'Google Ads', 'Meta Ads'],
+            'Vođenje društvenih mreža',
+            'Instagram, Facebook, TikTok i LinkedIn - kreiramo sadržaj, planiramo objave i odgovaramo pratiocima, da profil redovno i dosledno predstavlja Vaš brend.',
+            ['Sadržaj i reels', 'Plan objava', 'Komunikacija sa pratiocima'],
+        ],
+        [
+            'Marketing i oglašavanje',
+            'Google i Meta kampanje i Google poslovni profil - budžet usmeravamo tamo gde donosi upite i redovno Vas izveštavamo o rezultatima.',
+            ['Google Ads', 'Meta Ads', 'Google Business'],
         ],
     ],
 
-    'pd_back' => 'Svi projekti',
-    'pd_client' => 'Klijent',
-    'pd_year' => 'Godina',
-    'pd_duration' => 'Trajanje',
-    'pd_sector' => 'Industrija',
-    'pd_services_label' => 'Usluge na projektu',
-    'pd_visit' => 'Otvorite sajt',
-    'pd_summary_label' => 'Rezime',
-    'pd_story_eyebrow' => 'O projektu',
-    'pd_challenge' => 'Zadatak',
-    'pd_approach' => 'Naš pristup',
-    'pd_result' => 'Rezultat',
-    'pd_highlights_eyebrow' => 'Realizacija',
-    'pd_highlights_title' => 'Ključne funkcionalnosti',
-    'pd_gallery_eyebrow' => 'Galerija',
     'pd_gallery_title' => 'Prikazi iz projekta',
-    'pd_stack_title' => 'Tehnologije i alati',
     'pd_prev' => 'Prethodni projekat',
     'pd_next' => 'Sledeći projekat',
-    'pd_nav_eyebrow' => 'Drugi projekti',
     'pd_lb_close' => 'Zatvori pregled',
     'pd_lb_prev' => 'Prethodna slika',
     'pd_lb_next' => 'Sledeća slika',
-    'pd_story_title' => 'Od zadatka do rezultata',
     // Poziv na kontakt na dnu stranice projekta (svetla sekcija, iznad futera)
     'pd_cta_title_1' => 'Planirate',
     'pd_cta_title_2' => 'sličan projekat?',
-    'pd_cta_note' => 'Odgovaramo u roku od nekoliko minuta.',
-
-    // ── Šablon „web“ (sajtovi i web aplikacije) ──
-    'pdw_live' => 'Uživo',
-    'pdw_preview' => 'Prikaz projekta',
-
-    // ── Šablon „social“ (vođenje društvenih mreža) ──
-    'pds_visit' => 'Otvorite profil',
-    'pds_channels_label' => 'Kanali',
-    'pds_grid_label' => 'Mreža objava',
-    'pds_pillars_eyebrow' => 'Sadržaj',
-    'pds_pillars_title' => 'Rubrike koje vodimo',
-    'pds_pillars_lead' => 'Sadržaj ne nastaje slučajno - svaka objava pripada jednoj rubrici, pa profil ima ritam koji publika prepoznaje.',
-    'pds_formats_label' => 'Formati',
-    'pds_rhythm_eyebrow' => 'Ritam',
-    'pds_rhythm_title' => 'Kalendar objavljivanja',
-    'pds_rhythm_lead' => 'Unapred znamo šta izlazi i kada, pa snimanje ide u jednoj sesiji, a objave nikad ne staju.',
-    'pds_work_title' => 'Šta radimo na profilu',
-    'pds_reports_label' => 'Profil, identitet i izveštaji',
-    'pds_tools_label' => 'Alati u radu',
+    // Case study šablon (partials/project-case.php, 2026-11-18)
+    'pdc_delivered' => 'Isporučeno',
+    'pdc_tech' => 'Tehnologije',
+    'pdc_website' => 'Sajt',
+    'pdc_more_title' => 'Još projekata',
+    'pdc_zoom' => 'Uvećaj snimak',
+    'pdc_call' => 'Pozovite',
 
     // Testimonials
     'testimonials_eyebrow' => 'Šta kažu klijenti',
     'testimonials_title' => 'Reči koje nas inspirišu da damo više',
     'testimonials_subtitle' => 'Iskustva ljudi koji su nam ukazali poverenje.',
+    'testimonials_pause' => 'Zaustavi traku sa recenzijama',
+    'testimonials_play' => 'Pokreni traku sa recenzijama',
     'testimonial_1_quote' => 'Vuk je za našu advokatsku kancelariju napravio websajt kao i web aplikaciju za vođenje predmeta i ročišta. Odlično je razumeo naše potrebe i kreirao pouzdana, praktična rešenja koja su značajno unapredila svakodnevni rad kancelarije. Profesionalan, odgovoran i uvek dostupan. Za svaku preporuku.',
     'testimonial_1_name' => 'Janko Maksimović',
     'testimonial_1_role' => 'Adv. kancelarija Janko Maksimović',
@@ -261,9 +220,9 @@ return [
     'faq_title' => 'Pre nego što počnemo',
     'faq_subtitle' => 'Najčešća pitanja koja dobijamo od klijenata pre početka saradnje.',
     'faq_1_q' => 'Čime se Vaša agencija bavi?',
-    'faq_1_a' => 'Naša agencija se bavi kompletnim digitalnim razvojem brendova i biznisa - od izrade web sajtova, web aplikacija i mobilnih aplikacija, do vođenja društvenih mreža, digitalnog marketinga, dizajna i online strategije. Cilj nam je da klijentima pružimo funkcionalna, moderna i dugoročno održiva digitalna rešenja koja pomažu njihovom poslovanju da raste.',
+    'faq_1_a' => 'Naša agencija se bavi kompletnim digitalnim razvojem brendova i biznisa - od izrade web sajtova i web aplikacija, do vođenja društvenih mreža, digitalnog marketinga, dizajna i online strategije. Cilj nam je da klijentima pružimo funkcionalna, moderna i dugoročno održiva digitalna rešenja koja pomažu njihovom poslovanju da raste.',
     'faq_2_q' => 'Koliko košta sajt ili web aplikacija?',
-    'faq_2_a' => 'Cena sajta ili web aplikacije zavisi od obima projekta, broja stranica, kompleksnosti dizajna, funkcionalnosti i dodatnih integracija. Jednostavan prezentacioni sajt ima drugačiju cenu od online prodavnice ili custom web platforme. Nakon kratkih konsultacija i razumevanja Vaših potreba, pripremamo jasnu ponudu sa definisanim obimom rada, rokovima i cenom. Šta sve utiče na cenu, opisali smo na stranici <a href="{lp_web_pancevo}">izrada web sajta u Pančevu</a>.',
+    'faq_2_a' => 'Cena sajta ili web aplikacije zavisi od obima projekta, broja stranica, kompleksnosti dizajna, funkcionalnosti i dodatnih integracija. Jednostavan prezentacioni sajt ima drugačiju cenu od online prodavnice ili custom web platforme. Nakon kratkih konsultacija i razumevanja Vaših potreba, pripremamo jasnu ponudu sa definisanim obimom rada, rokovima i cenom. Okvirne cene paketa i spisak onoga što ulazi u svaki od njih objavili smo na stranici <a href="{lp_cena}">cena izrade sajta</a>, a kako radimo sa firmama iz Pančeva, opisali smo na stranici <a href="{lp_web_pancevo}">izrada web sajta u Pančevu</a>.',
     'faq_3_q' => 'Da li radite redizajn postojećeg sajta ili aplikacije?',
     'faq_3_a' => 'Da. Ukoliko već imate sajt ili aplikaciju, ali on više ne izgleda moderno, nije dovoljno brz, nije prilagođen mobilnim uređajima ili ne donosi rezultate, možemo uraditi kompletan redizajn. Redizajn može obuhvatiti vizuelno unapređenje, bolju strukturu stranica, optimizaciju sadržaja, tehnička poboljšanja i dodavanje novih funkcionalnosti.',
     'faq_4_q' => 'Da li nudite održavanje nakon što završite aplikaciju?',
@@ -281,10 +240,8 @@ return [
 
     // CTA banner
     'cta_eyebrow' => 'Sledeći korak',
-    'cta_title' => 'Dobra ideja zaslužuje pravu realizaciju',
     'cta_subtitle' => 'Besplatna konsultacija, jasna ponuda u roku od 24h, bez obaveza. Dobra saradnja počinje dobrim razgovorom.',
     'cta_primary' => 'Pošaljite upit',
-    'cta_secondary' => 'Pozovite nas',
 
     // Contact
     'contact_eyebrow' => 'Kontakt',
@@ -295,11 +252,9 @@ return [
     'contact_info_location' => 'Vojvođanska 12b, Pančevo, Srbija',
     // Link adrese ka Google poslovnom profilu (kontakt sekcija + futer). URL je isti na oba jezika.
     'contact_info_maps_url' => 'https://share.google/wW8vHdh47mp3baN9D',
-    'contact_info_maps_aria' => 'VUG Digital Agency, Vojvođanska 12b, Pančevo na Google mapama',
-    // Puna adresa sa poštanskim brojem - samo za pravne tekstove (legal.php).
-    'contact_info_location_full' => 'Vojvođanska 12b, 26000 Pančevo, Srbija',
+    'contact_info_maps_aria' => 'VUG Digital Agency, Vojvođanska 12b, Pančevo, Srbija na Google mapama',
     'contact_map_title' => 'Mapa - VUG Digital Agency, Vojvođanska 12b, Pančevo',
-    'contact_info_hours' => 'Svaki dan · 0–24h',
+    'contact_info_hours' => 'Svaki dan · 7:30–20h',
 
     'form_name' => 'Ime i prezime',
     'form_name_ph' => 'npr. Marko Marković',
@@ -326,12 +281,15 @@ return [
     'footer_tagline' => 'VUG Digital Agency - digitalna agencija posvećena strategiji, kvalitetu i merljivim rezultatima.',
     'footer_nav' => 'Navigacija',
     'footer_services' => 'Korisni linkovi',
-    'footer_company' => 'Agencija',
     'footer_contact' => 'Kontakt',
     'footer_rights' => 'Sva prava zadržana.',
-    'footer_made' => 'Napravljeno sa strašću.',
-    'footer_legal' => 'Pravno',
+    // Politika privatnosti i pristanak za kolačiće (2026-12-28)
     'footer_privacy' => 'Politika privatnosti',
-    'footer_terms' => 'Uslovi korišćenja',
-    'footer_cookies' => 'Politika kolačića',
+    'consent_label' => 'Kolačići',
+    'consent_text' => 'Neophodni kolačići omogućavaju rad sajta. Uz Vaš pristanak koristimo i Google Analytics i Microsoft Clarity, kako bismo razumeli na koji način se sajt koristi i unapredili ga.',
+    'consent_more' => 'Više u Politici privatnosti',
+    'consent_accept' => 'Prihvatam',
+    'consent_reject' => 'Odbijam',
+    'consent_settings' => 'Podešavanja kolačića',
+    'form_privacy_note' => 'Podatke iz forme koristimo da bismo odgovorili na Vaš upit i pripremili ponudu.',
 ];

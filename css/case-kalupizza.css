@@ -1,0 +1,96 @@
+/* ==========================================================
+   CASE STUDY - KaluPizza (2026-12-18). Dodaje se POSLE css/case.css (projekat.php
+   spaja case.css + case-<case>.css i ubacuje ih INLINE), pa ovde stoje samo
+   boje i tipografija aplikacije KaluPizza preko istih --vt-* tokena. Raspored i
+   tipovi sekcija su zajednički (partials/project-case.php).
+
+   Brend (C:\wamp64\www\kalupizza-app\resources\css\app.css): tamnocrvena
+   #7E0303 (tamnije #5C0202), zlatna #FFBD59 (tamnije #E6A63F), pozadina
+   #F4F5F7, tekst #1F2430, zelena #1A9D5A, žuta #D9932B, crvena #CC3243.
+   Font: Inter (već je u css/case.css) - i za naslove i za tekst, kao u aplikaciji.
+   Kontrast (WCAG AA): akcent na tamnom zlatna #FFBD59 (6,7:1 na #7E0303), na
+   svetlom tamnocrvena #9C1414.
+   ========================================================== */
+
+/* ---------- Tokeni ---------- */
+.vt-case--kalupizza{
+    --vt-blue:#7E0303;        /* brojke, krugovi i naslovi kartica na svetlom */
+    --vt-blue-light:#9C1414;  /* akcent na svetloj podlozi */
+    --vt-blue-dark:#5C0202;
+    --vt-navy:#2A0404;
+    --vt-grey:#6B7280;
+    --vt-sky:#FFBD59;         /* akcent na tamnoj podlozi (zlatna iz logotipa) */
+    --vt-ink:#1F2430;
+    --vt-ink-soft:#5B6270;
+    --vt-surface:#F4F5F7;
+    --vt-line-light:#E6E2DC;
+    --vt-ff-head:'Inter',Arial,sans-serif;
+    --vt-ff:'Inter',Arial,sans-serif;
+}
+
+/* Inter je širi od Rajdhani-ja: manji naslovi i blago zbijena slova (isto kao AdvApp) */
+.vt-case--kalupizza .vt-h1{font-size:72px;line-height:1.02;letter-spacing:-.035em;}
+.vt-case--kalupizza .vt-h2{font-size:48px;line-height:1.08;letter-spacing:-.03em;}
+.vt-case--kalupizza .vt-h3{font-size:22px;letter-spacing:-.01em;}
+.vt-case--kalupizza .vt-item__title,
+.vt-case--kalupizza .vt-flow__title,
+.vt-case--kalupizza .vt-scale__title{font-size:21px;line-height:1.3;letter-spacing:-.01em;}
+.vt-case--kalupizza .vt-glass__title{font-size:26px;letter-spacing:-.02em;}
+.vt-case--kalupizza .vt-type__name{font-size:48px;letter-spacing:-.03em;}
+.vt-case--kalupizza .vt-type__abc{font-size:18px;font-weight:400;}
+.vt-case--kalupizza .vt-logo{height:120px;}
+/* krug u toku: zlatni obod oko tamnocrvene, kao logo */
+.vt-case--kalupizza .vt-flow__n{box-shadow:0 0 0 4px #FFE2B0;}
+.vt-case--kalupizza .vt-flow__step:hover .vt-flow__n{box-shadow:0 0 0 6px #fff,0 0 0 8px var(--vt-sky);}
+
+/* ---------- Pozadine: tamnocrvena aplikacije sa zlatnim sjajem ---------- */
+.vt-case--kalupizza .vt-bg-dark{
+    background:
+        radial-gradient(900px 620px at 84% 8%,rgba(255,189,89,.16),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(42,4,4,.85),transparent 60%),
+        linear-gradient(155deg,#7E0303 0%,#560303 52%,#2A0404 100%);
+}
+.vt-case--kalupizza .vt-bg-dark.vt-flip{
+    background:
+        radial-gradient(900px 620px at 84% 92%,rgba(255,189,89,.16),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(42,4,4,.85),transparent 60%),
+        linear-gradient(25deg,#7E0303 0%,#560303 52%,#2A0404 100%);
+}
+/* umesto trougla VašTrener-a: obris parčeta pice (kora + tri kolutića) */
+.vt-case--kalupizza .vt-bg-dark::after{
+    width:440px;height:560px;top:-60px;right:-60px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 380' fill='none' stroke='rgba(255,189,89,0.10)' stroke-width='1.5'%3E%3Cpath d='M22 52 Q150 -6 278 52 L150 370 Z'/%3E%3Cpath d='M40 82 Q150 34 260 82'/%3E%3Ccircle cx='118' cy='140' r='22'/%3E%3Ccircle cx='182' cy='170' r='18'/%3E%3Ccircle cx='146' cy='232' r='16'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.vt-case--kalupizza .vt-bg-deep{background:linear-gradient(180deg,#2A0404 0%,#4A0303 100%);}
+.vt-case--kalupizza .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(255,189,89,.12),transparent 60%),var(--vt-surface);}
+.vt-case--kalupizza .vt-bg-white{background:#fff;}
+/* svetla „krem“ podloga - nijansa zlatne iz aplikacije (#FFF6E6) */
+.vt-case--kalupizza .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(126,3,3,.03) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(255,189,89,.18),transparent 60%),
+        #FBF3E7;
+}
+.vt-case--kalupizza .vt-orbits circle{stroke:rgba(126,3,3,.14);}
+.vt-case--kalupizza .vt-orbits .vt-orbit-dot--a{fill:#7E0303;}
+.vt-case--kalupizza .vt-orbits .vt-orbit-dot--b{fill:#FFBD59;}
+.vt-case--kalupizza .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--kalupizza .vt-zoom__ic{background:rgba(42,4,4,.72);}
+.vt-case--kalupizza .vt-arrow{color:var(--vt-blue);}
+.vt-case--kalupizza .vt-arrow:not(:disabled):hover{background:var(--vt-blue);border-color:var(--vt-blue);color:#fff;}
+.vt-case--kalupizza .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(42,4,4,.5);}
+
+@media (max-width:1199.98px){
+    .vt-case--kalupizza .vt-h1{font-size:60px;}
+    .vt-case--kalupizza .vt-h2{font-size:42px;}
+}
+@media (max-width:767.98px){
+    .vt-case--kalupizza .vt-h1{font-size:44px;}
+    .vt-case--kalupizza .vt-h2{font-size:32px;}
+    .vt-case--kalupizza .vt-item__title,
+    .vt-case--kalupizza .vt-flow__title,
+    .vt-case--kalupizza .vt-scale__title{font-size:19px;}
+    .vt-case--kalupizza .vt-type__name{font-size:34px;}
+    .vt-case--kalupizza .vt-logo{height:96px;}
+    .vt-case--kalupizza .vt-bg-dark::after{width:280px;height:356px;top:-40px;right:-80px;}
+}

@@ -1,4 +1,8 @@
-# Dozvoli samo direktan POST na contact.php
+# Folder php/ sadrži samo pomoćne fajlove koje uključuju kontroleri (podaci, rute,
+# tekstovi studija slučaja). Spolja je dostupan SAMO contact.php (prijem forme);
+# sve ostalo je zabranjeno (2026-12-25 - ranije su /php/org.php i ostali vraćali 200).
+Require all denied
+
 <FilesMatch "^contact\.php$">
     Require all granted
 </FilesMatch>

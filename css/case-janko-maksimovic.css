@@ -1,0 +1,102 @@
+/* ==========================================================
+   CASE STUDY - Advokatska kancelarija Janko Maksimović (prvo 2026-12-21 kao kratak
+   prikaz, prerađeno 2026-12-25 posle redizajna sajta kancelarije: hero, pregled,
+   oblasti prava, tim, telefoni, cilj i style guide). Dodaje se POSLE css/case.css,
+   pa ovde stoje samo boje i tipografija sajta preko istih --vt-* tokena.
+
+   Brend (C:\wamp64\www\janko-website\assets\css\site.css): teget #13223A (#1A2D4A,
+   #24406A, najtamnije #0B1628), zlatna #B8924B (svetlija #D4B475, tamnija #7D5F27),
+   slonovača #F7F2E7, papir #FFFDF8. Naslovi Cormorant SC (preuzeta je samo težina
+   600), tekst Crimson Pro - kao na sajtu (fonts/cormorant-sc-600-*.woff2,
+   fonts/crimson-pro-*.woff2 sa Google Fonts, OFL).
+   Kontrast (WCAG AA): akcent na tamnom #D4B475, na svetlom #7D5F27.
+   ========================================================== */
+
+@font-face{font-family:'Cormorant SC';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/cormorant-sc-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cormorant SC';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/cormorant-sc-600-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Crimson Pro';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/crimson-pro-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Crimson Pro';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/crimson-pro-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+/* ---------- Tokeni ---------- */
+.vt-case--janko-maksimovic{
+    --vt-blue:#13223A;        /* brojke i naslovi kartica na svetlom (teget sajta) */
+    --vt-blue-light:#7D5F27;  /* akcent na svetloj podlozi (tamna zlatna) */
+    --vt-blue-dark:#1A2D4A;
+    --vt-navy:#0B1628;
+    --vt-grey:#625A4D;
+    --vt-sky:#D4B475;         /* akcent na tamnoj podlozi (svetla zlatna) */
+    --vt-ink:#1F1C17;
+    --vt-ink-soft:#463F35;
+    --vt-surface:#F7F2E7;
+    --vt-line-light:#DCCDB0;
+    --vt-ff-head:'Cormorant SC','Times New Roman',serif;
+    --vt-ff:'Crimson Pro',Georgia,'Times New Roman',serif;
+    font-synthesis:none;      /* Cormorant SC ima samo težinu 600 - bez lažnog bolda */
+}
+
+.vt-case--janko-maksimovic .vt-h1{font-size:66px;font-weight:600;line-height:1.04;letter-spacing:.01em;}
+.vt-case--janko-maksimovic .vt-h2{font-size:48px;font-weight:600;line-height:1.1;letter-spacing:.01em;}
+.vt-case--janko-maksimovic .vt-h3{font-size:25px;font-weight:600;letter-spacing:.02em;}
+.vt-case--janko-maksimovic .vt-item__title,
+.vt-case--janko-maksimovic .vt-flow__title,
+.vt-case--janko-maksimovic .vt-dev__title{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:.02em;}
+.vt-case--janko-maksimovic .vt-glass__title{font-size:27px;font-weight:600;letter-spacing:.02em;}
+.vt-case--janko-maksimovic .vt-kicker{font-family:var(--vt-ff-head);font-weight:600;letter-spacing:.2em;}
+.vt-case--janko-maksimovic .vt-item__num{font-family:var(--vt-ff);font-weight:600;}
+.vt-case--janko-maksimovic .vt-type__name{font-size:48px;font-weight:600;letter-spacing:.02em;}
+.vt-case--janko-maksimovic .vt-type--body .vt-type__name{font-family:var(--vt-ff);font-weight:500;letter-spacing:0;}
+.vt-case--janko-maksimovic .vt-type__abc{font-size:19px;font-weight:400;}
+.vt-case--janko-maksimovic .vt-logo{height:96px;}
+
+/* ---------- Pozadine: teget sajta sa zlatnim sjajem i kanelurama ---------- */
+.vt-case--janko-maksimovic .vt-bg-dark{
+    background:
+        repeating-linear-gradient(90deg,rgba(212,180,117,.045) 0 1px,transparent 1px 18px),
+        radial-gradient(900px 620px at 84% 8%,rgba(184,146,75,.22),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(11,22,40,.9),transparent 60%),
+        linear-gradient(155deg,#24406A 0%,#1A2D4A 52%,#0B1628 100%);
+}
+.vt-case--janko-maksimovic .vt-bg-dark.vt-flip{
+    background:
+        repeating-linear-gradient(90deg,rgba(212,180,117,.045) 0 1px,transparent 1px 18px),
+        radial-gradient(900px 620px at 84% 92%,rgba(184,146,75,.22),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(11,22,40,.9),transparent 60%),
+        linear-gradient(25deg,#24406A 0%,#1A2D4A 52%,#0B1628 100%);
+}
+/* umesto trougla VašTrener-a: obris stuba iz znaka kancelarije */
+.vt-case--janko-maksimovic .vt-bg-dark::after{
+    width:280px;height:522px;top:-30px;right:-40px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 112' fill='none' stroke='rgba(212,180,117,0.12)' stroke-width='.5' stroke-linejoin='round'%3E%3Cpath d='M4 2h52v5H4zM8 7c0 4 4 5 6 5h32c2 0 6-1 6-5'/%3E%3Ccircle cx='11' cy='9' r='2.6'/%3E%3Ccircle cx='49' cy='9' r='2.6'/%3E%3Cpath d='M12 12h36v3H12zM14 15v83M46 15v83M20 16v81M26 16v81M30 16v81M34 16v81M40 16v81M12 98h36v4H12zM8 102h44v5H8zM4 107h52v4H4z'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.vt-case--janko-maksimovic .vt-bg-deep{background:linear-gradient(180deg,#0B1628 0%,#13223A 100%);}
+.vt-case--janko-maksimovic .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(184,146,75,.12),transparent 60%),var(--vt-surface);}
+.vt-case--janko-maksimovic .vt-bg-white{background:#FFFDF8;}
+.vt-case--janko-maksimovic .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(125,95,39,.045) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(212,180,117,.18),transparent 60%),
+        #EFE7D6;
+}
+.vt-case--janko-maksimovic .vt-orbits circle{stroke:rgba(184,146,75,.22);}
+.vt-case--janko-maksimovic .vt-orbits .vt-orbit-dot--a{fill:#13223A;}
+.vt-case--janko-maksimovic .vt-orbits .vt-orbit-dot--b{fill:#B8924B;}
+.vt-case--janko-maksimovic .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--janko-maksimovic .vt-zoom__ic{background:rgba(11,22,40,.72);}
+.vt-case--janko-maksimovic .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(11,22,40,.5);}
+/* „Papir“ (#FFFDF8) je skoro beo: tanak obris da se tačka vidi na slonovači */
+.vt-case--janko-maksimovic .vt-swatch:last-child .vt-swatch__dot{box-shadow:inset 0 0 0 1px #DCCDB0,0 10px 24px -14px rgba(11,22,40,.5);}
+
+@media (max-width:1199.98px){
+    .vt-case--janko-maksimovic .vt-h1{font-size:56px;}
+    .vt-case--janko-maksimovic .vt-h2{font-size:40px;}
+}
+@media (max-width:767.98px){
+    .vt-case--janko-maksimovic .vt-h1{font-size:42px;}
+    .vt-case--janko-maksimovic .vt-h2{font-size:31px;}
+    .vt-case--janko-maksimovic .vt-item__title,
+    .vt-case--janko-maksimovic .vt-flow__title,
+    .vt-case--janko-maksimovic .vt-dev__title{font-size:20px;}
+    .vt-case--janko-maksimovic .vt-type__name{font-size:34px;}
+    .vt-case--janko-maksimovic .vt-logo{height:64px;}
+    .vt-case--janko-maksimovic .vt-bg-dark::after{width:170px;height:318px;top:-20px;right:-30px;}
+}

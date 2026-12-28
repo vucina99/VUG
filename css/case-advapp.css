@@ -1,0 +1,88 @@
+/* ==========================================================
+   CASE STUDY - AdvApp (2026-12-16). Dodaje se POSLE css/case.css (projekat.php
+   spaja case.css + case-<case>.css i ubacuje ih INLINE), pa ovde stoje samo
+   boje i tipografija aplikacije AdvApp preko istih --vt-* tokena. Raspored i
+   tipovi sekcija su zajednički (partials/project-case.php).
+
+   Brend (C:\wamp64\www\Advokati\public\css\style.css): tamnoplava #1F3A68
+   (tamnije #182E54 / #122341), teget zaglavlja tabela #003366, pozadina
+   #F4F6FA, tekst #0F172A, zelena #0F9F6E, crvena #DC2626. Font: Inter (već je
+   u css/case.css, težine 400-700) - i za naslove i za tekst, kao u aplikaciji.
+   Kontrast (WCAG AA): akcent na tamnom #9DBBF2, na svetlom #2A5BB8.
+   ========================================================== */
+
+/* ---------- Tokeni ---------- */
+.vt-case--advapp{
+    --vt-blue:#1F3A68;        /* brojke i naslovi kartica na svetlom */
+    --vt-blue-light:#2A5BB8;  /* akcent na svetloj podlozi */
+    --vt-blue-dark:#182E54;
+    --vt-navy:#0B1730;
+    --vt-grey:#64748B;
+    --vt-sky:#9DBBF2;         /* akcent na tamnoj podlozi */
+    --vt-ink:#0F172A;
+    --vt-ink-soft:#475569;
+    --vt-surface:#F4F6FA;
+    --vt-line-light:#E4E8EF;
+    --vt-ff-head:'Inter',Arial,sans-serif;
+    --vt-ff:'Inter',Arial,sans-serif;
+}
+
+/* Inter je širi od Rajdhani-ja: manji naslovi i blago zbijena slova, kao u aplikaciji */
+.vt-case--advapp .vt-h1{font-size:72px;line-height:1.02;letter-spacing:-.035em;}
+.vt-case--advapp .vt-h2{font-size:48px;line-height:1.08;letter-spacing:-.03em;}
+.vt-case--advapp .vt-h3{font-size:22px;letter-spacing:-.01em;}
+.vt-case--advapp .vt-item__title{font-size:20px;line-height:1.3;letter-spacing:-.01em;}
+.vt-case--advapp .vt-glass__title{font-size:26px;letter-spacing:-.02em;}
+.vt-case--advapp .vt-clients__list li:not(.vt-clients__more){letter-spacing:-.02em;}
+.vt-case--advapp .vt-type__name{font-size:48px;letter-spacing:-.03em;}
+.vt-case--advapp .vt-type__abc{font-size:18px;font-weight:400;}
+.vt-case--advapp .vt-logo{height:56px;}
+
+/* ---------- Pozadine: tamnoplava aplikacije sa svetloplavim sjajem ---------- */
+.vt-case--advapp .vt-bg-dark{
+    background:
+        radial-gradient(900px 620px at 84% 8%,rgba(76,127,224,.24),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(31,58,104,.9),transparent 60%),
+        linear-gradient(155deg,#1F3A68 0%,#122341 52%,#0B1730 100%);
+}
+.vt-case--advapp .vt-bg-dark.vt-flip{
+    background:
+        radial-gradient(900px 620px at 84% 92%,rgba(76,127,224,.24),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(31,58,104,.9),transparent 60%),
+        linear-gradient(25deg,#1F3A68 0%,#122341 52%,#0B1730 100%);
+}
+/* umesto trougla VašTrener-a: obris paragrafskog znaka „§“ */
+.vt-case--advapp .vt-bg-dark::after{
+    width:420px;height:560px;top:-40px;right:-40px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Ctext x='150' y='330' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-size='400' fill='none' stroke='rgba(255,255,255,0.07)' stroke-width='1.5'%3E%C2%A7%3C/text%3E%3C/svg%3E") no-repeat center/contain;
+}
+.vt-case--advapp .vt-bg-deep{background:linear-gradient(180deg,#0B1730 0%,#122341 100%);}
+.vt-case--advapp .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(42,91,184,.08),transparent 60%),var(--vt-surface);}
+.vt-case--advapp .vt-bg-white{background:#fff;}
+.vt-case--advapp .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(31,58,104,.035) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(42,91,184,.08),transparent 60%),
+        #E9EDF5;
+}
+.vt-case--advapp .vt-orbits circle{stroke:rgba(31,58,104,.15);}
+.vt-case--advapp .vt-orbits .vt-orbit-dot--a{fill:#2A5BB8;}
+.vt-case--advapp .vt-orbits .vt-orbit-dot--b{fill:#9DBBF2;}
+.vt-case--advapp .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--advapp .vt-zoom__ic{background:rgba(11,23,48,.72);}
+.vt-case--advapp .vt-arrow{color:var(--vt-blue);}
+.vt-case--advapp .vt-arrow:not(:disabled):hover{background:var(--vt-blue);border-color:var(--vt-blue);color:#fff;}
+.vt-case--advapp .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(11,23,48,.5);}
+
+@media (max-width:1199.98px){
+    .vt-case--advapp .vt-h1{font-size:60px;}
+    .vt-case--advapp .vt-h2{font-size:42px;}
+}
+@media (max-width:767.98px){
+    .vt-case--advapp .vt-h1{font-size:44px;}
+    .vt-case--advapp .vt-h2{font-size:32px;}
+    .vt-case--advapp .vt-item__title{font-size:19px;}
+    .vt-case--advapp .vt-type__name{font-size:34px;}
+    .vt-case--advapp .vt-logo{height:44px;}
+    .vt-case--advapp .vt-bg-dark::after{width:260px;height:346px;top:-30px;right:-60px;}
+}

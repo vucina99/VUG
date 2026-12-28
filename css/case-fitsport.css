@@ -1,0 +1,111 @@
+/* ==========================================================
+   CASE STUDY — FitSport (2026-12-16). Dodaje se POSLE css/case.css (projekat.php
+   spaja case.css + case-<case>.css i ubacuje ih INLINE), pa ovde stoje samo
+   boje i fontovi brenda FitSport preko istih --vt-* tokena. Raspored, tipovi
+   sekcija i animacije su zajednički (partials/project-case.php).
+
+   Brend (C:\wamp64\www\FitSport\resources\css\tokens.css): narandžasta #F47920,
+   gradijent #F7941D → #F15A29, tamna teget-zelena #183642, tamne površine
+   #07141A / #0B1B22 / #10232B, tekst #13262E. Fontovi: Michroma (naslovi, ima
+   SAMO 400 - zato font-weight:400 i bez veštačkog podebljanja) i Archivo
+   (varijabilni, tekst i interfejs).
+   Kontrast (WCAG AA): akcent na tamnom je svetlija narandžasta #FF9A4D (5,4:1 na
+   najsvetlijem delu tamnog gradijenta); na svetlom #A84B0A (4,85:1 na sivoj).
+   ========================================================== */
+
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/michroma-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/michroma-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('../fonts/archivo-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('../fonts/archivo-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+/* ---------- Tokeni brenda ---------- */
+.vt-case--fitsport{
+    --vt-blue:#183642;        /* glavna tamna boja brenda (brojke, naslovi kartica na svetlom) */
+    --vt-blue-light:#A84B0A;  /* akcent na svetloj podlozi */
+    --vt-blue-dark:#10232B;
+    --vt-navy:#0B1B22;
+    --vt-grey:#6B7A80;
+    --vt-sky:#FF9A4D;         /* akcent na tamnoj podlozi */
+    --vt-ink:#13262E;
+    --vt-ink-soft:#4F5F66;
+    --vt-surface:#F3F5F6;
+    --vt-line-light:#E1E6E8;
+    --vt-orange:#F47920;
+    --vt-ff-head:'Michroma','Arial Black',Arial,sans-serif;
+    --vt-ff:'Archivo',Arial,sans-serif;
+    font-synthesis:none;
+}
+
+/* Michroma je širok font sa jednom težinom: manje veličine, bez podebljanja */
+.vt-case--fitsport .vt-h1{font-weight:400;font-size:64px;line-height:1.08;letter-spacing:-.01em;}
+.vt-case--fitsport .vt-h2{font-weight:400;font-size:44px;line-height:1.12;letter-spacing:-.01em;}
+.vt-case--fitsport .vt-h3{font-weight:400;font-size:22px;line-height:1.25;}
+/* stavke, kartice i opisi su u Archivo (kao na samom sajtu), naslovi sekcija u Michroma */
+.vt-case--fitsport .vt-item__title{font-family:var(--vt-ff);font-weight:700;font-size:22px;line-height:1.25;}
+.vt-case--fitsport .vt-item__num{font-weight:400;font-size:18px;line-height:1.6;}
+.vt-case--fitsport .vt-dev__title{font-family:var(--vt-ff);font-weight:700;font-size:18px;letter-spacing:.06em;}
+.vt-case--fitsport .vt-glass__title{font-weight:400;font-size:24px;line-height:1.2;}
+.vt-case--fitsport .vt-stat__v{font-weight:400;font-size:80px;color:#D9650F;} /* bez gradijenta: #D9650F = 3,6:1 na beloj */
+/* narandžasta u brojkama: 80px je „veliki tekst“ (prag 3:1); #F47920 na beloj = 2,76:1,
+   pa brojke dobijaju tamniji gradijent brenda koji drži > 3:1 */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .vt-case--fitsport .vt-stat__v{background:linear-gradient(120deg,#D9650F,#C2410C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+}
+@media (forced-colors:active){.vt-case--fitsport .vt-stat__v{background:none;-webkit-text-fill-color:currentColor;}}
+.vt-case--fitsport .vt-quote__mark,.vt-case--fitsport .vt-type__name,.vt-case--fitsport .vt-type__weight{font-weight:400;}
+.vt-case--fitsport .vt-type__name{font-size:44px;}
+.vt-case--fitsport .vt-type__family{font-family:var(--vt-ff);font-size:22px;color:var(--vt-ink-soft);} /* --vt-grey na beloj = 4,45:1 */
+.vt-case--fitsport .vt-type--head .vt-type__abc{font-weight:400;}
+.vt-case--fitsport .vt-type__abc{font-size:18px;}
+.vt-case--fitsport .vt-type__size{font-weight:400;}
+.vt-case--fitsport .vt-logo{height:72px;}
+
+/* ---------- Pozadine: tamna teget-zelena sa narandžastim sjajem ---------- */
+.vt-case--fitsport .vt-bg-dark{
+    background:
+        radial-gradient(900px 620px at 84% 8%,rgba(244,121,32,.20),transparent 62%),
+        radial-gradient(800px 600px at 4% 96%,rgba(18,63,78,.85),transparent 60%),
+        linear-gradient(155deg,#123F4E 0%,#0B1B22 52%,#001522 100%);
+}
+.vt-case--fitsport .vt-bg-dark.vt-flip{
+    background:
+        radial-gradient(900px 620px at 84% 92%,rgba(244,121,32,.20),transparent 62%),
+        radial-gradient(800px 600px at 4% 4%,rgba(18,63,78,.85),transparent 60%),
+        linear-gradient(25deg,#123F4E 0%,#0B1B22 52%,#001522 100%);
+}
+/* umesto trougla VašTrener-a: dve kose trake iz FS znaka, samo obris */
+.vt-case--fitsport .vt-bg-dark::after{
+    width:760px;height:420px;top:-60px;right:-200px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 420'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.07)' stroke-width='1.5'%3E%3Cpath d='M170 20 H740 L660 150 H90 Z'/%3E%3Cpath d='M90 230 H560 L480 360 H10 Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+}
+.vt-case--fitsport .vt-bg-deep{background:linear-gradient(180deg,#0B1B22 0%,#10232B 100%);}
+.vt-case--fitsport .vt-bg-light{background:radial-gradient(900px 600px at 85% 0%,rgba(244,121,32,.07),transparent 60%),var(--vt-surface);}
+.vt-case--fitsport .vt-bg-white{background:#fff;}
+.vt-case--fitsport .vt-bg-grey{
+    background:
+        repeating-linear-gradient(120deg,rgba(24,54,66,.035) 0 1px,transparent 1px 42px),
+        radial-gradient(900px 600px at 12% 0%,rgba(244,121,32,.06),transparent 60%),
+        #E9EDEF;
+}
+.vt-case--fitsport .vt-orbits circle{stroke:rgba(24,54,66,.15);}
+.vt-case--fitsport .vt-orbits .vt-orbit-dot--a{fill:#F47920;}
+.vt-case--fitsport .vt-orbits .vt-orbit-dot--b{fill:#FFB27A;}
+.vt-case--fitsport .vt-ticks li::before{border-color:var(--vt-sky);}
+.vt-case--fitsport .vt-zoom__ic{background:rgba(11,27,34,.72);}
+.vt-case--fitsport .vt-bg-light .vt-dev__title{color:var(--vt-blue-light);}
+.vt-case--fitsport .vt-arrow{color:var(--vt-blue);}
+.vt-case--fitsport .vt-arrow:not(:disabled):hover{background:var(--vt-blue);border-color:var(--vt-blue);color:#fff;}
+.vt-case--fitsport .vt-swatch__dot{box-shadow:0 10px 24px -14px rgba(11,27,34,.5);}
+
+@media (max-width:1199.98px){
+    .vt-case--fitsport .vt-h1{font-size:54px;}
+    .vt-case--fitsport .vt-h2{font-size:38px;}
+}
+@media (max-width:767.98px){
+    .vt-case--fitsport .vt-h1{font-size:38px;}
+    .vt-case--fitsport .vt-h2{font-size:28px;}
+    .vt-case--fitsport .vt-item__title{font-size:20px;}
+    .vt-case--fitsport .vt-stat__v{font-size:52px;}
+    .vt-case--fitsport .vt-type__name{font-size:30px;}
+    .vt-case--fitsport .vt-bg-dark::after{width:440px;height:244px;top:-40px;right:-160px;}
+}
