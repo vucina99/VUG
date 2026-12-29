@@ -1649,6 +1649,10 @@ textarea.form-control { resize: vertical; min-height: 110px; padding-top: 14px; 
 .stagger.in-view > *:nth-child(8) { transition-delay: 0.4s; }
 .stagger.in-view > *:nth-child(9) { transition-delay: 0.45s; }
 .stagger.in-view > *:nth-child(10) { transition-delay: 0.5s; }
+/* Kašnjenje važi samo za ulazak: posle njega main.js dodaje .is-revealed, pa hover reaguje odmah.
+   !important jer case.css ima jače selektore (.vt-case .stagger.in-view>*:nth-child(n)), a redosled
+   učitavanja style.css (neblokirajući) i inline case.css nije stalan. */
+.stagger.is-revealed > * { transition-delay: 0s !important; }
 
 /* ===== RESPONSIVE ===== */
 /* Breakpoint-i za nav i hero su u css/critical.css (inline, above-the-fold). */
@@ -2084,7 +2088,8 @@ textarea.form-control { resize: vertical; min-height: 110px; padding-top: 14px; 
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid var(--line);
     isolation: isolate;
-    transition: transform .55s var(--ease), border-color .35s, box-shadow .45s, background .35s;
+    /* opacity mora da ostane u listi - inače .stagger ulazak iskoči umesto da se pojavi postepeno */
+    transition: opacity .8s var(--ease), transform .55s var(--ease), border-color .35s, box-shadow .45s, background .35s;
 }
 .pf-card::after {
     /* tanka svetleća linija na vrhu kartice — "prelazi" preko nje na hover */

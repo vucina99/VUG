@@ -41,9 +41,16 @@ $vt_img = function (string $name, string $alt, string $sizes, string $class = ''
     // ?v= vreme izmene: slike se keširaju godinu dana (immutable), pa nova slika = nov URL.
     $v1 = '?v=' . (@filemtime(dirname(__DIR__) . '/' . $vt_dir . '/' . $name . '-1x.webp') ?: 1);
     $v2 = '?v=' . (@filemtime($file) ?: 1);
+    // Manje verzije za telefone (-800 / -1200.webp, 2026-12-29: Lighthouse LCP 4 s na studiji) -
+    // dodaju se u srcset samo ako fajl postoji i uži je od 1x.
+    $small = '';
+    foreach ([800, 1200] as $sw) {
+        $sf = dirname(__DIR__) . '/' . $vt_dir . '/' . $name . '-' . $sw . '.webp';
+        if ($sw < $w1 && is_file($sf)) $small .= $u . '-' . $sw . '.webp?v=' . filemtime($sf) . ' ' . $sw . 'w, ';
+    }
     return '<img' . ($class ? ' class="' . $class . '"' : '')
         . ' src="' . $u . '-1x.webp' . $v1 . '"'
-        . ' srcset="' . $u . '-1x.webp' . $v1 . ' ' . $w1 . 'w, ' . $u . '.webp' . $v2 . ' ' . $w . 'w"'
+        . ' srcset="' . $small . $u . '-1x.webp' . $v1 . ' ' . $w1 . 'w, ' . $u . '.webp' . $v2 . ' ' . $w . 'w"'
         . ' sizes="' . $sizes . '"'
         . ' alt="' . htmlspecialchars($alt) . '"'
         . ' width="' . $w1 . '" height="' . $h1 . '"'
@@ -83,7 +90,7 @@ $dark_run  = 0;
 <header class="vt-sec vt-bg-dark vt-hero" id="project-top">
     <div class="vt-wrap vt-hero-grid">
         <div class="vt-hero-media">
-            <?= $vt_img($case['hero_img'], $hero['alt'], '(max-width: 991px) 100vw, 58vw', '', true) ?>
+            <?= $vt_img($case['hero_img'], $hero['alt'], '(max-width: 991px) calc(100vw - 40px), (max-width: 1280px) 58vw, 800px', '', true) ?>
         </div>
         <div class="vt-hero-copy">
             <nav class="vt-crumbs" aria-label="Breadcrumb">

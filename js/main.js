@@ -150,16 +150,25 @@
     }
 
     // ===== Reveal on scroll =====
+    // Posle ulaska (najduže kašnjenje .5-.72s + trajanje .6-.8s) .stagger dobija .is-revealed,
+    // pa hover kartica više ne čeka stagger kašnjenje (do pola sekunde, 2026-12-29).
+    const reveal = (el, io) => {
+        el.classList.add('in-view');
+        io.unobserve(el);
+        if (el.classList.contains('stagger')) setTimeout(() => el.classList.add('is-revealed'), 1500);
+    };
     if ('IntersectionObserver' in window) {
         const revealIO = new IntersectionObserver((entries) => {
-            entries.forEach(en => {
-                if (en.isIntersecting) {
-                    en.target.classList.add('in-view');
-                    revealIO.unobserve(en.target);
-                }
-            });
+            entries.forEach(en => { if (en.isIntersecting) reveal(en.target, revealIO); });
         }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        document.querySelectorAll('.reveal, .stagger').forEach(el => revealIO.observe(el));
+        // Mreže projekata su na telefonu visoke i do ~5800px, pa prag od 10% nikad (ili kasno) ne bude
+        // dostignut - kartice kreću čim gornja ivica mreže priđe ekranu (2026-12-29, Codex).
+        const gridIO = new IntersectionObserver((entries) => {
+            entries.forEach(en => { if (en.isIntersecting) reveal(en.target, gridIO); });
+        }, { threshold: 0, rootMargin: '0px 0px 150px 0px' });
+        document.querySelectorAll('.reveal, .stagger').forEach(el => {
+            (el.matches('.pf-grid.stagger') ? gridIO : revealIO).observe(el);
+        });
 
         // Split text — animate when in view (kasnije pokrene)
         const splitIO = new IntersectionObserver((entries) => {
@@ -173,7 +182,7 @@
         // Hero split vec ima is-in u markup-u za odmah-pri-load animaciju
         document.querySelectorAll('.split:not(.is-in)').forEach(el => splitIO.observe(el));
     } else {
-        document.querySelectorAll('.reveal, .stagger').forEach(el => el.classList.add('in-view'));
+        document.querySelectorAll('.reveal, .stagger').forEach(el => el.classList.add('in-view', 'is-revealed'));
         document.querySelectorAll('.split').forEach(el => el.classList.add('is-in'));
     }
 

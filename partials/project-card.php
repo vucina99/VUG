@@ -36,8 +36,7 @@ $srcset = ($cover_sm !== $p['cover'] && is_file(__DIR__ . '/../' . $cover_sm))
 <a class="pf-card"
    href="<?= htmlspecialchars($href) ?>"
    data-cat="<?= htmlspecialchars($p['cat']) ?>"
-   style="--a1: <?= htmlspecialchars($p['a1']) ?>; --a2: <?= htmlspecialchars($p['a2']) ?>;"
-   aria-label="<?= htmlspecialchars($p['title'] . ' - ' . $t['projects_view']) ?>">
+   style="--a1: <?= htmlspecialchars($p['a1']) ?>; --a2: <?= htmlspecialchars($p['a2']) ?>;"><?php /* bez aria-label: ime linka je vidljiv tekst kartice (WCAG 2.5.3, Lighthouse label-content-name-mismatch, 2026-12-29) */ ?>
     <div class="pf-media">
         <img src="<?= $base ?>/<?= $p['cover'] ?><?= $ver($p['cover']) ?>"
              <?php if ($srcset): ?>srcset="<?= htmlspecialchars($srcset) ?>" sizes="<?= $card_sizes ?>"
