@@ -138,8 +138,8 @@ return [
     // Oblasti rada (sekcija #scope na /projekti). Nazivi i redosled prate usluge
     // sa početne strane (services_*), da sajt govori istim jezikom.
     'pf_scope_eyebrow' => 'Naše usluge',
-    'pf_scope_title_1' => 'U čemu smo',
-    'pf_scope_title_2' => 'najbolji',
+    'pf_scope_title_1' => 'Sve što je potrebno',
+    'pf_scope_title_2' => 'Vašem brendu',
     'pf_scope_lead' => 'Sve navedene usluge izvodimo pod jednim krovom i preuzimamo ih pojedinačno ili kao celinu - od prvog razgovora do podrške nakon lansiranja.',
     // Poziv na kontakt na dnu sekcije (sadrži <em>, ide neescape-ovano)
     'pf_contact_text' => 'Pošaljite nam kratak opis projekta i dobijate <em>ponudu sa predlogom rešenja</em> - bez obaveze i bez skrivenih troškova.',
@@ -151,11 +151,6 @@ return [
             ['Web prezentacije', 'Web prodavnice', 'Web aplikacije', 'Custom kod'],
         ],
         [
-            'Brending i grafički dizajn',
-            'Vizuelni identitet koji se prenosi sa ekrana na papir - od logotipa i tipografije do vizit karti, flajera i trifold brošura.',
-            ['Logo & brend', 'UI/UX dizajn', 'Vizit karte', 'Flajeri & trifold'],
-        ],
-        [
             'Vođenje društvenih mreža',
             'Instagram, Facebook, TikTok i LinkedIn - kreiramo sadržaj, planiramo objave i odgovaramo pratiocima, da profil redovno i dosledno predstavlja Vaš brend.',
             ['Sadržaj i reels', 'Plan objava', 'Komunikacija sa pratiocima'],
@@ -164,6 +159,11 @@ return [
             'Marketing i oglašavanje',
             'Google i Meta kampanje i Google poslovni profil - budžet usmeravamo tamo gde donosi upite i redovno Vas izveštavamo o rezultatima.',
             ['Google Ads', 'Meta Ads', 'Google Business'],
+        ],
+        [
+            'Brending i grafički dizajn',
+            'Vizuelni identitet koji se prenosi sa ekrana na papir - od logotipa i tipografije do vizit karti, flajera i trifold brošura.',
+            ['Logo & brend', 'UI/UX dizajn', 'Vizit karte', 'Flajeri & trifold'],
         ],
     ],
 

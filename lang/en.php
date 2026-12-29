@@ -133,8 +133,8 @@ return [
     // Oblasti rada (sekcija #scope na /projekti). Nazivi i redosled prate usluge
     // sa početne strane (services_*), da sajt govori istim jezikom.
     'pf_scope_eyebrow' => 'Our services',
-    'pf_scope_title_1' => 'What we',
-    'pf_scope_title_2' => 'do best',
+    'pf_scope_title_1' => 'Everything',
+    'pf_scope_title_2' => 'your brand needs',
     'pf_scope_lead' => 'Every service listed here is delivered under one roof, and we take it on either individually or as a whole - from the first conversation to support after launch.',
     // Poziv na kontakt na dnu sekcije (sadrži <em>, ide neescape-ovano)
     'pf_contact_text' => 'Send us a short brief and you will get <em>a quote with a proposed solution</em> - with no obligation and no hidden costs.',
@@ -146,11 +146,6 @@ return [
             ['Websites', 'Online shops', 'Web apps', 'Custom code'],
         ],
         [
-            'Branding & graphic design',
-            'A visual identity that carries from screen to paper - from the logotype and typography to business cards, flyers and trifold brochures.',
-            ['Logo & brand', 'UI/UX design', 'Business cards', 'Flyers & trifold'],
-        ],
-        [
             'Social media management',
             'Instagram, Facebook, TikTok and LinkedIn - we create the content, plan the posts and reply to your followers, so your profile presents the brand regularly and consistently.',
             ['Content & reels', 'Content plan', 'Community'],
@@ -159,6 +154,11 @@ return [
             'Marketing & advertising',
             'Google and Meta campaigns and your Google Business Profile - we put the budget where it brings enquiries and report on the results regularly.',
             ['Google Ads', 'Meta Ads', 'Google Business'],
+        ],
+        [
+            'Branding & graphic design',
+            'A visual identity that carries from screen to paper - from the logotype and typography to business cards, flyers and trifold brochures.',
+            ['Logo & brand', 'UI/UX design', 'Business cards', 'Flyers & trifold'],
         ],
     ],
 

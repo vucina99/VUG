@@ -2393,8 +2393,8 @@ textarea.form-control { resize: vertical; min-height: 110px; padding-top: 14px; 
     padding-left: clamp(26px, 3.6vw, 64px);
     border-left: 1px solid var(--line);
 }
-/* zadnji red zatvara i donja linija */
-.pf-area:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+/* bez gornje linije iznad prvog reda i bez donje ispod poslednjeg - ostaje samo krst (zahtev 2026-12-29) */
+.pf-area:nth-child(-n+2) { border-top: 0; }
 .pf-area::before {
     /* akcentna linija koja "pređe" preko gornje ivice polja na hover */
     content: '';
@@ -2569,7 +2569,7 @@ textarea.form-control { resize: vertical; min-height: 110px; padding-top: 14px; 
     .pf-areas { grid-template-columns: 1fr; }
     .pf-area:nth-child(odd) { padding-right: 0; }
     .pf-area:nth-child(even) { padding-left: 0; border-left: 0; }
-    .pf-area:nth-last-child(2) { border-bottom: 0; }
+    .pf-area:nth-child(2) { border-top: 1px solid var(--line); } /* jedna kolona: linija samo između polja */
     .lb-prev { left: 12px; }
     .lb-next { right: 12px; }
 }
