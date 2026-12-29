@@ -595,7 +595,7 @@ require __DIR__ . '/partials/header.php';
         <div class="lp-grid">
             <div>
                 <nav class="lp-crumb" aria-label="<?= $lang === 'sr' ? 'Putanja' : 'Breadcrumb' ?>">
-                    <a href="<?= $home ?>"><?= htmlspecialchars($P['crumb_home']) ?></a><span>/</span>
+                    <a href="<?= $home ?>"><?= htmlspecialchars($P['crumb_home']) ?></a><span class="lp-crumb-sep" aria-hidden="true">/</span>
                     <span><?= htmlspecialchars($fill($P['h1'])) ?></span>
                 </nav>
                 <div class="lp-badge"><span class="dot"></span> <?= htmlspecialchars($fill($c['badge'] ?? $P['badge'])) ?></div>

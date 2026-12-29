@@ -44,7 +44,9 @@
 
     --txt: #ece9f5;
     --txt-soft: rgba(236, 233, 245, 0.7);
-    --txt-muted: rgba(236, 233, 245, 0.45);
+    /* 0.6 (do 2026-12-29 0.45 = 3,9:1): sitan prigušen tekst na tamnom mora 4.5:1 (WCAG AA) - PageSpeed
+       je prijavio .hero-tag i putanju; 0.6 = 6,2:1 na --bg. Svetle sekcije imaju svoju vrednost (style.css). */
+    --txt-muted: rgba(236, 233, 245, 0.6);
     --line: rgba(236, 233, 245, 0.1);
     --line-strong: rgba(236, 233, 245, 0.2);
 

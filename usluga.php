@@ -275,7 +275,7 @@ $bg_class = fn($bg) => 'section' . ($bg === 'light' ? ' section--light' : ($bg =
         <div class="lp-grid">
             <div>
                 <nav class="lp-crumb" aria-label="<?= $lang === 'sr' ? 'Putanja' : 'Breadcrumb' ?>">
-                    <a href="<?= $home ?>"><?= htmlspecialchars($U['crumb_home']) ?></a><span>/</span>
+                    <a href="<?= $home ?>"><?= htmlspecialchars($U['crumb_home']) ?></a><span class="lp-crumb-sep" aria-hidden="true">/</span>
                     <span><?= htmlspecialchars($C['crumb']) ?></span>
                 </nav>
                 <div class="lp-badge"><span class="dot"></span> <?= htmlspecialchars($C['badge']) ?></div>

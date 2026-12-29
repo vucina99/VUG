@@ -19,9 +19,11 @@ $extra_head = <<<'HTML'
         .lp-hero .container{position:relative;z-index:1;}
         .lp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center;}
         @media(max-width:860px){.lp-grid{grid-template-columns:1fr;}}
-        .lp-crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--txt-muted);
+        /* Putanja: --txt-soft (0.7), ne --txt-muted (0.45 = ~4:1) sa opacity .6 - PageSpeed je prijavio kontrast
+           ispod WCAG AA za 13px tekst (2026-12-29). Kosa crta je rgba .55 (~5:1, kao tekst futera). */
+        .lp-crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--txt-soft);
             font-family:var(--ff-mono);margin-bottom:20px;}
-        .lp-crumb a{color:var(--txt-muted);} .lp-crumb a:hover{color:var(--mint);} .lp-crumb span{opacity:.6;}
+        .lp-crumb a{color:var(--txt-soft);} .lp-crumb a:hover{color:var(--mint);} .lp-crumb .lp-crumb-sep{color:rgba(236,233,245,.55);}
         .lp-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid var(--line-strong);
             border-radius:100px;font-size:13px;font-weight:600;color:var(--txt-soft);margin-bottom:22px;}
         .lp-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);}
