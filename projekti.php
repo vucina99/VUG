@@ -207,18 +207,30 @@ require __DIR__ . '/partials/header.php';
             <?php unset($a, $item); ?>
         </div>
 
-        <!-- Poziv na kontakt — kompaktan red preko .pf-more (tekst + upit + telefon).
-             NE vraćati veliki cta-pro blok, izričito uklonjen. -->
-        <div class="pf-more reveal">
-            <p class="pf-more-text"><?= $t['pf_contact_text'] ?></p>
-            <div class="pf-more-actions">
+    </div>
+</section>
+
+<!-- Poziv na kontakt (2026-12-29, zahtev korisnika: „u onoj plavoj boji sa karom kao u projektima u dnu“) -
+     ista cream traka sa mrežom linija kao na dnu studija (.vt-cta, style.css): levo naslov u dva reda
+     i tekst, desno „Pošaljite upit“ + „Pozovite“. Zamenjuje kompaktan red .pf-more. -->
+<section class="section section--cream vt-cta" aria-labelledby="vt-cta-title">
+    <div class="container">
+        <div class="vt-cta__in reveal">
+            <div class="vt-cta__copy">
+                <h2 class="vt-cta__title" id="vt-cta-title">
+                    <span><?= htmlspecialchars($t['pd_cta_title_1']) ?></span>
+                    <em><?= htmlspecialchars($t['pd_cta_title_2']) ?></em>
+                </h2>
+                <p class="vt-cta__lead"><?= $t['pf_contact_text'] ?></p>
+            </div>
+            <div class="pd-cta-actions">
                 <a href="<?= $contact_href ?>" class="btn btn--primary is-magnetic">
                     <?= htmlspecialchars($t['cta_primary']) ?>
                     <?= vug_icon('arrow-up-right') ?>
                 </a>
                 <a href="tel:+381659377030" class="btn btn--ghost">
                     <?= vug_icon('telephone-fill') ?>
-                    <?= htmlspecialchars($t['contact_info_phone']) ?>
+                    <?= htmlspecialchars($t['pdc_call']) ?>
                 </a>
             </div>
         </div>

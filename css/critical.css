@@ -77,9 +77,7 @@ body {
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: 'kern', 'liga', 'ss01';
     overflow-x: hidden;
-    cursor: none;
 }
-@media (max-width: 991.98px), (hover: none) { body { cursor: auto; } }
 
 img, svg { display: block; max-width: 100%; height: auto; }
 
@@ -172,7 +170,16 @@ ul { list-style: none; }
     mix-blend-mode: overlay;
 }
 
-/* ===== CUSTOM CURSOR ===== */
+/* ===== CUSTOM CURSOR =====
+   Pomera se SAMO preko transform (main.js): left/top na fixed elementu je layout shift - krug koji
+   je pri učitavanju skakao iz ugla na sredinu davao je CLS 0,38 na studijama (2026-12-29).
+   Skriven je, a sistemski kursor vidljiv, dok main.js ne doda html.has-cursor posle prvog
+   pomeranja miša - bez JS-a i uz „smanji animacije“ ostaje običan kursor. */
+.cursor, .cursor-ring { display: none; will-change: transform; }
+@media (min-width: 992px) and (hover: hover) {
+    html.has-cursor body { cursor: none; }
+    html.has-cursor .cursor, html.has-cursor .cursor-ring { display: block; }
+}
 .cursor {
     position: fixed;
     top: 0; left: 0;
@@ -207,9 +214,6 @@ ul { list-style: none; }
     width: 64px;
     height: 64px;
     border-color: var(--mint);
-}
-@media (max-width: 991.98px), (hover: none) {
-    .cursor, .cursor-ring { display: none; }
 }
 
 /* ===== CONTAINER ===== */

@@ -260,6 +260,8 @@ $extra_head .= <<<'HTML'
     </style>
 HTML;
 
+// Hero SVG je LCP, a <img> je posle ~85 KB inline CSS-a - preload na vrhu <head>-a (2026-12-29).
+$hero_preload = '<link rel="preload" as="image" href="' . $base . '/img/' . $PG['img'] . '" fetchpriority="high">';
 require __DIR__ . '/partials/head.php';
 require __DIR__ . '/partials/header.php';
 

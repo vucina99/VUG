@@ -369,43 +369,7 @@
    hover-u): vraća se osnova sa body-ja (.vt-case je postavlja na font klijenta, 16px/1.65),
    a ivica i boja naslova na hover-u dolaze iz .section--light .pf-card u style.css. */
 .vt-more .pf-card{font-family:var(--ff);font-size:17px;line-height:1.6;color:var(--txt);}
-/* ---------- Poziv na kontakt: siva VUG traka (van .vt-case) ----------
-   VUG dizajn, ne brend klijenta: section--cream (#eef2fa) i VUG dugmad iz
-   style.css/critical.css. Levo bold naslov u dva reda i tekst ispod njega, desno
-   dugmad (bez linije između). Pozadina: blag violet/plavi sjaj i mreža tankih
-   linija koja bledi ka sredini. Bez oznake i bez „pulse“ tačke. */
-.vt-cta{padding:clamp(56px,6vw,88px) 0;overflow:hidden;background-image:none;} /* mrežu crtaju ::before/::after ispod, ne .section--cream */
-.vt-cta::before{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background:
-        radial-gradient(640px 320px at 96% 0%,color-mix(in srgb,var(--violet) 12%,transparent),transparent 70%),
-        radial-gradient(520px 280px at 0% 100%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%);
-}
-.vt-cta::after{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background-image:
-        linear-gradient(color-mix(in srgb,var(--violet) 9%,transparent) 1px,transparent 1px),
-        linear-gradient(90deg,color-mix(in srgb,var(--violet) 9%,transparent) 1px,transparent 1px);
-    background-size:56px 56px;background-position:center;
-    -webkit-mask-image:radial-gradient(ellipse 70% 90% at 50% 50%,transparent 30%,#000 100%);
-    mask-image:radial-gradient(ellipse 70% 90% at 50% 50%,transparent 30%,#000 100%);
-}
-.vt-cta__in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,5vw,88px);}
-.vt-cta__title{font-size:clamp(38px,4.3vw,62.5px);line-height:1.05;letter-spacing:-.04em;font-weight:800;color:var(--txt);}
-.vt-cta__title span,.vt-cta__title em{display:block;}
-/* uspravno i 800 kao ostatak naslova (kurzivni font nema 800 - bio bi veštački
-   podebljan); padding: background-clip:text bi inače odsekao „j“ i znak pitanja */
-.vt-cta__title em{font-style:normal;font-weight:800;padding:0 .1em .1em 0;color:var(--violet);}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-    .vt-cta__title em{
-        background:linear-gradient(120deg,var(--violet),var(--blue));
-        -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    }
-}
-/* režim visokog kontrasta (Windows): gradijent se ne crta, tekst mora ostati vidljiv */
-@media (forced-colors:active){.vt-cta__title em{background:none;-webkit-text-fill-color:currentColor;}}
-.vt-cta__lead{font-size:clamp(15px,1.3vw,18px);line-height:1.6;color:var(--txt-soft);max-width:52ch;margin:clamp(16px,1.8vw,24px) 0 0;}
-.vt-cta .pd-cta-actions{margin-top:0;}
+/* Poziv na kontakt (.vt-cta) je od 2026-12-29 u style.css - deli ga i /projekti. */
 
 /* Napomena ispod pregleda (opciono 'note' u 'overview', npr. da su podaci na snimcima izmišljeni) */
 .vt-note{margin-top:32px;padding-top:20px;border-top:1px solid var(--vt-line-dark);font-size:14px;line-height:1.6;color:rgba(255,255,255,.7);}
@@ -516,7 +480,6 @@
     .vt-stats{grid-template-columns:1fr 1fr;row-gap:48px;}
     .vt-orbits{opacity:.6;right:-260px;}
     .vt-slider{grid-auto-columns:calc((100% - 32px) / 2);}
-    .vt-cta__in{grid-template-columns:1fr;gap:32px;}
 }
 @media (max-width:767.98px){
     .vt-case{--vt-pad:72px;}
@@ -565,8 +528,6 @@
     .vt-clients__list li.vt-clients__more{font-size:16px;}
     .vt-quote{padding:56px 24px;}
     .vt-slider{grid-auto-columns:86%;gap:16px;padding-inline:20px;margin-inline:-20px;scroll-padding-inline:20px;}
-    .vt-cta .pd-cta-actions{flex-direction:column;align-items:stretch;}
-    .vt-cta .pd-cta-actions .btn{justify-content:center;}
     .vt-bg-dark::after{width:420px;height:372px;top:-90px;right:-170px;}
 }
 @media (prefers-reduced-motion:reduce){

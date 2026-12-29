@@ -139,6 +139,12 @@ foreach ($case['preload_fonts'] ?? ['rajdhani-700-latin', 'rajdhani-700-latin-ex
     $extra_head .= "\n    <link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"{$base}/fonts/{$font}.woff2\" crossorigin>";
 }
 $extra_head .= "\n    <style>{$case_css}</style>\n";
+// Hero slika je LCP: preload sa ISTIM srcset/sizes kao <img> (vug_case_img), na vrhu <head>-a,
+// pre preload-a fontova - inače je pregledač otkrije tek posle ~90 KB inline CSS-a (2026-12-29).
+// Bez href: stariji pregledači bez imagesrcset ne preuzimaju pogrešnu verziju.
+$vt_hero_sizes = '(max-width: 991px) calc(100vw - 40px), (max-width: 1280px) 58vw, 800px';
+$hero_im = vug_case_img($base, 'img/projects/' . $p['slug'], $case['hero_img']);
+$hero_preload = '<link rel="preload" as="image" imagesrcset="' . $hero_im['srcset'] . '" imagesizes="' . $vt_hero_sizes . '" fetchpriority="high">';
 
 require __DIR__ . '/partials/head.php';
 // Traka napretka skrolovanja dolazi iz partials/header.php (na svim stranicama),

@@ -78,17 +78,6 @@ $root         = dirname(__DIR__);
     </div>
 </footer>
 
-<!-- Pristanak za kolačiće (2026-12-28). Skriven dok js/main.js ne utvrdi da izbor ne postoji;
-     „Prihvatam“ i „Odbijam“ su jednako vidljivi. Izbor = kolačić vug_consent (6 meseci). -->
-<div class="consent" id="consent" role="region" aria-label="<?= htmlspecialchars($t['consent_label']) ?>" hidden>
-    <p class="consent-text"><?= htmlspecialchars($t['consent_text']) ?>
-        <a href="<?= vug_url('privacy', $foot_lang, $base) ?><?= $foot_lang === 'en' ? '#cookies' : '#kolacici' ?>"><?= htmlspecialchars($t['consent_more']) ?></a></p>
-    <div class="consent-actions">
-        <button type="button" class="btn consent-btn js-consent-reject"><?= htmlspecialchars($t['consent_reject']) ?></button>
-        <button type="button" class="btn consent-btn js-consent-accept"><?= htmlspecialchars($t['consent_accept']) ?></button>
-    </div>
-</div>
-
 <a href="#main" class="to-top" aria-label="<?= $is_sr ? 'Na vrh' : 'Back to top' ?>"><?= vug_icon('arrow-up') ?></a>
 
 <!-- reCAPTCHA se učitava LENJO (na prvu interakciju sa formom) preko js/main.js. -->

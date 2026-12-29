@@ -62,6 +62,95 @@ $contact_page_attr = (($nav_active ?? '') === 'contact') ? ' aria-current="page"
 
 <a class="skip-link" href="#main"><?= $is_sr ? 'Pređite na sadržaj' : 'Skip to content' ?></a>
 
+<!-- Pristanak za kolačiće (2026-12-28). „Prihvatam“ i „Odbijam“ su jednako vidljivi. Izbor = kolačić
+     vug_consent (6 meseci). Na POČETKU <body>-a, ne u futeru, i prikazuje se inline skriptom odmah ispod
+     (2026-12-29): baner na kraju HTML-a, otkriven tek iz deferred main.js, bio je na /kontakt LCP sa
+     2,5 s kašnjenja. Fiksiran je dole, pa mesto u HTML-u ne menja izgled. Cela logika (prikaz, izbor,
+     sinhronizacija tabova) je u skripti ispod, ne u main.js - dugmad rade od prvog iscrtavanja i kad
+     main.js kasni (Codex 2026-12-29). window.vugConsent i vugLoadAnalytics postavlja head.php. -->
+<div class="consent" id="consent" role="region" aria-label="<?= htmlspecialchars($t['consent_label']) ?>" hidden>
+    <p class="consent-text"><?= htmlspecialchars($t['consent_text']) ?>
+        <a href="<?= vug_url('privacy', $nav_lang, $base) ?><?= $nav_lang === 'en' ? '#cookies' : '#kolacici' ?>"><?= htmlspecialchars($t['consent_more']) ?></a></p>
+    <div class="consent-actions">
+        <button type="button" class="btn consent-btn js-consent-reject"><?= htmlspecialchars($t['consent_reject']) ?></button>
+        <button type="button" class="btn consent-btn js-consent-accept"><?= htmlspecialchars($t['consent_accept']) ?></button>
+    </div>
+</div>
+<script>
+// Izbor je kolačić vug_consent (granted|denied, 6 meseci). GA i Clarity učitava
+// window.vugLoadAnalytics iz partials/head.php - samo posle „Prihvatam“.
+// Google mapa NE zavisi od pristanka (odluka korisnika 2026-12-28).
+(function () {
+    'use strict';
+    const box = document.getElementById('consent');
+    const setChoice = (v) => {
+        document.cookie = 'vug_consent=' + v + '; max-age=' + (60 * 60 * 24 * 182) + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    };
+    const readChoice = () => (document.cookie.match(/(?:^|; )vug_consent=(granted|denied)(?:;|$)/) || [])[1] || null;
+    // Brisanje analitičkih kolačića pri povlačenju pristanka (domen sajta i nadređeni domen).
+    // Samo tačni nazivi (GA4: _ga, _ga_<ID>, _gid, _gat*; Clarity: _clck, _clsk).
+    const clearAnalytics = () => {
+        const host = location.hostname.replace(/^www\./, '');
+        document.cookie.split('; ').forEach((c) => {
+            const name = c.split('=')[0];
+            if (/^(_ga|_ga_[A-Za-z0-9]+|_gid|_gat[A-Za-z0-9_]*|_clck|_clsk)$/.test(name)) {
+                ['', '; domain=' + host, '; domain=.' + host].forEach((d) => {
+                    document.cookie = name + '=; max-age=0; path=/' + d;
+                });
+            }
+        });
+    };
+    // Fokus ide u baner samo kad ga posetilac sam otvori (futer), ne pri učitavanju stranice;
+    // posle izbora se vraća na dugme kojim je otvoren.
+    let opener = null;
+    const show = (from) => {
+        if (!box) return;
+        box.hidden = false;
+        if (from) { opener = from; box.querySelector('.consent-btn')?.focus({ preventScroll: true }); }
+    };
+    const hide = () => {
+        if (box) box.hidden = true;
+        if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+        opener = null;
+    };
+
+    if (!window.vugConsent) show();
+
+    // Izbor napravljen u drugom tabu važi i ovde (povlačenje → čist start bez analitike).
+    const syncChoice = () => {
+        const now = readChoice();
+        if (now === window.vugConsent) return;
+        if (window.vugConsent === 'granted' && now !== 'granted') { location.reload(); return; }
+        window.vugConsent = now;
+        if (now && box) box.hidden = true;
+        if (now === 'granted' && typeof window.vugLoadAnalytics === 'function') window.vugLoadAnalytics();
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncChoice(); });
+    window.addEventListener('pageshow', (e) => { if (e.persisted) syncChoice(); });
+
+    document.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('.js-consent-open');
+        if (openBtn) { show(openBtn); return; }
+        if (e.target.closest('.js-consent-accept')) {
+            setChoice('granted');
+            const was = window.vugConsent;
+            window.vugConsent = 'granted';
+            hide();
+            if (was !== 'granted' && typeof window.vugLoadAnalytics === 'function') window.vugLoadAnalytics();
+            return;
+        }
+        if (e.target.closest('.js-consent-reject')) {
+            const was = window.vugConsent;
+            setChoice('denied');
+            window.vugConsent = 'denied';
+            hide();
+            // Skripte koje su već učitane ne mogu da se „isključe“ - čist start bez njih.
+            if (was === 'granted') { clearAnalytics(); location.reload(); }
+        }
+    });
+})();
+</script>
+
 <!-- Gradient mesh BG -->
 <div class="mesh" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>

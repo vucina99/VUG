@@ -582,6 +582,8 @@ $show_lang_toggle = true;
 /* ── Stil stranice (hero, kartice, koraci, chip-ovi, cena) - deljen sa usluga.php ── */
 require __DIR__ . '/partials/lp-style.php';
 
+// Hero SVG je LCP, a <img> je posle ~85 KB inline CSS-a - preload na vrhu <head>-a (2026-12-29).
+$hero_preload = '<link rel="preload" as="image" href="' . $base . '/img/' . $hero_img . '" fetchpriority="high">';
 require __DIR__ . '/partials/head.php';
 require __DIR__ . '/partials/header.php';
 ?>

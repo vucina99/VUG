@@ -429,4 +429,38 @@ function vug_project_url(string $base, string $lang, string $slug): string {
     return vug_projects_url($base, $lang) . '/' . vug_project_url_slug($slug, $lang);
 }
 
+/**
+ * src/srcset slike studije (<ime>.webp = 2x, -1x, opciono -800/-1200). JEDAN izvor za <img>
+ * u partials/project-case.php i za preload hero slike u projekat.php - URL-ovi moraju biti
+ * identični, inače se slika preuzima dvaput (Codex 2026-12-29).
+ * Vraća ['src', 'srcset', 'w' (1x), 'h' (1x)].
+ */
+function vug_case_img(string $base, string $dir, string $name): array {
+    static $cache = [];
+    $key = $base . '|' . $dir . '/' . $name;
+    if (isset($cache[$key])) return $cache[$key];
+    $root = __DIR__ . '/../' . $dir . '/' . $name;
+    [$w, $h] = @getimagesize($root . '.webp') ?: [2, 2];
+    $w1 = intdiv($w, 2);
+    // Razmak u putanji (lokalni podfolder „VUG digital“) mora da bude %20: u srcset-u
+    // razmak odvaja URL od opisa širine, pa bi kandidati bili neispravni (Codex 2026-12-25).
+    $u = str_replace(' ', '%20', $base . '/' . $dir . '/' . $name);
+    // ?v= vreme izmene: slike se keširaju godinu dana (immutable), pa nova slika = nov URL.
+    $v1 = '?v=' . (@filemtime($root . '-1x.webp') ?: 1);
+    $v2 = '?v=' . (@filemtime($root . '.webp') ?: 1);
+    // Manje verzije za telefone (-800 / -1200.webp, 2026-12-29: Lighthouse LCP 4 s na studiji) -
+    // dodaju se u srcset samo ako fajl postoji i uži je od 1x.
+    $small = '';
+    foreach ([800, 1200] as $sw) {
+        $sf = $root . '-' . $sw . '.webp';
+        if ($sw < $w1 && is_file($sf)) $small .= $u . '-' . $sw . '.webp?v=' . filemtime($sf) . ' ' . $sw . 'w, ';
+    }
+    return $cache[$key] = [
+        'src'    => $u . '-1x.webp' . $v1,
+        'srcset' => $small . $u . '-1x.webp' . $v1 . ' ' . $w1 . 'w, ' . $u . '.webp' . $v2 . ' ' . $w . 'w',
+        'w'      => $w1,
+        'h'      => intdiv($h, 2),
+    ];
+}
+
 }

@@ -5,78 +5,8 @@
     const isCoarse = window.matchMedia('(hover: none)').matches || window.innerWidth < 992;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ===== Pristanak za kolačiće (2026-12-28) =====
-    // Izbor je kolačić vug_consent (granted|denied, 6 meseci). GA i Clarity učitava
-    // window.vugLoadAnalytics iz partials/head.php - samo posle „Prihvatam“.
-    // Google mapa NE zavisi od pristanka (odluka korisnika 2026-12-28).
-    (function () {
-        const box = document.getElementById('consent');
-        const setChoice = (v) => {
-            document.cookie = 'vug_consent=' + v + '; max-age=' + (60 * 60 * 24 * 182) + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
-        };
-        const readChoice = () => (document.cookie.match(/(?:^|; )vug_consent=(granted|denied)(?:;|$)/) || [])[1] || null;
-        // Brisanje analitičkih kolačića pri povlačenju pristanka (domen sajta i nadređeni domen).
-        // Samo tačni nazivi (GA4: _ga, _ga_<ID>, _gid, _gat*; Clarity: _clck, _clsk).
-        const clearAnalytics = () => {
-            const host = location.hostname.replace(/^www\./, '');
-            document.cookie.split('; ').forEach((c) => {
-                const name = c.split('=')[0];
-                if (/^(_ga|_ga_[A-Za-z0-9]+|_gid|_gat[A-Za-z0-9_]*|_clck|_clsk)$/.test(name)) {
-                    ['', '; domain=' + host, '; domain=.' + host].forEach((d) => {
-                        document.cookie = name + '=; max-age=0; path=/' + d;
-                    });
-                }
-            });
-        };
-        // Fokus ide u baner samo kad ga posetilac sam otvori (futer), ne pri učitavanju stranice;
-        // posle izbora se vraća na dugme kojim je otvoren.
-        let opener = null;
-        const show = (from) => {
-            if (!box) return;
-            box.hidden = false;
-            if (from) { opener = from; box.querySelector('.consent-btn')?.focus({ preventScroll: true }); }
-        };
-        const hide = () => {
-            if (box) box.hidden = true;
-            if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
-            opener = null;
-        };
-
-        if (!window.vugConsent) show();
-
-        // Izbor napravljen u drugom tabu važi i ovde (povlačenje → čist start bez analitike).
-        const syncChoice = () => {
-            const now = readChoice();
-            if (now === window.vugConsent) return;
-            if (window.vugConsent === 'granted' && now !== 'granted') { location.reload(); return; }
-            window.vugConsent = now;
-            if (now && box) box.hidden = true;
-            if (now === 'granted' && typeof window.vugLoadAnalytics === 'function') window.vugLoadAnalytics();
-        };
-        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncChoice(); });
-        window.addEventListener('pageshow', (e) => { if (e.persisted) syncChoice(); });
-
-        document.addEventListener('click', (e) => {
-            const openBtn = e.target.closest('.js-consent-open');
-            if (openBtn) { show(openBtn); return; }
-            if (e.target.closest('.js-consent-accept')) {
-                setChoice('granted');
-                const was = window.vugConsent;
-                window.vugConsent = 'granted';
-                hide();
-                if (was !== 'granted' && typeof window.vugLoadAnalytics === 'function') window.vugLoadAnalytics();
-                return;
-            }
-            if (e.target.closest('.js-consent-reject')) {
-                const was = window.vugConsent;
-                setChoice('denied');
-                window.vugConsent = 'denied';
-                hide();
-                // Skripte koje su već učitane ne mogu da se „isključe“ - čist start bez njih.
-                if (was === 'granted') { clearAnalytics(); location.reload(); }
-            }
-        });
-    })();
+    // Pristanak za kolačiće: logika je inline u partials/header.php, odmah ispod banera (2026-12-29),
+    // da baner radi i pre nego što se ovaj (deferred) fajl učita.
 
     // ===== NAV scroll state + back to top =====
     const nav = document.getElementById('nav');
@@ -252,22 +182,28 @@
         const cursor = document.getElementById('cursor');
         const ring = document.getElementById('cursorRing');
         if (cursor && ring) {
-            let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-            let rx = mx, ry = my;
-            window.addEventListener('mousemove', (e) => {
-                mx = e.clientX; my = e.clientY;
-                cursor.style.left = mx + 'px';
-                cursor.style.top = my + 'px';
-            });
-            // Ring sa lerp pratnjom (smoothing)
+            // Samo transform (ne left/top - to je layout shift, CLS 0,38, 2026-12-29). Kursor se
+            // pojavljuje tek na prvo pomeranje miša, odmah na mestu miša (html.has-cursor, critical.css).
+            const place = (el, x, y) => { el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)'; };
+            let mx = 0, my = 0, rx = 0, ry = 0, running = false;
+            // Ring sa lerp pratnjom (smoothing); petlja staje kad ring stigne do miša
             const tick = () => {
                 rx += (mx - rx) * 0.18;
                 ry += (my - ry) * 0.18;
-                ring.style.left = rx + 'px';
-                ring.style.top = ry + 'px';
-                requestAnimationFrame(tick);
+                if (Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1) { rx = mx; ry = my; running = false; }
+                place(ring, rx, ry);
+                if (running) requestAnimationFrame(tick);
             };
-            requestAnimationFrame(tick);
+            window.addEventListener('mousemove', (e) => {
+                mx = e.clientX; my = e.clientY;
+                if (!document.documentElement.classList.contains('has-cursor')) {
+                    rx = mx; ry = my;
+                    place(ring, rx, ry);
+                    document.documentElement.classList.add('has-cursor');
+                }
+                place(cursor, mx, my);
+                if (!running) { running = true; requestAnimationFrame(tick); }
+            }, { passive: true });
 
             // Hover-stanje za interaktivne elemente
             const hoverables = 'a, button, .svc, .t-card, .faq-summary, .feat, .ref, [data-cursor="hover"]';
@@ -288,8 +224,8 @@
                 ring.style.opacity = '0';
             });
             document.addEventListener('mouseenter', () => {
-                cursor.style.opacity = '1';
-                ring.style.opacity = '1';
+                cursor.style.opacity = '';
+                ring.style.opacity = '';
             });
         }
     }

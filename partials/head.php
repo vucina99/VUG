@@ -30,6 +30,7 @@ $og_image     = $og_image      ?? ($SITE_URL . '/img/og-image.png');
 $og_type       = $og_type       ?? 'website';
 $json_ld       = $json_ld       ?? null;
 $extra_head    = $extra_head    ?? '';
+$hero_preload  = $hero_preload  ?? '';   // <link rel="preload" as="image"> LCP slike, prvi u <head>-u (2026-12-29)
 $is_sr         = (($lang ?? 'sr') === 'sr');
 
 /* OBE JEZIČKE VERZIJE SE INDEKSIRAJU (od 2026-11-05; od 2026-10-01 do tada
@@ -65,6 +66,8 @@ $critical_css = str_replace('../fonts/', $base . '/fonts/', $critical_css);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php if ($hero_preload): ?>    <?= $hero_preload ?>
+<?php endif; ?>
     <meta name="theme-color" content="#0d0820">
 
     <title><?= htmlspecialchars($meta_title) ?></title>
@@ -147,7 +150,7 @@ $critical_css = str_replace('../fonts/', $base . '/fonts/', $critical_css);
          zahteva. Izvor je css/critical.css; ne pisati stilove direktno ovde. -->
     <style><?= $critical_css ?></style>
 
-    <!-- Google Analytics + Microsoft Clarity — SAMO uz pristanak (baner u partials/footer.php),
+    <!-- Google Analytics + Microsoft Clarity — SAMO uz pristanak (baner u partials/header.php),
          i tada LENJO (posle load-a ili na prvu interakciju), pa ne troše propusni opseg
          na putu do prvog iscrtavanja. dataLayer i clarity.q su queue: pozivi pre
          dolaska biblioteke se izvrše kad ona stigne. -->
@@ -158,7 +161,7 @@ $critical_css = str_replace('../fonts/', $base . '/fonts/', $critical_css);
         gtag('config', '<?= $GA_ID ?>');
         window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
         // PRISTANAK (2026-12-28): GA i Clarity se učitavaju SAMO uz pristanak iz banera
-        // (kolačić vug_consent=granted, js/main.js). Bez pristanka se ne učitava ništa.
+        // (kolačić vug_consent=granted, inline skripta uz baner u partials/header.php). Bez pristanka se ne učitava ništa.
         window.vugConsent = (document.cookie.match(/(?:^|; )vug_consent=(granted|denied)(?:;|$)/) || [])[1] || null;
         window.vugLoadAnalytics = function () {
             var done = false;
