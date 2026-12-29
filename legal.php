@@ -7,7 +7,8 @@
  * Google Analytics 4 i Microsoft Clarity SAMO uz pristanak iz banera (partials/head.php,
  * js/main.js), Google mapa se prikazuje odmah (odluka korisnika 2026-12-28, partials/contact.php).
  * Ako se ponašanje promeni (novi alat, drugi rokovi), MORA da se promeni i ovaj tekst.
- * Ne upisivati PIB/MB/pravnu formu dok ih korisnik ne dostavi - ne izmišljati podatke.
+ * Rukovalac je fizičko lice Vuk Zdravković (posluje pod nazivom VUG Digital Agency; firma još
+ * nije registrovana - potvrdio korisnik 2026-12-29). Kad se firma registruje, upisati naziv, PIB i MB.
  *
  * Stara politika kolačića 301-uje na #kolacici (.htaccess); stari uslovi korišćenja = 404.
  */
@@ -40,7 +41,7 @@ $legal_text  = static function (string $s) use ($email_plain): string {
     return str_replace('%POVERENIK%', '<a href="https://www.poverenik.rs" target="_blank" rel="noopener">www.poverenik.rs</a>', $s);
 };
 
-$effective = ['sr' => '28. decembra 2026. godine', 'en' => '28 December 2026'];
+$effective = ['sr' => '29. decembra 2026. godine', 'en' => '29 December 2026'];
 
 /* ---------- Sadržaj: [naslov, [pasusi], [stavke liste] (opciono), id (opciono)] ---------- */
 $C = [];
@@ -53,7 +54,7 @@ $C['sr'] = [
     'intro'   => 'Ovom politikom privatnosti obaveštavamo Vas o tome koje podatke o ličnosti prikupljamo putem sajta vugagency.com, u koje svrhe i po kom pravnom osnovu ih obrađujemo, kome ih možemo učiniti dostupnim, koliko dugo ih čuvamo i koja prava imate u vezi sa njihovom obradom. Politika je sačinjena u skladu sa Zakonom o zaštiti podataka o ličnosti („Službeni glasnik RS“, br. 87/2018) i propisima kojima se uređuju elektronske komunikacije.',
     'sections' => [
         ['1. Rukovalac podacima', [
-            'Rukovalac podacima o ličnosti koji se prikupljaju putem ovog sajta je VUG Digital Agency (u daljem tekstu: „VUG“, „mi“).',
+            'Rukovalac podacima o ličnosti koji se prikupljaju putem ovog sajta je Vuk Zdravković, koji posluje pod nazivom VUG Digital Agency (u daljem tekstu: „VUG“, „mi“).',
             'Adresa za kontakt i prepisku: Vojvođanska 12b, 26000 Pančevo, Srbija. Elektronska pošta: %EMAIL%. Telefon: ' . $t['contact_info_phone'] . '.',
             'Sva pitanja u vezi sa obradom podataka o ličnosti i ostvarivanjem Vaših prava možete nam uputiti na navedenu adresu elektronske pošte.',
         ]],
@@ -145,7 +146,7 @@ $C['en'] = [
     'intro'   => 'This privacy policy explains which personal data we collect through the vugagency.com website, for what purposes and on what legal basis we process it, to whom we may disclose it, how long we keep it and what rights you have in relation to its processing. The policy has been prepared in accordance with the Law on Personal Data Protection of the Republic of Serbia (Official Gazette of the RS, No. 87/2018) and the regulations governing electronic communications.',
     'sections' => [
         ['1. Data controller', [
-            'The controller of the personal data collected through this website is VUG Digital Agency (hereinafter “VUG”, “we” or “us”).',
+            'The controller of the personal data collected through this website is Vuk Zdravković, operating under the name VUG Digital Agency (hereinafter “VUG”, “we” or “us”).',
             'Contact and correspondence address: Vojvođanska 12b, 26000 Pančevo, Serbia. Email: %EMAIL%. Telephone: ' . $t['contact_info_phone'] . '.',
             'Please send any questions about the processing of personal data or the exercise of your rights to the email address above.',
         ]],
